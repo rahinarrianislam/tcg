@@ -9,3 +9,6 @@ tensors/
 *.npz
 *.sqlite
 .DS_Store
+robots.txt
+wget-log
+.vscode/
