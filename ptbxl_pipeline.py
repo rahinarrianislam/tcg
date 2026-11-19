@@ -31,7 +31,7 @@ def process_single_patient(row, data_path, code_to_super):
     try:
         sig, meta = wfdb.rdsamp(f"{data_path}/{row['filename_hr']}")
         lead_ii = sig[:, meta['sig_name'].index('II')]
-        lead_v2 = sig[:, meta['sig_name'].index('V2')]
+        lead_v1 = sig[:, meta['sig_name'].index('V1')]
         lead_v5 = sig[:, meta['sig_name'].index('V5')]
         fs = meta['fs']
 
@@ -40,7 +40,7 @@ def process_single_patient(row, data_path, code_to_super):
             g = gcd(int(fs), int(FS))
             up, down = int(FS) // g, int(fs) // g
             lead_ii = resample_poly(lead_ii, up, down)
-            lead_v2 = resample_poly(lead_v2, up, down)
+            lead_v1 = resample_poly(lead_v1, up, down)
             lead_v5 = resample_poly(lead_v5, up, down)
             
             fs = FS # Update for mapping of QRS indices
@@ -48,13 +48,13 @@ def process_single_patient(row, data_path, code_to_super):
         # 1. 50 Hz notch filter to remove powerline interference
         b_notch, a_notch = iirnotch(50.0, 30.0, fs)
         lead_ii = filtfilt(b_notch, a_notch, lead_ii)
-        lead_v2 = filtfilt(b_notch, a_notch, lead_v2)
+        lead_v1 = filtfilt(b_notch, a_notch, lead_v1)
         lead_v5 = filtfilt(b_notch, a_notch, lead_v5)
 
         #2. 0.5 Hz - 45 Hz; bandpass filter to remove wander & EMG high-frequency noise
         b_bp, a_bp = butter(1, [0.5 / (fs /2), 45.0 / (fs / 2)], btype = 'bandpass')
         lead_ii = filtfilt(b_bp, a_bp, lead_ii)
-        lead_v2 = filtfilt(b_bp, a_bp, lead_v2)
+        lead_v1 = filtfilt(b_bp, a_bp, lead_v1)
         lead_v5 = filtfilt(b_bp, a_bp, lead_v5)
 
         qrs_inds = processing.xqrs_detect(sig=lead_ii, fs=fs, verbose=False)
@@ -87,7 +87,7 @@ def process_single_patient(row, data_path, code_to_super):
     
     try:
         combined_features = {}
-        for lead_name, lead_sig in [('II', lead_ii), ('V2', lead_v2), ('V5', lead_v5)]:
+        for lead_name, lead_sig in [('II', lead_ii), ('V1', lead_v1), ('V5', lead_v5)]:
             beat = np.median([lead_sig[s - pre_idx : s + post_idx] for s in clean], axis=0)
             p, fit, r2, rmse, b_hits = fit_beat(beat)
             d = features(p, fit, beat, r2, rmse, b_hits)
@@ -106,11 +106,6 @@ def process_single_patient(row, data_path, code_to_super):
     except Exception as e:
         print(f"ecg {row.name}: fit failed: {e}")
 
-    return rows
-
-
-    if failed_beats > 0:
-        print(f"Patient {row.name}: dropped {failed_beats} malformed beats")
     return rows
   
 def process_ptbxl(data_path, batch_size=1000):

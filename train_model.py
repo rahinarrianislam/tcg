@@ -31,7 +31,28 @@ train_df = patient_df[patient_df['strat_fold'] <= 9]
 test_df = patient_df[patient_df['strat_fold'] == 10]
 
 # Isolate features from metadata 
-final_feature_cols = feature_cols
+import sys
+
+mode = sys.argv[1] if len(sys.argv) > 1 else "all"
+
+drop_suffixes = {
+    "all": (),
+    "no_quality": ("_rmse", "_r2", "_bound_hits", "_D_max"),
+    "no_quality_or_extension": (
+        "_rmse", "_r2", "_bound_hits", "_D_max", "_J_offset", "_T_alpha"
+    ),
+}
+
+if mode not in drop_suffixes:
+    raise SystemExit(f"Choose one of {', '.join(drop_suffixes)}")
+
+final_feature_cols = [
+    col for col in feature_cols
+    if not col.endswith(drop_suffixes[mode])
+]
+
+print(f"Running {mode} with {len(final_feature_cols)} feature")
+
 X_train = train_df[final_feature_cols]
 y_train_raw = train_df['Label']
 
@@ -73,13 +94,13 @@ def objective(trial):
     best_iters = []
 
     for g in range(3):
-        # Boolean masks for patient-isolated folds
+        # fit on two groups, validate on remaining group
+        # rotation through all 3 validation groups within trial
         tr = cv_groups != g
         va = cv_groups == g
-        
         m = lgb.LGBMClassifier(**params)
 
-        # Implement early stopping inside CV
+        # Implement early stopping inside CV (when LightGBM metric fails to improve, ~30 iterations)
         m.fit(X_train[tr], y_train[tr],
               eval_set=[(X_train[va], y_train[va])],
               callbacks = [lgb.early_stopping(stopping_rounds=30, verbose=False)])
@@ -97,7 +118,10 @@ def objective(trial):
     return np.mean(cv_scores)
 
 print("\nRunning Bayesian hyperparameter optimization via Optuna...")
-study = optuna.create_study(direction='maximize')
+
+study = optuna.create_study(direction="maximize",
+                           sampler=optuna.samplers.TPESampler(seed=42),)
+
 study.optimize(objective, n_trials=50) # Run 50 model combinations
 
 print("\nBest hyperparameters found:")
@@ -112,17 +136,25 @@ model = lgb.LGBMClassifier(**best_params, subsample_freq=1, class_weight='balanc
 
 model.fit(X_train, y_train)
 
-# Predict & evaluate
+# Predict one winning label per fold-10 ECG for accuracy, class report
 print("\nEvaluating model on Test Set (Fold 10)...")
 y_pred = model.predict(X_test)
 
 print(f"\nOverall Accuracy: {accuracy_score(y_test, y_pred):.4f}\n")
 
 proba = model.predict_proba(X_test)
-print(f"Macro AUROC: {roc_auc_score(y_test, proba, multi_class='ovr', average='macro'):.4f}")
+
+auc = roc_auc_score(y_test, proba, multi_class="ovr", average="macro")
+accuracy = accuracy_score(y_test, y_pred)
+
+print(f"RESULT | {mode} | {len(final_feature_cols)} features | "
+      f"test AUROC {auc:.4f} | test accuracy {accuracy:.4f}")
 
 print("Detailed Classification Report:")
 print(classification_report(y_test, y_pred, target_names=le.classes_))
+
+if len(sys.argv) > 1:
+    raise SystemExit(0)
 
 print("\nGenerating SHAP explainability on PTB-XL Fold 10...")
 explainer = shap.TreeExplainer(model)

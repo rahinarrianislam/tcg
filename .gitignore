@@ -4,3 +4,8 @@ venv/
 *.pt
 *.png
 __pycache__/
+ptb-xl/
+tensors/
+*.npz
+*.sqlite
+.DS_Store

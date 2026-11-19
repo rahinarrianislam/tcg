@@ -8,12 +8,17 @@ from joblib import Parallel, delayed
 from scipy.signal import resample_poly
 from sklearn.metrics import roc_auc_score, accuracy_score, classification_report
 
+# disable PyTorch MkLDNN CPU backend
 torch.backends.mkldnn.enabled = False
 
 DATA = "ptb-xl/1.0.3"
-LEADS = ["II", "V2", "V5"]
+
+# fixed input channel order & output class order
+LEADS = ["II", "V1", "V5"]
 CLASSES = ["CD", "HYP", "MI", "NORM", "STTC"]
 EPOCHS = 12
+
+# seed model initialization, randomized training-record permutations 
 torch.manual_seed(0)
 np.random.seed(0)
 
@@ -22,6 +27,8 @@ df["scp_codes"] = df["scp_codes"].apply(ast.literal_eval)
 scp = pd.read_csv(f"{DATA}/scp_statements.csv", index_col=0)
 code_to_super = scp[scp.diagnostic ==1 ].diagnostic_class.dropna().to_dict()
 
+# assign superclass of highest-scored mapped diagnostic
+# each retained recording obtains one target class
 def get_label(codes):
     diag = {c: v for c, v in codes.items() if c in code_to_super}
     return code_to_super[max(diag, key=diag.get)] if diag else None
