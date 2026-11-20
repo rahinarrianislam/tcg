@@ -152,11 +152,11 @@ def process_ptbxl(data_path, batch_size=1000):
 
             # Save chunk directly to disk; clear it from RAM
             if first_batch:
-                batch_out_df.to_csv("ptbxl_10cdf_features.csv", index=False)
+                batch_out_df.to_csv("ptbxl_10cdf_features_v1.csv", index=False)
                 first_batch = False
             else:
                 #mode='a' appends to existing file
-                batch_out_df.to_csv("ptbxl_10cdf_features.csv", mode='a', header=False, index=False)
+                batch_out_df.to_csv("ptbxl_10cdf_features_v1.csv", mode='a', header=False, index=False)
 
 if __name__ == "__main__":
     print("Extracting 10-CDF features from PTB-XL dataset...")

@@ -53,7 +53,7 @@ def main():
         print(f"\n[{i}/{len(pilot)}] ECG {ecg_id} | {label}", flush=True)
 
         try:
-            build_tensor(ecg_id)
+            build_tensor(ecg_id, metadata=pilot)
             with np.load(f"tcg_tensor_{ecg_id}.npz") as saved:
                 leads = saved["leads"].tolist()
                 rmse = saved["rmse_mV"]

@@ -15,21 +15,22 @@ def build_tensor(ecg_id, metadata=None):
     leads = ("II", "V1", "V5")
     if metadata is None:
         metadata = pd.read_csv(model.DATA / "ptbxl_database.csv", index_col="ecg_id")
-        path = model.DATA / metadata.loc[ecg_id, "filename_hr"]
-        signal, header = wfdb.rdsamp(str(path))
+        
+    path = model.DATA / metadata.loc[ecg_id, "filename_hr"]
+    signal, header = wfdb.rdsamp(str(path))
 
         # Match preprocessing (resample to 360 Hz, 50 Hz notch; 0.5-45 Hz bandpass)
-        columns = [header["sig_name"].index(lead) for lead in leads]
-        source_hz = int(header["fs"])
-        divisor = gcd(source_hz, fit.FS)
-        signal = resample_poly(
-            signal[:, columns], fit.FS // divisor, source_hz // divisor, axis=0
-        )
+    columns = [header["sig_name"].index(lead) for lead in leads]
+    source_hz = int(header["fs"])
+    divisor = gcd(source_hz, fit.FS)
+    signal = resample_poly(
+        signal[:, columns], fit.FS // divisor, source_hz // divisor, axis=0
+    )
 
-        b_notch, a_notch = iirnotch(50.0, 30.0, fit.FS)
-        signal = filtfilt(b_notch, a_notch, signal, axis=0)
-        b_bp, a_bp = butter(1, [0.5 / (fit.FS / 2), 45.0 / (fit.FS / 2)], btype="bandpass")
-        signal = filtfilt(b_bp, a_bp, signal, axis=0)
+    b_notch, a_notch = iirnotch(50.0, 30.0, fit.FS)
+    signal = filtfilt(b_notch, a_notch, signal, axis=0)
+    b_bp, a_bp = butter(1, [0.5 / (fit.FS / 2), 45.0 / (fit.FS / 2)], btype="bandpass")
+    signal = filtfilt(b_bp, a_bp, signal, axis=0)
 
     # Detect QRS markers
     peaks = processing.xqrs_detect(sig=signal[:, 0], fs=fit.FS, verbose=False)
