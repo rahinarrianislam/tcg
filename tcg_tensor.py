@@ -33,8 +33,12 @@ def build_tensor(ecg_id, metadata=None):
     signal = filtfilt(b_bp, a_bp, signal, axis=0)
 
     # Detect QRS markers
-    peaks = processing.xqrs_detect(sig=signal[:, 0], fs=fit.FS, verbose=False)
-    peaks = peaks[(peaks >= fit.PRE) & (peaks + fit.POST <= len(signal))]
+    for column, detection_lead in enumerate(leads):
+        peaks = processing.xqrs_detect(sig=signal[:, column], fs=fit.FS, verbose=False)
+        peaks = np.asarray(peaks, dtype=np.intp)
+        peaks = peaks[(peaks >= fit.PRE) & (peaks + fit.POST <= len(signal))]
+        if peaks.size:
+            break
     if len(peaks) == 0:
         raise ValueError(f"No complete beat windows for ECG {ecg_id}")
     

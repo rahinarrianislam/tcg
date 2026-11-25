@@ -1,19 +1,17 @@
-import argparse
 import ast
 from pathlib import Path
 
 import pandas as pd
 
 from tcg_tensor import build_tensor, model
+from time import perf_counter 
+from joblib import Parallel, delayed, parallel_config
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
-MANIFEST = Path("tensor_cohort_manifest.csv")
+MANIFEST = Path("tensor_cohort_full_manifest.csv")
 COMPLETED = Path("tensor_cohort_completed.txt")
 
-def select_cohort(
-        records, 
-        split_plan=(("train", 1, 8, 40), ("validation", 9, 9, 10), ("test", 10, 10, 10))
-):
+def select_cohort(records):
     statements = pd.read_csv(model.DATA / "scp_statements.csv", index_col=0)
     code_to_class = statements.loc[
         statements["diagnostic"] == 1, "diagnostic_class"
@@ -24,114 +22,108 @@ def select_cohort(
         mapped = {code: score for code, score in codes.items() if code in code_to_class}
         if mapped:
             return code_to_class[max(mapped, key=mapped.get)]
-        
-        # use max one ECG per patient across cohort
-    shuffled = records.dropna(subset=["patient_id"]).sample(frac=1, random_state=42)
-    shuffled = shuffled.assign(label=shuffled["scp_codes"].map(get_label))
-    selected = []
-    used_patients = set()
 
-    for split, first_fold, last_fold, per_class in split_plan:
-        for label in CLASSES:
-            eligible = shuffled.loc[
-                shuffled["strat_fold"].between(first_fold, last_fold)
-                & shuffled["label"].eq(label)
-                & ~shuffled["patient_id"].isin(used_patients)
-                & ~shuffled["patient_id"].isin(used_patients)
-            ].drop_duplicates("patient_id")
+    # Keep labeled ECG & assign split from PTB-XL fold
+    cohort = records.dropna(subset=["patient_id", "strat_fold"]).copy()
+    cohort["label"] = cohort["scp_codes"].map(get_label)
+    cohort = cohort.loc[
+        cohort["label"].isin(CLASSES) & cohort["strat_fold"].between(1, 10)
+    ].copy()
 
-            chosen = eligible.head(per_class)
-            if len(chosen) != per_class:
-                raise ValueError(f"Too few eligible patients for {split}/{label}")
-            
-            used_patients.update(chosen["patient_id"])
-            selected.append(
-                chosen[["patient_id", "strat_fold", "label"]].assign(split=split)
-            )
+    split_by_fold = {
+        **dict.fromkeys(range(1, 9), "train"),
+        9: "validation",
+        10: "test",
+    }
+    cohort["split"] = cohort["strat_fold"].map(split_by_fold)
 
-    return pd.concat(selected).reset_index()
+    if cohort.groupby("patient_id")["split"].nunique().gt(1).any():
+        raise ValueError("A patient appears in multiple splits.")
+    if not cohort.index.is_unique:
+        raise ValueError("Duplicate ECG IDs would write to same tensor file.")
+    
+    return cohort[["patient_id", "strat_fold", "label", "split"]].reset_index()
+
+
+def extract(ecg_id, metadata):
+    try:
+        build_tensor(ecg_id, metadata=metadata)
+        if not Path(f"tcg_tensor_{ecg_id}.npz").is_file():
+            raise RuntimeError("Tensor file missing after extraction.")
+    except (OSError, ValueError, RuntimeError) as exc:
+        return ecg_id, str(exc)
+    
+    return ecg_id, None
+
 
 def main():
     records = pd.read_csv(model.DATA / "ptbxl_database.csv", index_col="ecg_id")
 
-    if MANIFEST.exists():
-        cohort = pd.read_csv(MANIFEST)
-    else:
-        cohort = select_cohort(records)
-        cohort.to_csv(MANIFEST, index=False)
+    cohort = select_cohort(records)
 
-    print(cohort.groupby(["split", "label"]).size().unstack().to_string(), flush=True)
+    # Save full recording list before extraction onset
+    temporary = MANIFEST.with_suffix(".tmp")
+    cohort.to_csv(temporary, index=False)
+    temporary.replace(MANIFEST)
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--train-per-class", type=int)
-    args = parser.parse_args()
-
-    to_extract = cohort
-
-    if args.train_per_class is not None:
-        train_rows = cohort.loc[cohort["split"].eq("train")]
-        counts = train_rows["label"].value_counts().reindex(CLASSES, fill_value=0)
-
-        if counts.nunique() != 1:
-            raise ValueError("Expected equal training counts per class in manifest.")
-        
-        current = int(counts.iloc[0])
-        if args.train_per_class < current:
-            parser.error(f"The manifest already has {current} training ECGs per class.")
-
-        extra_per_class = args.train_per_class - current
-        if extra_per_class:
-            # Exclude patients already selected in split
-            eligible = records.loc[~records["patient_id"].isin(cohort["patient_id"])]
-            additions = select_cohort(
-                eligible, 
-                split_plan=(("train", 1, 8, extra_per_class),),
-            )
-            cohort = pd.concat([cohort, additions], ignore_index=True)
-
-            # write new manifest before replacing saved one
-            temporary = MANIFEST.with_suffix(".tmp")
-            cohort.to_csv(temporary, index=False)
-            temporary.replace(MANIFEST)
-            print(f"Added {len(additions)} training ECGs to the manifest.", flush=True)
-
-        # resume pending training fits
-        to_extract = cohort.loc[cohort["split"].eq("train")]
-
-    print(cohort.groupby(["split", "label"]).size().unstack().to_string(), flush=True)
+    print(cohort.groupby(["split", "label"]).size().unstack(fill_value=0), flush=True)
 
     # resume ECGs recorded as complete (w/ existing tensor files)
-    completed = set(COMPLETED.read_text().splitlines() if COMPLETED.exists() else set())
-    ready = 0
+    completed = (
+        set(COMPLETED.read_text().splitlines())
+        if COMPLETED.exists()
+        else set()
+    )
+
+    # Reuse prev fit if completion entry & tensor exist
+    pending = []
+    for ecg_id in cohort["ecg_id"]:
+        ecg_id=int(ecg_id)
+        output = Path(f"tcg_tensor_{ecg_id}.npz")
+        if str(ecg_id) not in completed or not output.is_file():
+            pending.append(ecg_id)
+
+    
+    reused = len(cohort) - len(pending)
+    print(f"Full target: {len(cohort)} | Reusing: {reused} | To fit: {len(pending)}",
+          flush=True)
+    if not pending:
+        return
+    
+    start = perf_counter()
+    saved = 0
     failures = []
 
-    for position, row in enumerate(to_extract.itertuples(index=False), start=1):
-        ecg_id = int(row.ecg_id)
-        output = Path(f"tcg_tensor_{ecg_id}.npz")
-        if str(ecg_id) in completed and output.is_file():
-            ready += 1
-            continue
-        
-        print(f"[{position}/{len(to_extract)}] {row.split} {row.label} ECG {ecg_id}", flush=True)
-        try:
-            build_tensor(ecg_id, metadata=records)
-            if not output.is_file():
-                raise RuntimeError(f"Expected output file is missing: {output}")
-        except (OSError, ValueError, RuntimeError) as exc:
-            failures.append(ecg_id)
-            print(f"ECG {ecg_id} failed: {exc}", flush=True)
-            continue
+    # Each worker fits one ECG using own metadata row
+    with parallel_config(backend="loky", n_jobs=4, inner_max_num_threads=1):
+        results=Parallel(return_as="generator_unordered", batch_size=1)(
+            delayed(extract)(ecg_id, records.loc[[ecg_id], ["filename_hr"]])
+            for ecg_id in pending
+        )
 
-        # record progress after tensor is saved
-        with COMPLETED.open("a") as handle:
-            handle.write(f"{ecg_id}\n")
-        ready += 1
+        with COMPLETED.open("a", buffering=1) as log:
+            for attempted, (ecg_id, error) in enumerate(results, start=1):
+                if error is None:
+                    log.write(f"{ecg_id}\n")
+                    saved +=1
+                else:
+                    failures.append(ecg_id)
+                    print(f"ECG {ecg_id} failed: {error}", flush=True)
 
-    print(f"\nCompleted {ready}/{len(to_extract)} ECGs.")
+                if attempted % 100 == 0:
+                    elapsed = perf_counter() - start
+                    remaining = len(pending) - attempted
+                    hours_left = elapsed / attempted * remaining / 3600
+                    print(
+                        f"Attempted {attempted}/{len(pending)} | "
+                        f"Saved {saved} | Failed {len(failures)} | "
+                        f"Estimated {hours_left:.1f} hours left",
+                        flush=True,
+                    )
+
+    print(f"Usable tensors: {reused + saved}/{len(cohort)}", flush=True)
     if failures:
-        print("Failed ECG IDs: ", failures)
-
+        print("Failed ECG IDs:", failures)
 
 if __name__ == "__main__":
     main()
-

@@ -9,8 +9,8 @@ from torch import nn
 
 from tcg_tensor_cnn import CLASSES, LEADS, TensorCNN
 
-def load_cohort():
-    manifest = pd.read_csv("tensor_cohort_manifest.csv")
+def load_cohort(test_ids=None):
+    manifest = pd.read_csv("tensor_cohort_full_manifest.csv")
     completed = {
         int(line) for line in Path("tensor_cohort_completed.txt").read_text().splitlines()
         if line.strip()
@@ -41,6 +41,8 @@ def load_cohort():
 
 
         data[row.split].append((sequence, CLASSES.index(row.label)))
+        if test_ids is not None and row.split == "test":
+            test_ids.append(int(row.ecg_id))
         retained.append({"split": row.split, "label": row.label})
 
     counts = pd.crosstab(pd.DataFrame(retained)["split"], pd.DataFrame(retained)["label"])
@@ -91,7 +93,7 @@ def main():
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     loss_fn = nn.CrossEntropyLoss()
     x, mask, labels = train
-    best_auc = -1.0
+    best_acc = -1.0
 
     # select epoch via validation AUROC; evaluate
     for epoch in range(1, 21):
@@ -103,10 +105,11 @@ def main():
             loss.backward()
             optimizer.step()
 
-        val_auc, _ = evaluate(model, validation)
-        print(f"Epoch {epoch:02d} | validation macro AUROC score {val_auc:.4f}", flush=True)
-        if val_auc > best_auc:
-            best_auc = val_auc
+        _, val_predictions = evaluate(model, validation)
+        val_acc = accuracy_score(validation[2].numpy(), val_predictions)
+        print(f" Epoch {epoch:02d} | validation accuracy {val_acc:.2%}", flush=True)
+        if val_acc > best_acc:
+            best_acc = val_acc
             best_epoch = epoch
             best_state = deepcopy(model.state_dict())
 
@@ -114,7 +117,7 @@ def main():
     test_auc, predictions = evaluate(model, test)
     true_labels = test[2].numpy()
 
-    print(f"\nBest epoch: {best_epoch} | validation macro AUROC: {best_auc:.4f}")
+    print(f"\nBest epoch: {best_epoch} | validation macro AUROC: {best_acc:.4f}")
     print(f"Test macro AUROC: {test_auc:.4f}")
     print(f"Test accuracy: {accuracy_score(true_labels, predictions):.2%}")
     print(classification_report(
