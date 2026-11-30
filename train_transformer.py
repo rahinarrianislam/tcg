@@ -20,7 +20,7 @@ class BeatTransformer(nn.Module):
             dropout=0.1,
             batch_first=True,
         )
-        self.encoder = nn.TransformerEncoder(layer, num_layers=1)
+        self.encoder = nn.TransformerEncoder(layer, num_layers=2)
         self.classifier = nn.Linear(48 + 2 * 90, len(CLASSES))
 
     def forward(self, x, mask):
@@ -65,9 +65,9 @@ def main():
     test = pack_batch(cohort["test"], mean, std)
 
     model = BeatTransformer()
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.003)
     loss_fn = nn.CrossEntropyLoss()
-    best_auc = -1.0
+    best_acc = -1.0
 
     for epoch in range(1, 21):
         model.train()
@@ -78,11 +78,12 @@ def main():
             loss.backward()
             optimizer.step()
 
-        val_auc, _ = evaluate(model, validation)
-        print(f"Epoch {epoch:02d} | validation macro AUROC score {val_auc:.4f}", flush=True)
+        _, val_predictions = evaluate(model, validation)
+        val_acc = accuracy_score(validation[2].numpy(), val_predictions)
+        print(f"Epoch {epoch:02d} | validation accuracy {val_acc:.2%}", flush=True)
 
-        if val_auc > best_auc:
-            best_auc = val_auc
+        if val_acc > best_acc:
+            best_acc = val_acc
             best_epoch = epoch
             best_state = deepcopy(model.state_dict())
 
@@ -90,7 +91,7 @@ def main():
     test_auc, predictions = evaluate(model, test)
     true_labels = test[2].numpy()
 
-    print(f"\nBest epoch: {best_epoch} | validation macro AUROC score: {best_auc:.4f}")
+    print(f"\nBest epoch: {best_epoch} | validation accuracy: {best_acc:.2%}")
     print(f"Test macro AUROC: {test_auc:.4f}")
     print(f"Test accuracy: {accuracy_score(true_labels, predictions):.2%}")
     print(classification_report(

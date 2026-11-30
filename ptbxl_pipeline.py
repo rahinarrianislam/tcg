@@ -155,7 +155,7 @@ def process_ptbxl(data_path, batch_size=1000):
                 batch_out_df.to_csv("ptbxl_10cdf_features_v1.csv", index=False)
                 first_batch = False
             else:
-                #mode='a' appends to existing file
+                # mode='a' appends to existing file
                 batch_out_df.to_csv("ptbxl_10cdf_features_v1.csv", mode='a', header=False, index=False)
 
 if __name__ == "__main__":
