@@ -3,7 +3,7 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
-from tcg_tensor import build_tensor, model
+from preprocessing.tcg_tensor import build_tensor, model
 
 def main():
     # Sample training folds 1-8

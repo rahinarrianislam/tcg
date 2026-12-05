@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from tcg_tensor import build_tensor, model
+from preprocessing.tcg_tensor import build_tensor, model
 from time import perf_counter 
 from joblib import Parallel, delayed, parallel_config
 

@@ -7,7 +7,7 @@ import torch
 from sklearn.metrics import accuracy_score, classification_report, roc_auc_score
 from torch import nn
 
-from tcg_tensor_cnn import CLASSES, LEADS, TensorCNN
+from models.cnn.tcg_tensor_cnn import CLASSES, LEADS, TensorCNN
 
 def load_cohort(test_ids=None):
     manifest = pd.read_csv("tensor_cohort_full_manifest.csv")

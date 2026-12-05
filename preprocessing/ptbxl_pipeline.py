@@ -15,7 +15,7 @@ import numpy as np
 from joblib import Parallel, delayed
 
 # Import 10-CDF functions & constants
-from fit import fit_beat, features, PRE, POST, FS
+from preprocessing.fit import fit_beat, features, PRE, POST, FS
 
 def get_label(scp_codes, code_to_super):
     diag = {c: v for c, v in scp_codes.items() if c in code_to_super}

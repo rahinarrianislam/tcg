@@ -165,7 +165,7 @@ def main():
         pd.read_csv(predictions)[["ecg_id", "actual", "predicted"]],
         on="ecg_id", validate="one_to_one",
     )
-    from tcg_tensor_cnn import CLASSES as MODEL_CLASSES
+    from models.cnn.tcg_tensor_cnn import CLASSES as MODEL_CLASSES
     norm = MODEL_CLASSES.index("NORM")
     abnormal = comparison.loc[comparison["actual"].ne(norm)]
 

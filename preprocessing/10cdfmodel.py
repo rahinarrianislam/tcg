@@ -5,8 +5,8 @@ import time
 from pathlib import Path
 from unittest.mock import patch
 
-import ptbxl_pipeline as pipeline
-import fit
+from preprocessing import ptbxl_pipeline as pipeline
+from preprocessing import fit
 import numpy as np
 import pandas as pd
 from scipy.optimize import least_squares

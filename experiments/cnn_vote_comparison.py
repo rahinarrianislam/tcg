@@ -9,7 +9,7 @@ import wfdb
 from scipy.signal import butter, filtfilt, iirnotch, resample_poly
 from torch import nn
 
-from tcg_tensor import fit, model
+from preprocessing.tcg_tensor import fit, model
 
 LEADS = ("II", "V1", "V5")
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
@@ -18,7 +18,7 @@ CACHE = Path("paired_median_ii_v1_v5.npz")
 
 def load_cnn_architecture():
     # load cnn_3lead_v1.py block & net definitions
-    source = Path("cnn_3lead_v1.py").read_text()
+    source = Path("models/cnn/cnn_3lead_v1.py").read_text()
     classes = [
         node for node in ast.parse(source).body
         if isinstance(node, ast.ClassDef) and node.name in {"Block", "Net"}
@@ -27,7 +27,7 @@ def load_cnn_architecture():
         raise ValueError("Expected Block and Net in cnn_3lead_v1.py.")
     namespace = {"torch": torch, "nn": nn}
     module = ast.Module(body=classes, type_ignores=[])
-    exec(compile(module, "cnn_3lead_v1.py", "exec"), namespace)
+    exec(compile(module, "models/cnn/cnn_3lead_v1.py", "exec"), namespace)
     return namespace["Net"]
 
 def paired_beats(ecg_id, record_path):
@@ -93,9 +93,9 @@ def prepare():
     temporary.replace(CACHE)
 
 
-def train_one(net_class, x, y, train, name):
+def train_one(net_class, x, y, train, name, seed=0, stop_epoch=None):
     # reset seed so inputs get same initialization & batch order
-    torch.manual_seed(0)
+    torch.manual_seed(seed)
     x_train = torch.from_numpy(x[train])
     x_val = torch.from_numpy(x[~train])
     y_train = torch.from_numpy(y[train]).long()
@@ -124,16 +124,20 @@ def train_one(net_class, x, y, train, name):
 
         net.eval()
         with torch.no_grad():
-            pred = torch.cat([net(batch).argmax(1) for batch in x_val.split(512)])
+            probabilities = torch.cat([net(batch).softmax(1) for batch in x_val.split(512)])
+            pred = probabilities.argmax(1)
         correct = pred.eq(y_val)
+        if epoch == stop_epoch:
+            return net, mean, std, probabilities.numpy()
         if best_correct is None or correct.sum() > best_correct.sum():
             best_correct = correct.clone()
             best_epoch = epoch
+            best_probabilities = probabilities.clone()
         print(f"{name} epoch {epoch:02}: {correct.float().mean():.2%}", flush=True)
 
 
     print(f"{name} best epoch {best_epoch}: {best_correct.sum()}/{len(y_val)} correct")
-    return best_correct
+    return best_probabilities.numpy()
 
 
 if __name__ == "__main__":

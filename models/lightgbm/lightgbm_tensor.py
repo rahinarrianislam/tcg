@@ -2,7 +2,7 @@ import numpy as np
 from lightgbm import LGBMClassifier
 from sklearn.metrics import accuracy_score, classification_report, roc_auc_score
 
-from train_tensor import CLASSES, load_cohort
+from models.cnn.train_tensor import CLASSES, load_cohort
 
 
 def summarize_ecgs(examples):

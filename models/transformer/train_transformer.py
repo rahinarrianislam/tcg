@@ -4,7 +4,7 @@ import torch
 from sklearn.metrics import accuracy_score, classification_report
 from torch import nn
 
-from train_tensor import CLASSES, evaluate, load_cohort, pack_batch
+from models.cnn.train_tensor import CLASSES, evaluate, load_cohort, pack_batch
 
 
 class BeatTransformer(nn.Module):
@@ -65,7 +65,7 @@ def main():
     test = pack_batch(cohort["test"], mean, std)
 
     model = BeatTransformer()
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.003)
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.0003)
     loss_fn = nn.CrossEntropyLoss()
     best_acc = -1.0
 
