@@ -12,3 +12,8 @@ tensors/
 robots.txt
 wget-log
 .vscode/
+
+# Local experiment logs and execution records
+*.log
+/tensor_cohort_completed.txt
+/sttc_two_cases.zip
