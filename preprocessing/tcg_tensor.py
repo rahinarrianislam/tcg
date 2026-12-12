@@ -33,6 +33,7 @@ def build_tensor(ecg_id, metadata=None):
     signal = filtfilt(b_bp, a_bp, signal, axis=0)
 
     # Detect QRS markers
+    # use first lead w/ complete windows (align beats on all 3 leads)
     for column, detection_lead in enumerate(leads):
         peaks = processing.xqrs_detect(sig=signal[:, column], fs=fit.FS, verbose=False)
         peaks = np.asarray(peaks, dtype=np.intp)
