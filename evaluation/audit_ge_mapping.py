@@ -87,6 +87,7 @@ def main():
 
     pd.DataFrame(crosswalk).to_csv(OUT / "candidate_crosswalk.csv", index=False)
 
+    # compare GE interpretations against PTB-XL reference labels
     results = []
     for ecg_id, row in validation.iterrows():
         reference = ast.literal_eval(row["scp_codes"])
@@ -118,6 +119,8 @@ def main():
         definite, uncertain, ambiguous = set(), set(), set()
         for concept, score in concepts:
             labels = concept_classes.get(int(concept), set()) - {"NORM"}
+
+            # set aside concepts mapping to x > 1 disease class
             if len(labels) > 1:
                 ambiguous.add(str(concept))
                 continue
@@ -194,6 +197,8 @@ def main():
 
     flagged = missed.loc[missed["ge_overall"].eq("abnormal")].copy()
     flagged["reference_class"] = flagged["actual"].map(dict(enumerate(MODEL_CLASSES)))
+
+    # count match even if GE names other definite classes
     flagged["same_class"] = [
         label in classes.split("|")
         for label, classes in zip(
