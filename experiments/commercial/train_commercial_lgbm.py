@@ -26,7 +26,7 @@ SOURCES = {
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
 CLASS_TO_IDX = {c: i for i, c in enumerate(CLASSES)}
 TARGET_LEADS = {"II", "V1", "V5"}
-LEAD_RE = re.compile(r"(?:^|_)(I|II|III|aVR|avL|aVF|V1|V2|V3|V4|V5|V6)(?:$|_)")
+LEAD_RE = re.compile(r"(?:^|_)(I|II|III|aVR|aVL|aVF|V1|V2|V3|V4|V5|V6)(?:$|_)")
 
 
 def is_target_3lead(col):

@@ -79,7 +79,7 @@ def main():
     matched = cohort.loc[cohort.ecg_id.isin(common)].copy()
 
     assert matched.ecg_id.is_unique
-    assert len(matched) > 0
+    assert len(matched) == len(cohort), "Incomplete matched cohort"
 
     print("\n=== COMMON COHORT ===")
     print(f"ECGs: {len(matched):,}")

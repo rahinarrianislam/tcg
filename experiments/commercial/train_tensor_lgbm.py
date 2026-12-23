@@ -41,11 +41,22 @@ def build_feature_names(sample_npz):
 
 
 def extract_one(ecg_id):
-    d = np.load(TENSOR_DIR / f"tcg_tensor_{ecg_id}.npz", allow_pickle=True)
+    d = np.load(TENSOR_DIR / f"tcg_tensor_{ecg_id}.npz", allow_pickle=False)
     tensor = d["tensor"]            # (3, 10, 3, B)
     baseline = d["baseline_mV"]     # (3, B)
     qrs = d["qrs_samples"]          # (B,)
     fs = float(d["sampling_hz"])
+
+    # verify tensor identity & beat alignment
+    assert d["ecg_id"].item() == ecg_id
+    assert tuple(d["leads"]) == ("II", "V1", "V5")
+    assert tensor.shape == (3, 10, 3, len(qrs))
+    assert baseline.shape == (3, len(qrs))
+    assert fs == 360
+    assert len(qrs) > 0
+    assert np.all(np.diff(qrs) > 0)
+    assert np.isfinite(tensor).all()
+    assert np.isfinite(baseline).all()
 
     t_med = np.nanmedian(tensor, axis=3).reshape(-1)
     t_std = np.nanstd(tensor, axis=3).reshape(-1)
@@ -70,15 +81,9 @@ def extract_one(ecg_id):
 
 
 def load_or_build_features(cohort):
-    if CACHE_CSV.exists():
-        print(f"Loading cached tensor features from {CACHE_CSV}...")
-        df = pd.read_csv(CACHE_CSV)
-        if len(df) == len(cohort) and np.array_equal(df["ecg_id"].to_numpy(), cohort["ecg_id"].to_numpy()):
-            return df
-        
     print(f"Extracting summary features from {len(cohort):,} tensor .npz files...")
     first_id = int(cohort["ecg_id"].iloc[0])
-    sample_npz = np.load(TENSOR_DIR / f"tcg_tensor_{first_id}.npz", allow_pickle=True)
+    sample_npz = np.load(TENSOR_DIR / f"tcg_tensor_{first_id}.npz", allow_pickle=False)
     feat_names = build_feature_names(sample_npz)
 
     rows = []
