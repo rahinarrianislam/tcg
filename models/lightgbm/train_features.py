@@ -15,7 +15,7 @@ warnings.filterwarnings("ignore")
 
 # 1. Load extracted features
 print("Loading heartbeat dataset...")
-df = pd.read_csv("ptbxl_10cdf_features.csv")
+df = pd.read_csv("ptbxl_10cdf_features_v1.csv")
 
 # Drop plausible blank labels
 df = df.dropna(subset=['Label'])
