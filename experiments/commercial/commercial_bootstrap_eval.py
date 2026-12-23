@@ -12,7 +12,7 @@ from sklearn.preprocessing import label_binarize
 
 PROBS_DIR = Path("results/commercial/probs")
 OUTPUT = Path("results/commercial")
-N_BOOT = 1000
+N_BOOT = 10000
 SEED = 42
 
 
@@ -41,11 +41,23 @@ def main():
 
     for f in files:
         name = f.stem.replace("_probs", "")
-        d = np.load(f, allow_pickle=True)
+        d = np.load(f, allow_pickle=False)
         ecg_ids = d["test_ecg_id"]
         patients = d["test_patient_id"]
         y = d["test_y"]
         proba = d["test_proba"]
+
+        # verify class order & prediction integrity
+        np.testing.assert_array_equal(
+            d["classes"], ["CD", "HYP", "MI", "NORM", "STTC"]
+        )
+        assert pd.Index(ecg_ids).is_unique
+        assert proba.shape == (len(y), 5)
+        assert np.isfinite(proba).all()
+        assert ((proba >= 0) & (proba <= 1)).all()
+        np.testing.assert_allclose(
+            proba.sum(axis=1), 1.0, atol=1e-6
+        )
 
         if ref_ecg_ids is None:
             ref_ecg_ids, ref_patients, ref_y = ecg_ids, patients, y
@@ -53,6 +65,7 @@ def main():
         else:
             assert np.array_equal(ref_ecg_ids, ecg_ids), f"ECG ID mismatch in {name}"
             assert np.array_equal(ref_y, y), f"Label mismatch in {name}"
+            np.testing.assert_array_equal(ref_patients, patients)
 
         data[name] = proba
 
@@ -66,6 +79,8 @@ def main():
         for _ in range(N_BOOT)
     ]
 
+    bootstrap_results = {}
+    point_results = {}
     rows = []
     for name, proba in data.items():
         point = score_all(ref_y, proba, n_classes)
@@ -83,12 +98,47 @@ def main():
         for k, v in point.items():
             lo, hi = np.percentile(boot_scores[k], [2.5, 97.5])
             row[k] = f"{v:.4f} [{lo:.4f}, {hi:.4f}]"
+            bootstrap_results[name] = boot_scores
+            point_results[name] = point
         rows.append(row)
 
     out_df = pd.DataFrame(rows)
     out_df.to_csv(OUTPUT / "commercial_bootstrap_ci.csv", index=False)
     print("=== FOLD 10 PATIENT-BOOTSTRAP 95% CIs ===")
     print(out_df.to_string(index=False))
+
+    # compare models w/ identical patients resample
+    reference = "TCG_10CDF_3lead"
+    comparisons = []
+
+    for name in bootstrap_results:
+        if name == reference:
+            continue
+
+        for metric in point_results[reference]:
+            delta = (
+                np.asarray(bootstrap_results[reference][metric])
+                - np.asarray(bootstrap_results[name][metric])
+            )
+
+            lo, hi = np.percentile(delta, [2.5, 97.5])
+
+            comparisons.append({
+                "comparison": f"TCG - {name}",
+                "metric": metric,
+                "difference": (
+                    point_results[reference][metric]
+                    - point_results[name][metric]
+                ),
+                "ci_lower": lo,
+                "ci_upper": hi,
+            })
+
+    paired = pd.DataFrame(comparisons)
+    paired.to_csv(OUTPUT / "commercial_paired_ci.csv", index=False)
+
+    print("\n=== PAIRED MODEL DIFFERENCES")
+    print(paired.round(4).to_string(index=False))
 
 
 if __name__ == "__main__":
