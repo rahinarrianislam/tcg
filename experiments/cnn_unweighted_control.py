@@ -150,6 +150,9 @@ if __name__ == "__main__":
     measured = train_one(net_class, x[:, 0], y, train, "Measured")
     rebuilt = train_one(net_class, x[:, 1], y, train, "Reconstructed")
 
+    measured = measured.argmax(axis=1) == y[~train]
+    rebuilt = rebuilt.argmax(axis=1) == y[~train]
+
 
     print(f"Measured correct / reconstructed wrong: {(measured & ~rebuilt).sum()}")
     print(f"Reconstructed correct / measured wrong: {(rebuilt & ~measured).sum()}")
