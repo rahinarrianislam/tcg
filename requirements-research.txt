@@ -1,0 +1,10 @@
+# Additional research dependencies from the development environment
+-r requirements-core.txt
+
+scikit-learn==1.9.1
+lightgbm==4.7.0
+torch==2.15.0
+PyWavelets==1.10.0
+shap==0.54.1
+optuna==5.0.0
+tqdm==4.70.1
