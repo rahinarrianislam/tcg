@@ -10,10 +10,10 @@ from scipy.signal import butter, filtfilt, iirnotch, resample_poly
 from torch import nn
 
 from preprocessing.tcg_tensor import fit, model
+from experiments.paired_cache import load_paired
 
 LEADS = ("II", "V1", "V5")
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
-CACHE = Path("paired_median_ii_v1_v5.npz")
 
 
 def load_cnn_architecture():
@@ -70,29 +70,6 @@ def paired_beats(ecg_id, record_path):
     return np.stack([np.median(measured, axis=0), np.median(rebuilt, axis=0)])
 
 
-def prepare():
-    records = pd.read_csv(model.DATA / "ptbxl_database.csv", index_col="ecg_id")
-    manifest = pd.read_csv("tensor_cohort_full_manifest.csv")
-    completed = set(Path("tensor_cohort_completed.txt").read_text().splitlines())
-    rows = manifest.loc[
-        manifest["split"].isin(["train", "validation"])
-        & manifest["ecg_id"].astype(str).isin(completed)
-    ]
-
-    x = np.empty((len(rows), 2, len(LEADS), len(fit.T_AX)), dtype=np.float32)
-    for i, row in enumerate(rows.itertuples(index=False)):
-        path = model.DATA / records.at[row.ecg_id, "filename_hr"]
-        x[i] = paired_beats(row.ecg_id, path)
-        if (i + 1) % 100 == 0 or i == 0:
-            print(f"Prepared {i + 1}/{len(rows)} ECGs", flush=True)
-
-    
-    y = np.array([CLASSES.index(label) for label in rows["label"]])
-    temporary = CACHE.with_suffix(".tmp.npz")
-    np.savez(temporary, x=x, y=y, train=rows["split"].eq("train").to_numpy())
-    temporary.replace(CACHE)
-
-
 def train_one(net_class, x, y, train, name, seed=0):
     # reset seed so inputs get same initialization & batch order
     torch.manual_seed(seed)
@@ -140,10 +117,7 @@ def train_one(net_class, x, y, train, name, seed=0):
 
 if __name__ == "__main__":
     net_class = load_cnn_architecture()
-    if not CACHE.exists():
-        prepare()
-    with np.load(CACHE) as saved:
-        x, y, train = saved["x"], saved["y"], saved["train"]
+    x, y, train = load_paired(paired_beats)
 
 
     print(f"Training ECGs: {train.sum()} | validation ECGs: {(~train).sum()}")

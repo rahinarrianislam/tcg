@@ -5,8 +5,9 @@ import pandas as pd
 import torch
 
 
+from experiments.paired_cache import load_paired
 from experiments.cnn_vote_comparison import (
-    CACHE, CLASSES, load_cnn_architecture, model, paired_beats, train_one,
+    CLASSES, load_cnn_architecture, model, paired_beats, train_one,
 )
 
 
@@ -27,8 +28,7 @@ def main():
     meta = pd.read_csv(model.DATA / "ptbxl_database.csv", index_col="ecg_id")
     assert rows.ecg_id.is_unique and meta.index.is_unique
 
-    with np.load(CACHE) as saved:
-        x, y, train = saved["x"], saved["y"], saved["train"]
+    x, y, train = load_paired(paired_beats)
 
     np.testing.assert_array_equal(train, dev.split.eq("train").to_numpy())
     np.testing.assert_array_equal(y, [CLASSES.index(s) for s in dev.label])

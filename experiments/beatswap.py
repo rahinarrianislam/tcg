@@ -5,8 +5,9 @@ import pandas as pd
 import torch
 
 
+from experiments.paired_cache import load_paired
 from experiments.cnn_vote_comparison import (
-    CACHE, CLASSES, load_cnn_architecture, model, paired_beats, train_one,
+    CLASSES, load_cnn_architecture, model, paired_beats, train_one,
 )
 
 
@@ -27,8 +28,7 @@ def main():
     meta = pd.read_csv(model.DATA / "ptbxl_database.csv", index_col="ecg_id")
     assert rows.ecg_id.is_unique and meta.index.is_unique
 
-    with np.load(CACHE) as saved:
-        x, y, train = saved["x"], saved["y"], saved["train"]
+    x, y, train = load_paired(paired_beats)
 
     np.testing.assert_array_equal(train, dev.split.eq("train").to_numpy())
     np.testing.assert_array_equal(y, [CLASSES.index(s) for s in dev.label])
@@ -49,6 +49,7 @@ def main():
     ]
     models = {}
 
+    # replay fixed epochs, verify both seeds on Fold 9 before input comparison
     for name, view, epochs, expected in settings:
         models[name] = []
         validation = []
@@ -64,6 +65,8 @@ def main():
             with np.load(path) as saved:
                 ids = pd.Index(field(saved, "ecg_id", "ecg_ids", "ids").ravel())
                 assert ids.is_unique and len(ids) == len(val_ids)
+
+                # align saved probabilities by ECG ID (before replay check)
                 order = ids.get_indexer(val_ids)
                 assert (order >= 0).all()
                 labels = field(saved, "actual", "labels", "y", "y_true").ravel()
@@ -87,6 +90,7 @@ def main():
         choices = []
         print(f"\nEnsemble trained on {trained} beats")
 
+        # swap input, keep trained weights & normalization fixed
         for view, source in enumerate(("measured", "reconstructed")):
             inputs = torch.from_numpy(x[~train, view])
             scores = []
@@ -122,6 +126,8 @@ def main():
                   f" | STTC correct {correct[actual == 'STTC'].sum()}/338")
 
         m, r = choices
+
+        # count only direct switches between wrong label & assigned class
         for label, wrong in [("MI", "CD"), ("MI", "HYP"), ("STTC", "MI")]:
             lost = ((actual == label) & (m == label) & (r == wrong)).sum()
             gained = ((actual == label) & (m == wrong) & (r == label)).sum()
