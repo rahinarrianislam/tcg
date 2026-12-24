@@ -1,0 +1,76 @@
+import unittest
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import pandas as pd
+
+from preprocessing import tensorcohort as cohort
+
+
+class TestCohort(unittest.TestCase):
+
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+
+        root = Path(temporary.name)
+
+        self.enterContext(
+            patch.object(cohort.model, "DATA", root)
+        )
+
+        statements = pd.DataFrame(
+            {
+                "diagnostic": [1, 1, 0],
+                "diagnostic_class": ["MI", "HYP", "CD"],
+            },
+            index=["A", "B", "X"],
+        )
+
+        statements.to_csv(root / "scp_statements.csv")
+
+        self.rows = pd.DataFrame(
+            {
+                "patient_id": [1, 2, 3, 4],
+                "strat_fold": [8, 9, 10, 1],
+                "scp_codes": [
+                    "{'A': 90}",
+                    "{'A': 20, 'B': 90}",
+                    "{'B': 60}",
+                    "{'X': 90}",
+                ],
+            },
+            index=pd.Index(
+                [10, 11, 12, 13],
+                name="ecg_id",
+            ),
+        )
+
+    def test_mapping(self):
+        result = cohort.select_cohort(self.rows)
+
+        self.assertEqual(
+            result["split"].tolist(),
+            ["train", "validation", "test"],
+        )
+
+        self.assertEqual(
+            result["label"].tolist(),
+            ["MI", "HYP", "HYP"],
+        )
+
+    def test_leakage(self):
+        self.rows.loc[11, "patient_id"] = 1
+
+        with self.assertRaisesRegex(ValueError, "patient"):
+            cohort.select_cohort(self.rows)
+
+    def test_duplicate(self):
+        duplicated = pd.concat(
+            [self.rows, self.rows.iloc[:1]]
+        )
+
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            cohort.select_cohort(duplicated)
