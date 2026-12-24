@@ -17,3 +17,52 @@ wget-log
 *.log
 /tensor_cohort_completed.txt
 /sttc_two_cases.zip
+
+# Local research outputs
+/results/
+/checkpoints/
+/artifacts/
+/runs/
+/logs/
+
+# Locally downloaded research datasets
+/ptbxl_plus/
+/datasets/
+/data/
+/wearable_data/
+
+# Model checkpoints
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+*.safetensors
+
+# Generated arrays and caches
+*.npz
+*.npy
+*.sqlite
+*.sqlite3
+*.parquet
+*.h5
+*.hdf5
+
+# Temporary experiment files
+*.tmp
+*.tmp.csv
+*.tmp.npz
+
+# Local environments and test caches
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local credentials
+.env
+.env.local
+
+# macOS metadata
+.DS_Store
