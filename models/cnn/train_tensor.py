@@ -21,10 +21,18 @@ def load_cohort(test_ids=None):
 
     for row in manifest.itertuples(index=False):
         path = Path(f"tcg_tensor_{row.ecg_id}.npz")
-        if row.ecg_id not in completed or not path.is_file():
+        if row.ecg_id not in completed:
             continue
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing completed tensor: {path}")
 
         with np.load(path) as saved:
+
+            assert saved["ecg_id"].item() == row.ecg_id
+            assert saved["sampling_hz"].item() == 360
+            assert saved["tensor"].shape[-1] == len(saved["qrs_samples"])
+            assert np.isfinite(saved["rmse_mV"]).all()
+
             tensor = saved["tensor"]
             if tuple(saved["leads"].tolist()) != LEADS:
                 raise ValueError(f"Unexpected leads in {path}")

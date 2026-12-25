@@ -1,3 +1,5 @@
+"""Compare waveform encodings and diagnostic training targets."""
+
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -112,6 +114,7 @@ def fingerprint(cohort, folds, y, targets, eligible, data):
         digest.update(str(a.shape).encode())
         digest.update(a.tobytes())
 
+    # Source edits change the fingerprint even when model settings stay fixed.
     for path in (
         Path(__file__),
         Path(wa.__file__),
@@ -150,6 +153,7 @@ def validate_scores(p, n, multiclass):
         "Probability outside [0, 1].",
     )
 
+    # Only mutually exclusive class probabilities must sum to one.
     if multiclass:
         np.testing.assert_allclose(
             p.sum(axis=1),
@@ -265,6 +269,7 @@ def fit_or_load(
         "Training and evaluation overlap.",
     )
 
+    # Check the saved fold and target identity before reusing predictions.
     if path.exists():
         with np.load(path, allow_pickle=False) as z:
             np.testing.assert_array_equal(
@@ -395,6 +400,7 @@ def generate_predictions(
     run,
     progress,
 ):
+    # Missing entries remain visible until every held fold has been populated.
     scores = np.full(
         (len(SEEDS), len(y), N_CLASSES),
         np.nan,
@@ -477,6 +483,7 @@ def optimize_thresholds(y, eligible, p):
     thresholds = np.zeros(N_CLASSES)
     rows = []
 
+    # Select a separate decision threshold for each diagnosis.
     for c, label in enumerate(CLASSES):
         mask = eligible[:, c]
 
@@ -703,6 +710,7 @@ def main():
 
     data = wa.prepare(cohort)
 
+    # The hybrid appends samples while the other views share a fixed feature budget.
     for view in VIEWS:
         x = data[view]
 
@@ -938,6 +946,7 @@ def main():
 
     seed_summary.to_csv(run / "seed_summary.csv")
 
+    # Changing the decision rule leaves score rankings unchanged.
     for rule in ("fixed", "optimized"):
         selected = ensemble[ensemble.rule == rule]
 

@@ -1,5 +1,6 @@
 import ast
 from pathlib import Path
+import numpy as np
 
 import pandas as pd
 
@@ -82,6 +83,17 @@ def main():
         output = Path(f"tcg_tensor_{ecg_id}.npz")
         if str(ecg_id) not in completed or not output.is_file():
             pending.append(ecg_id)
+        else:
+            # verify previously completed tensors before reuse
+            with np.load(output, allow_pickle=False) as saved:
+                assert saved["ecg_id"].item() == ecg_id
+                assert tuple(saved["leads"]) == ("II", "V1", "V5")
+                assert saved["sampling_hz"].item() == 360
+                assert saved["tensor"].shape == (
+                    3, 10, 3, len(saved["qrs_samples"])
+                )
+                assert np.isfinite(saved["tensor"]).all()
+                assert np.isfinite(saved["rmse_mV"]).all()
 
     
     reused = len(cohort) - len(pending)

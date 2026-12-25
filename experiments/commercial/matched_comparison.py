@@ -1,3 +1,5 @@
+"""Benchmark TCG against matched PTB-XL+ feature sets."""
+
 from pathlib import Path
 
 import numpy as np
@@ -61,6 +63,7 @@ def main():
     assert patients[0].isdisjoint(patients[2])
     assert patients[1].isdisjoint(patients[2])
 
+    # Use a common class order so probability columns line up across sources.
     y = np.array([CLASSES.index(c) for c in cohort.label])
 
     ids = cohort.ecg_id.to_numpy()[validation]
@@ -109,6 +112,7 @@ def main():
         ),
     })
 
+    # Apply the same cohort to every source before comparing lead subsets.
     for name, filename in SOURCES.items():
         print(f"\nLoading {name}", flush=True)
 
@@ -185,6 +189,7 @@ def main():
                     index=False,
                 )
 
+            # Ensemble predictions before scoring to retain agreement across seeds.
             ensemble = np.mean(predictions, axis=0)
 
             ensembles.append({

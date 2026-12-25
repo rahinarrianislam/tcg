@@ -25,6 +25,8 @@ def paired_inputs(ecg_id):
         raise ValueError(f"Unexpected tensor shape for ECG {ecg_id}: {t.shape}")
     
     n = t.shape[3]
+
+    # match 30 parameters per lead w/ 30 samples of fitted waveform
     wave = np.empty((3, 30, n), dtype=np.float32)
     for lead in range(3):
         for beat in range(n):
@@ -82,6 +84,8 @@ def run(data, view, seed):
     vx, vm, vy = pack_batch(data["validation"], mean, std)
 
     torch.manual_seed(seed)
+
+    # keep batch order independent of initialization/dropout
     order = torch.Generator().manual_seed(seed)
     net = BeatTransformer()
     optimizer = torch.optim.Adam(net.parameters(), lr=LR)
@@ -105,6 +109,8 @@ def run(data, view, seed):
         
         correct = int((p.argmax(1) == vy).sum())
         print(f"{view} seed {seed} epoch {epoch:02d} | {correct/len(vy):.2%}")
+
+        # keep earliest epoch on validation accuracy tie
         if correct > best:
             best, best_epoch, best_p = correct, epoch, p.numpy().copy()
 

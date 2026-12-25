@@ -1,3 +1,5 @@
+"""Measure reference class ranks and prediction margins."""
+
 from pathlib import Path
 
 import numpy as np
@@ -39,6 +41,7 @@ def analyze(model, y, p):
     winning_score = p[rows, pred]
     second_score = p[rows, second]
 
+    # The deficit uses the reference score. The margin uses the runner-up.
     deficit = winning_score - true_score
     margin = winning_score - second_score
 
@@ -54,6 +57,7 @@ def analyze(model, y, p):
         raise ValueError("Negative reference-score deficit.")
 
     # smallest multiplier needed to reach the winning score
+    # A zero reference score cannot overtake the winner by finite rescaling.
     required_multiplier = np.divide(
         winning_score,
         true_score,

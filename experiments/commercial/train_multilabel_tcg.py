@@ -1,3 +1,5 @@
+"""Fit one binary TCG classifier per diagnosis."""
+
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -162,6 +164,7 @@ def load_targets(cohort, folds):
         known,
     )
 
+    # Every positive diagnosis must also appear in the documented code set.
     if (positive & ~documented).any():
         raise ValueError("Positive class missing from documentation.")
 
@@ -242,6 +245,7 @@ def fingerprint(x, cohort, folds, targets, eligible):
         digest.update(str(array.shape).encode())
         digest.update(array.tobytes())
 
+    # Include source files so target logic changes invalidate cached predictions.
     for path in (
         Path(__file__),
         Path(wa.__file__),
@@ -362,6 +366,7 @@ def fit_or_load(
     path = run / f"{label}_seed{seed}.npz"
     model_path = run / f"{label}_seed{seed}.txt"
 
+    # A complete checkpoint pairs the fitted model with its held-out predictions.
     if path.exists() and model_path.exists():
         with np.load(path, allow_pickle=False) as z:
             np.testing.assert_array_equal(
@@ -478,6 +483,7 @@ def load_baseline(cohort, folds):
 
     predictions = []
 
+    # Compare against the same seed set used for the binary ensemble.
     for seed in SEEDS:
         path = BASELINE / f"qrs_t_seed{seed}.npz"
 
@@ -580,6 +586,7 @@ def evaluate(
             **metrics,
         })
 
+        # Store counts for each class separately because a recording may have several labels.
         cm = np.array([
             [metrics["TN"], metrics["FP"]],
             [metrics["FN"], metrics["TP"]],
@@ -803,6 +810,7 @@ def main():
                 index=False,
             )
 
+        # Independent class probabilities can sum to more than one.
         ensemble[:, c] = np.mean(scores, axis=0)
 
         check_scores(

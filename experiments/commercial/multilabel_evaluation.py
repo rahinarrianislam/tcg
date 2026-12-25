@@ -1,3 +1,5 @@
+"""Evaluate predictions against overlapping diagnostic labels."""
+
 from pathlib import Path
 
 import numpy as np
@@ -77,6 +79,7 @@ def load_data():
 
     rows = np.arange(len(y))
 
+    # The assigned label must be among the maximum-likelihood alternatives.
     if not highest[rows, y].all():
         raise ValueError("Invalid original label assignment.")
 
@@ -110,6 +113,7 @@ def load_data():
 def macro_recall(y, pred, mask, classes):
     recalls = []
 
+    # Restrict each recall denominator to reference cases inside this subset.
     for c in classes:
         selected = mask & (y == c)
 
@@ -275,6 +279,7 @@ def multilabel_ranking(
 ):
     results = []
 
+    # Rank classes within each ECG to assess coverage of additional diagnoses.
     for model in MODELS:
         p = predictions[model]
 
@@ -448,11 +453,13 @@ def paired_bootstrap(patients, hits):
     reference = hits["TCG_QRS_T"].astype(float)
 
     # retain complete ECG histories when resampling patients
+    # Compute paired differences before grouping repeated ECGs by patient.
     differences = np.column_stack([
         reference - hits[model].astype(float)
         for model in competitors
     ])
 
+    # Preserve both the gain and the number of recordings contributed by each patient.
     totals = np.column_stack([
         np.bincount(
             group,

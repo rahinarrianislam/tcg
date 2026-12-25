@@ -1,3 +1,5 @@
+"""Compare paired beat CNNs on PTB-XL fold 10."""
+
 from pathlib import Path
 
 import numpy as np
@@ -81,6 +83,7 @@ def main():
         print(f"Fold 9 {name} verified: {correct}/2146", flush=True)
 
     beats = np.empty((len(test), *x.shape[1:]), dtype=np.float32)
+    # Reconstruct each test beat once for the paired input comparison.
     for i, row in enumerate(test_meta.itertuples()):
         beats[i] = paired_beats(row.Index, model.DATA / row.filename_hr)
         if (i + 1) % 250 == 0:
@@ -98,6 +101,7 @@ def main():
                 p = torch.cat([net(b).softmax(1) for b in inputs.split(512)])
                 predictions.append(p.numpy())
 
+            # Combine seed probabilities before assigning one label to the recording.
             p = np.mean(predictions, axis=0)
             assert np.isfinite(p).all()
             result[name] = np.asarray(CLASSES)[p.argmax(1)]
@@ -138,6 +142,7 @@ def main():
     }
 
     for metric, mask in masks.items():
+        # Keep a patient's test recordings together in each bootstrap draw.
         counts = np.bincount(group[mask], minlength=len(patients))
         gains = np.bincount(group[mask], weights=delta[mask], minlength=len(patients))
         rng = np.random.default_rng(42)

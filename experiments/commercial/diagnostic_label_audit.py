@@ -1,3 +1,5 @@
+"""Audit overlapping diagnoses and tied PTB-XL labels."""
+
 import ast
 from pathlib import Path
 
@@ -38,6 +40,7 @@ def parse_codes(raw, mapping):
     winner = max(mapped, key=mapped.get)
     maximum = mapped[winner]
 
+    # A documented statement can have zero likelihood and thus lack positive support.
     documented = {
         mapping[code] for code in mapped
     }
@@ -140,6 +143,7 @@ def build_audit():
         for raw in meta.scp_codes
     ]
 
+    # Align the audit to the cohort before comparing assigned and recovered labels.
     audit = pd.concat(
         [
             cohort.reset_index(drop=True),
@@ -289,6 +293,7 @@ def compare_predictions(audit):
     for model in MODELS:
         p = predictions[model]
 
+        # Inspect the runner-up to capture additional supported diagnoses.
         order = np.argsort(
             -p,
             axis=1,
@@ -447,6 +452,7 @@ def hyp_subtypes(validation, predictions, statements):
 
     assigned = validation.label.eq("HYP").to_numpy()
 
+    # Subtype counts overlap when an ECG carries multiple hypertrophy codes.
     for code in hyp_codes:
         present = validation.hyp_codes.map(
             lambda value: code in value.split("|")

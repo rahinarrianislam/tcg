@@ -1,3 +1,5 @@
+"""Identify ECGs shared by TCG and PTB-XL+ features."""
+
 from pathlib import Path
 
 import pandas as pd
@@ -54,6 +56,7 @@ def main():
     common = tensor_ids.copy()
     availability = {}
 
+    # Match on recording IDs because one patient may contribute several ECGs.
     for name, filename in SOURCES.items():
         ids = pd.read_csv(
             FEATURES / filename,
@@ -117,6 +120,7 @@ def main():
         OUTPUT / "cohort_distribution.csv",
     )
 
+    # Keep source availability for excluded recordings so losses can be traced.
     for name, available in availability.items():
         cohort[name] = available
 

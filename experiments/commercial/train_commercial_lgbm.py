@@ -1,7 +1,9 @@
 from pathlib import Path
-import re 
+from experiments.commercial.feature_audit import classify_column
 import numpy as np
 import pandas as pd
+
+
 import lightgbm as lgb
 from sklearn.metrics import (
     accuracy_score,
@@ -25,13 +27,10 @@ SOURCES = {
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
 CLASS_TO_IDX = {c: i for i, c in enumerate(CLASSES)}
-TARGET_LEADS = {"II", "V1", "V5"}
-LEAD_RE = re.compile(r"(?:^|_)(I|II|III|aVR|aVL|aVF|V1|V2|V3|V4|V5|V6)(?:$|_)")
 
 
 def is_target_3lead(col):
-    matches = LEAD_RE.findall(col)
-    return bool(matches) and set(matches).issubset(TARGET_LEADS)
+    return classify_column(col) == "target_3lead"
 
 
 def compute_metrics(y_true, proba):

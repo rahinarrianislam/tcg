@@ -1,3 +1,5 @@
+"""Check tensor extraction on a small diagnostic cohort."""
+
 import ast
 from time import perf_counter
 import numpy as np
@@ -28,6 +30,7 @@ def main():
     records = records.sample(frac=1, random_state=42)
     selected = []
     used_patients=set()
+    # Sample each class separately so common diagnoses cannot dominate the pilot.
     for label in ("CD", "HYP", "MI", "NORM", "STTC"):
         candidates = records.loc[
             (records["label"] == label)
@@ -89,6 +92,7 @@ def main():
     
     # One row is one lead fitted on one beat
     # Retain noncoverged fits for accurate convergence rate
+    # Retain lead-level diagnostics to expose failures hidden by a recording average.
     fits = pd.DataFrame(fit_rows)
     fits.to_csv("tensor_pilot_fits.csv", index=False)
 

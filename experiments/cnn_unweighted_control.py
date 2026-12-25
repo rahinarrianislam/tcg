@@ -1,3 +1,5 @@
+"""Measure paired CNN performance without class weights."""
+
 import ast
 from math import gcd
 from pathlib import Path
@@ -51,6 +53,7 @@ def paired_beats(ecg_id, record_path):
     b, a = butter(1, [0.5, 45.0], btype="bandpass", fs=fs)
     signal = filtfilt(b, a, signal, axis=0)
 
+    # Reuse the archived QRS markers so both views share identical windows.
     measured = np.stack([
         signal[p - fit.PRE : p + fit.POST].T for p in peaks
     ])
@@ -58,6 +61,7 @@ def paired_beats(ecg_id, record_path):
     for beat_idx in range(len(peaks)):
         for lead_idx in range(len(LEADS)):
             components = tensor[lead_idx, :, :, beat_idx]
+            # Group each positive and negative pair by field for the decoder.
             waves = components.reshape(5, 2, 3).transpose(0, 2, 1)
             params = np.r_[waves.ravel(), baseline[lead_idx, beat_idx]]
             rebuilt[beat_idx, lead_idx] = model.model_10cdf(fit.T_AX, params)
@@ -85,6 +89,7 @@ def train_one(net_class, x, y, train, name, seed=0):
 
     net = net_class(cin=len(LEADS))
     counts = torch.bincount(y_train, minlength=len(CLASSES))
+    # Equal loss weights isolate the effect of removing class balancing.
     loss_fn = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(net.parameters(), lr=1e-3)
     best_correct = None

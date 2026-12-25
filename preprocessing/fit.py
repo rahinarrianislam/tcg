@@ -1,3 +1,5 @@
+"""Fit parametric CDF models to ECG waveforms."""
+
 import numpy as np
 import pandas as pd
 import wfdb
@@ -32,6 +34,7 @@ def model_12cdf(t, p):
     p: 33 parameters -> 5 waves * 6 parameters + baseline + j_step + t_alpha
     order: [P, Q, R, S, T]
     """
+    # Q and S enter with opposite polarity to P and R.
     p_wave = cdf_depol(t, *p[0:6])
     q_wave = -cdf_depol(t, *p[6:12])
     r_wave = cdf_depol(t, *p[12:18])
@@ -69,6 +72,7 @@ def fit_beat(beat):
     base = np.median(beat[:int(0.05 * FS)])
 
     qrs = beat[PRE - int(0.05 * FS) : PRE + int(0.05 * FS)]
+    # Choose the initial R polarity from the largest excursion around the marker.
     if abs(qrs.min() - base) > abs(qrs.max() - base):
         ar, r_mp, r_mn = abs(qrs.min() - base), 10, -8
     else:
@@ -113,6 +117,7 @@ def fit_beat(beat):
     fit = model_12cdf(T_AX, res.x)
     r2 = 1 - np.sum((beat - fit) ** 2) / (np.sum((beat - beat.mean()) ** 2) + 1e-8)
     rmse = np.sqrt(np.mean((beat - fit) ** 2))
+    # Boundary hits flag constrained fits even when the optimizer reports success.
     b_hits = np.sum((res.x <= np.array(lo) + 1e-4) | (res.x >= np.array(hi) - 1e-4))
 
     return res.x, fit, r2, rmse, b_hits
@@ -139,6 +144,7 @@ def features(p, fit, beat, r2, rmse, b_hits):
     feat["ST_elevation"] = fit[st_index] - p[30]
 
     # 2. Maximum dissimilarity / D_max; maximum distance between observed & target profile
+    # A single large residual can be hidden by the average squared error.
     feat["D_max"] = np.max(np.abs(beat - fit))
 
     return feat 

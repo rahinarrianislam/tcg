@@ -1,3 +1,5 @@
+"""Compare CNNs on measured and reconstructed median beats."""
+
 import ast
 from math import gcd
 from pathlib import Path
@@ -53,6 +55,7 @@ def paired_beats(ecg_id, record_path):
     b, a = butter(1, [0.5, 45.0], btype="bandpass", fs=fs)
     signal = filtfilt(b, a, signal, axis=0)
 
+    # Reuse the archived QRS markers so both views share identical windows.
     measured = np.stack([
         signal[p - fit.PRE : p + fit.POST].T for p in peaks
     ])
@@ -62,6 +65,7 @@ def paired_beats(ecg_id, record_path):
             components = tensor[lead_idx, :, :, beat_idx]
 
             # restore paired weights, midpoints, spreads for every wave
+            # Group each positive and negative pair by field for the decoder.
             waves = components.reshape(5, 2, 3).transpose(0, 2, 1)
             params = np.r_[waves.ravel(), baseline[lead_idx, beat_idx]]
             rebuilt[beat_idx, lead_idx] = model.model_10cdf(fit.T_AX, params)
@@ -91,6 +95,7 @@ def train_one(net_class, x, y, train, name):
     x_val = (x_val - mean) / std
 
     net = net_class(cin=len(LEADS))
+    # Estimate class weights from training labels alone.
     counts = torch.bincount(y_train, minlength=len(CLASSES))
     loss_fn = nn.CrossEntropyLoss(weight=len(y_train) / (len(CLASSES) * counts))
     optimizer = torch.optim.Adam(net.parameters(), lr=1e-3)

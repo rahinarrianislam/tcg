@@ -1,3 +1,5 @@
+"""Test TCG conditioning for neural ECG denoising."""
+
 from pathlib import Path
 from importlib import import_module
 from time import perf_counter
@@ -192,6 +194,7 @@ def select_cohort(metadata):
 
     selected = []
 
+    # Sample within splits to keep the pilot independent of validation performance.
     for split, count in SIZES.items():
         if split == "train":
             mask = metadata.fold.between(1, 7)
@@ -260,6 +263,7 @@ def assign_noise_segments(cohort, noise):
     cohort = cohort.copy()
     cohort["noise_start"] = -1
 
+    # Allocate distinct noise regions so evaluation cannot reuse training artifacts.
     for split, (left, right) in regions.items():
         positions = np.arange(
             left,
@@ -286,6 +290,7 @@ def assign_noise_segments(cohort, noise):
             replace=False,
         )
 
+    # Check for overlapping noise segments after combining the partitions.
     starts = np.sort(cohort.noise_start.to_numpy())
 
     require(
@@ -308,6 +313,7 @@ def corrupt(reference, artifact):
     require(signal_rms > 1e-10, "Flat ECG waveform")
     require(noise_rms > 1e-10, "Flat artifact")
 
+    # RMS is an amplitude, so convert decibels with a factor of 20.
     scale = signal_rms / (
         noise_rms * 10 ** (SNR_DB / 20)
     )
@@ -350,6 +356,7 @@ def prepare_data(cohort, clean, noise, output):
 
     started = perf_counter()
 
+    # Pair every noisy input with its own uncorrupted reference beat.
     for i, row in enumerate(
         cohort.itertuples(index=False),
         1,
@@ -482,6 +489,7 @@ def prepare_data(cohort, clean, noise, output):
                 flush=True,
             )
 
+    # Retain fit outcomes alongside reconstructions to make failures auditable.
     status = pd.DataFrame(statuses)
 
     status.to_csv(
@@ -586,6 +594,7 @@ class ResidualUNet(nn.Module):
             torch.cat([self.up1(d2), e1], dim=1)
         )
 
+        # Predict the correction while keeping a direct path for the noisy beat.
         correction = self.output(d1)
 
         return x[:, :1] + correction
@@ -620,6 +629,7 @@ def train_network(
         targets[:, None, :].astype(np.float32)
     )
 
+    # Use separate examples for gradient updates, stopping and final evaluation.
     training_indices = np.flatnonzero(training)
     stopping_indices = np.flatnonzero(stopping)
     validation_indices = np.flatnonzero(validation)
@@ -780,6 +790,7 @@ def evaluate(name, pred, reference, noisy, metadata):
 
     rows = []
 
+    # Score corresponding beats before summarizing errors across participants.
     for i, row in enumerate(
         metadata.itertuples(index=False)
     ):
@@ -872,6 +883,7 @@ def bootstrap(results, output):
                 - table["tcg_conditioned_unet"]
             ).to_numpy()
 
+            # Resample paired differences so both methods face the same noise realization.
             draws = np.empty(10000)
 
             for start in range(0, 10000, 250):
@@ -1006,6 +1018,7 @@ def main():
 
     # Identical network capacity for both experiments.
     # The control receives a duplicate waveform channel.
+    # Build the control and conditioned inputs from the same corrupted beats.
     control_inputs = np.stack([
         normalized_noisy,
         normalized_noisy,

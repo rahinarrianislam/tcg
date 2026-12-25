@@ -1,3 +1,5 @@
+"""Classify ECGs from beat statistics and timing differences."""
+
 import numpy as np
 from lightgbm import LGBMClassifier
 from sklearn.metrics import accuracy_score, classification_report, roc_auc_score
@@ -18,6 +20,7 @@ def summarize_ecgs(examples):
         
         # Recover [lead, component, field, beat]
         mid = sequence.reshape(3, 10, 3, -1)[:, :, 1, :].numpy()
+        # Differences between fitted midpoints are proxies for timing, not annotated intervals.
         intervals = np.stack([
             mid[:, 8] - mid[:, 4],   # T+ minus R+
             mid[:, 4] - mid[:, 5],   # R+ minus R-
@@ -105,6 +108,7 @@ def main():
     ].dropna().to_dict()
 
     rows = []
+    # Join predictions back to diagnostic codes using the retained test IDs.
     for ecg_id, actual, predicted in zip(test_ids, y_test, predictions, strict=True):
         codes = ast.literal_eval(records.at[ecg_id, "scp_codes"])
         annotated = {mapping[c] for c in codes if c in mapping}

@@ -1,3 +1,5 @@
+"""Compare class weighting and decision rules for TCG."""
+
 from hashlib import sha256
 from itertools import product
 from pathlib import Path
@@ -124,6 +126,7 @@ def fingerprint(x, cohort, folds, y):
         digest.update(str(a.shape).encode())
         digest.update(a.tobytes())
 
+    # Changes to the training code invalidate previously cached fits.
     for path in (
         Path(__file__),
         Path(wa.__file__),
@@ -407,6 +410,7 @@ def generate_oof(x, y, cohort, folds, alpha, run):
         np.nan,
     )
 
+    # Reserve fold 8 for stopping and fold 9 for validation.
     for held in range(1, 8):
         predictions = []
 
@@ -484,6 +488,7 @@ def decision_search(y, p, alpha):
     ]
 
     # fix NORM at one to remove redundant global scaling
+    # Multipliers shift the winning class without retraining the classifier.
     for values in product(MULTIPLIERS, repeat=len(disease)):
         m = np.ones(N_CLASSES)
         m[disease] = values
@@ -555,6 +560,7 @@ def select_rules(candidates):
 
 
 def probability_metrics(y, p):
+    # Evaluate probability quality before applying any decision multipliers.
     binary = np.eye(N_CLASSES)[y]
 
     return {
@@ -680,6 +686,7 @@ def patient_bootstrap(y, patients, predictions):
         values = []
 
         for name in methods:
+            # A repeated patient adds weight to every confusion cell they contributed to.
             cm = np.bincount(
                 encoded[name],
                 weights=weights,
@@ -856,6 +863,7 @@ def main():
             flush=True,
         )
 
+    # Pool candidate rules across weighting levels before imposing constraints.
     candidates = pd.concat(
         candidates,
         ignore_index=True,
@@ -934,6 +942,7 @@ def main():
     per_class = []
     predictions = {}
 
+    # Apply the locked rules to validation scores without repeating the search.
     for name, rule in selected.iterrows():
         alpha = float(rule["alpha"])
 

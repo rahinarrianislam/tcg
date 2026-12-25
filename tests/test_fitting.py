@@ -1,3 +1,5 @@
+"""Test beat fitting and invalid input handling."""
+
 import unittest
 
 import numpy as np
@@ -19,6 +21,7 @@ class TestFitting(unittest.TestCase):
         self.assertTrue(result["converged"])
         self.assertEqual(result["params"].shape, (31,))
 
+        # Decode the parameters independently of the stored waveform.
         reconstructed = model.model_10cdf(
             fit.T_AX, result["params"]
         )
@@ -31,6 +34,7 @@ class TestFitting(unittest.TestCase):
             atol=1e-10,
         )
 
+        # Compute voltage RMSE without the optimizer penalties.
         self.assertAlmostEqual(
             result["rmse_mV"],
             np.sqrt(np.mean((x - reconstructed) ** 2)),

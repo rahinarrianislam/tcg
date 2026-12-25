@@ -1,3 +1,5 @@
+"""Test which waveform groups benefit from sampled encoding."""
+
 from pathlib import Path
 
 import lightgbm as lgb
@@ -73,6 +75,7 @@ def grouped_waves(ecg_id):
 
     t = wave(8, T_GRID)
 
+    # The P, QRS and T grids occupy 6, 18 and 6 slots per lead.
     curves = np.concatenate([p, qrs, t], axis=2)
 
     assert curves.shape == (3, tensor.shape[-1], 30)
@@ -124,6 +127,7 @@ def prepare(cohort):
 
     data = {"original": original}
 
+    # Each view starts from the original parameters to avoid cumulative replacements.
     for name, groups in configurations.items():
         features = original.copy()
 
@@ -142,6 +146,7 @@ def prepare(cohort):
         assert features.shape == (len(cohort), 191)
         data[name] = features
 
+    # Appending every sampled curve increases the input from 191 to 371 features.
     data["all_hybrid"] = np.concatenate(
         [original, grouped.reshape(len(cohort), -1)],
         axis=1,

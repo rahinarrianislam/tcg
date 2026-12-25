@@ -159,7 +159,7 @@ def process_ptbxl(data_path, batch_size=1000):
                 batch_out_df.to_csv("ptbxl_10cdf_features_v1.csv", mode='a', header=False, index=False)
 
 if __name__ == "__main__":
-    print("Extracting 10-CDF features from PTB-XL dataset...")
+    print("Extracting extended CDF median-beat features from PTB-XL.")
 
     process_ptbxl(data_path="ptb-xl/1.0.3", batch_size=1000)
 

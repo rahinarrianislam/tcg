@@ -1,4 +1,6 @@
-"""Run from the repo root with python -m plots.plot_v1_reconstruction."""
+"""Compare measured and reconstructed V1 median beats."""
+
+# Run from the repo root with python -m plots.plot_v1_reconstruction.
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -18,6 +20,7 @@ def main():
 
         path = model.DATA / records.at[ecg, "filename_hr"]
         measured, rebuilt = paired_beats(ecg, path)[:, LEADS.index("V1")]
+        # Align zero with the saved QRS sample on both views.
         ms = (np.arange(len(measured)) - fit.PRE) * 1000 / fs
 
         for col, title in enumerate(("Full beat", "T-wave detail")):

@@ -1,3 +1,5 @@
+"""Summarize beat tensors for ECG-level LightGBM models."""
+
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -58,6 +60,7 @@ def extract_one(ecg_id):
     assert np.isfinite(tensor).all()
     assert np.isfinite(baseline).all()
 
+    # Reduce only the beat axis so each fitted quantity retains its lead identity.
     t_med = np.nanmedian(tensor, axis=3).reshape(-1)
     t_std = np.nanstd(tensor, axis=3).reshape(-1)
     b_med = np.nanmedian(baseline, axis=1).reshape(-1)
@@ -74,6 +77,7 @@ def extract_one(ecg_id):
             float(np.max(rr_ms)),
         ], dtype=np.float64)
     else:
+        # One beat gives a valid count but no measurable RR interval.
         rr_stats = np.array([n_beats, np.nan, np.nan, np.nan, np.nan], dtype=np.float64)
 
     return np.concatenate([t_med, t_std, b_med, b_std, rr_stats])
@@ -92,6 +96,7 @@ def load_or_build_features(cohort):
         if i % 5000 == 0 or i == len(cohort):
             print(f"  processed {i:,}/{len(cohort):,}")
     
+    # Keep the column order synchronized with the flattened tensor layout.
     feat_df = pd.DataFrame(np.vstack(rows), columns=feat_names)
     feat_df.insert(0, "ecg_id", cohort["ecg_id"].to_numpy())
     feat_df.to_csv(CACHE_CSV, index=False)

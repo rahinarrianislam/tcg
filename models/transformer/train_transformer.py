@@ -1,3 +1,5 @@
+"""Train a Transformer on fitted ECG beat sequences."""
+
 from copy import deepcopy
 
 import torch
@@ -31,11 +33,13 @@ class BeatTransformer(nn.Module):
         if beats.shape[1] > self.position.num_embeddings:
             raise ValueError("This model supports up to 64 beats per ECG.")
         
+        # Positions count beats within each ECG regardless of the RR interval.
         positions = torch.arange(beats.shape[1], device=x.device)
         tokens = self.project(beats) + self.position(positions)
 
         # PyTorch padding mask uses True for positions to ignore
         encoded = self.encoder(tokens, src_key_padding_mask=~real_beats)
+        # Masked keys still allow padded queries to produce nonzero outputs.
         encoded = encoded.masked_fill(~real_beats.unsqueeze(-1), 0.0)
         pooled = encoded.sum(dim=1) / real_beats.sum(dim=1, keepdim=True)
         
@@ -48,6 +52,7 @@ class BeatTransformer(nn.Module):
         beat_var = (centered.square() * valid).sum(dim=2) / count
         beat_std = beat_var.clamp_min(1e-8).sqrt()
 
+        # Combine the pooled embedding with both 90-feature summaries.
         return self.classifier(torch.cat([pooled, beat_mean, beat_std], dim=1))
     
 

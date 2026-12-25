@@ -1,3 +1,5 @@
+"""Estimate uncertainty for paired ECG classifier comparisons."""
+
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -74,6 +76,7 @@ def main():
     patient_to_idx = {p: np.where(ref_patients == p)[0] for p in unique_patients}
 
     rng = np.random.default_rng(SEED)
+    # Reuse the same sampled patients across models to preserve pairing.
     boot_indices = [
         np.concatenate([patient_to_idx[p] for p in rng.choice(unique_patients, size=len(unique_patients), replace=True)])
         for _ in range(N_BOOT)
@@ -111,6 +114,7 @@ def main():
     reference = "TCG_10CDF_3lead"
     comparisons = []
 
+    # Compare models within each draw before taking interval endpoints.
     for name in bootstrap_results:
         if name == reference:
             continue

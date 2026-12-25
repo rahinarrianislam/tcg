@@ -1,3 +1,5 @@
+"""Bootstrap matched classifier differences by patient."""
+
 from pathlib import Path
 
 import numpy as np
@@ -42,6 +44,7 @@ def load_predictions():
         for s in SEEDS
     ]
 
+    # Mixing partial seed sets from two runs would change the ensemble.
     if any(tcg_files) and not all(tcg_files):
         raise ValueError("Incomplete matched TCG prediction set.")
 
@@ -106,6 +109,7 @@ def load_predictions():
 
             scores.append(p)
 
+        # Each ECG contributes one probability vector regardless of seed count.
         predictions[model] = np.mean(scores, axis=0)
 
     ids, patients, actual = reference
@@ -218,6 +222,7 @@ def weighted_auroc(weights, plans):
     for order, starts, positive in plans:
         w = weights[order]
 
+        # Patient multiplicities change pair counts without changing the score order.
         pos = np.add.reduceat(
             w * positive, starts
         )
@@ -248,6 +253,7 @@ def weighted_classification(weights, encoded):
     values = []
 
     for codes in encoded:
+        # Flattened true and predicted class pairs index the confusion cells.
         cm = np.bincount(
             codes,
             weights=weights,
@@ -341,6 +347,7 @@ def bootstrap(patients, y, predictions, overall):
 
     rows = []
 
+    # Subtract within each draw to preserve covariance between classifiers.
     for j, competitor in enumerate(MODELS[1:], 1):
         for k, metric in enumerate(metrics):
             delta = base[0, k] - base[j, k]

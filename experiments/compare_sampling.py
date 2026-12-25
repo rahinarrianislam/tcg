@@ -1,3 +1,5 @@
+"""Compare uniform and QRS-focused waveform sampling."""
+
 import numpy as np
 import pandas as pd
 
@@ -20,6 +22,7 @@ for name, data, prefix in [("Uniform", uniform, "waveform_"), ("QRS", qrs, "seed
     for seed in (0, 1):
         cols = [f"{prefix}{seed}_p_{c}" for c in classes]
         scores.append(data[cols].to_numpy(dtype=np.float32))
+    # Average seed predictions before applying the common false-alarm criterion.
     p = np.mean(scores, axis=0)
     assert np.isfinite(p).all()
 

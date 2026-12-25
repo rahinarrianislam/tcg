@@ -1,3 +1,5 @@
+"""Train a twelve-lead waveform CNN on PTB-XL."""
+
 import ast
 import numpy as np
 import pandas as pd
@@ -57,6 +59,7 @@ X = np.stack(Parallel(n_jobs=-1)(delayed(load)(a, b) for a, b in zip(df.filename
 y = df.Label.map({c: i for i, c in enumerate(CLASSES)}).values.astype(np.int64)
 folds = df.strat_fold.values
 tr, va, te = folds <= 8, folds == 9, folds == 10
+# Estimate a scale for each lead using training ECGs alone.
 mu = X[tr].mean(axis=(0, 2), keepdims=True)
 sd = X[tr].std(axis=(0, 2), keepdims=True) + 1e-6
 X = ((X - mu) / sd).astype(np.float32)
@@ -85,9 +88,11 @@ class Net(nn.Module):
         self.blocks = nn.Sequential(Block(16, 16, 1), Block(16, 32, 2), Block(32, 64, 2), Block(64, 64, 2))
         self.head = nn.Linear(64, n_cls)
     def forward(self, x):
+        # Pool over time to obtain one prediction per ECG.
         return self.head(self.blocks(self.stem(x)).mean(-1))
     
 
+# Inverse frequencies give rare classes more weight in the loss.
 cnt = np.bincount(ytr, minlength=5)
 loss_fn = nn.CrossEntropyLoss(weight = torch.tensor(len(ytr) / (5 * cnt), dtype = torch.float32))
 model = Net(cin=len(LEADS))

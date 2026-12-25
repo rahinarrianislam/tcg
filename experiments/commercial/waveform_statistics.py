@@ -1,3 +1,5 @@
+"""Bootstrap AUROC differences between waveform encodings."""
+
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +47,7 @@ for view in VIEWS:
 
         # precompute ranking & tied-score boundaries
         for c in range(5):
+            # Sort once because resampling changes the weights but preserves rank order.
             order = np.argsort(p[:, c])
             starts = np.r_[
                 0, 1 + np.flatnonzero(np.diff(p[order, c]))
@@ -69,6 +72,7 @@ def auc(weights):
     for order, starts, positive in plans:
         w = weights[order]
 
+        # Pool tied scores before counting positive-negative pairs.
         pos = np.add.reduceat(w * positive, starts)
         neg = np.add.reduceat(w * ~positive, starts)
 
@@ -112,6 +116,7 @@ draws = []
 
 for i in range(N_BOOT):
     # resample patients while retaining complete ECG histories
+    # Use the same patient multiplicities for every waveform encoding.
     counts = np.bincount(
         rng.integers(n, size=n), minlength=n
     )

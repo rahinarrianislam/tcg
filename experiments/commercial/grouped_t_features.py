@@ -1,3 +1,5 @@
+"""Compare sampled T waves with fitted T parameters."""
+
 from pathlib import Path
 
 import lightgbm as lgb
@@ -69,6 +71,7 @@ def prepare(cohort):
 
         original.append(raw)
         grouped.append(replaced)
+        # The hybrid retains the original parameters and adds sampled voltages.
         hybrid.append(np.concatenate([raw, wave.ravel()]))
 
         if i % 500 == 0 or i == len(cohort):
@@ -212,6 +215,7 @@ def main():
                 OUTPUT / "individual_results.csv", index=False
             )
         
+        # Average class probabilities before ranking ECGs for ensemble AUROC.
         ensemble = np.mean(predictions, axis=0)
         scores = compute_metrics(y[validation], ensemble)
 

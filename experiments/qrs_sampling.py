@@ -1,3 +1,5 @@
+"""Concentrate waveform samples around the QRS marker."""
+
 import numpy as np
 from . import beatview as bv
 
@@ -8,6 +10,7 @@ assert t[0] < peak < t[-1]
 # keep both endpoints, move interior samples toward QRS peak
 offset = bv.GRID - peak
 span = np.where(offset < 0, peak - t[0], t[-1] - peak)
+# The scale rises from one half at the center to one at each endpoint.
 bv.GRID = peak + offset * (0.5 + 0.5 * np.abs(offset) / span)
 
 data, result = bv.prepare()
@@ -24,6 +27,7 @@ for seed, baseline in enumerate((1513, 1528)):
     for j, label in enumerate(names):
         result[f"seed{seed}_p_{label}"] = p[:, j]
 
+# Vote on averaged probabilities rather than individual seed labels.
 pred = names[np.mean(scores, axis=0).argmax(1)]
 hit = pred == actual
 result["predicted"] = pred

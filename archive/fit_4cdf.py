@@ -9,6 +9,8 @@ FS = 360
 PRE = int(0.1 * FS)
 POST = int(0.5 * FS)
 T_AX = np.arange(-PRE, POST) / FS * 1000
+
+# fit R & T separately in windows relative to beat marker (ms)
 QRS = (T_AX >= -60) & (T_AX <= 60)
 TW = (T_AX >= 110) & (T_AX <= 460)
 

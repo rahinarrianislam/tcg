@@ -1,3 +1,5 @@
+"""Test lead ordering and tensor serialization."""
+
 import unittest
 
 from contextlib import chdir
@@ -18,6 +20,7 @@ class TestTensor(unittest.TestCase):
             index=[7],
         )
 
+        # Unequal impulses expose a lead permutation even if the archive shape is correct.
         signal = np.zeros((900, 3))
         signal[300] = [3, 1, 2]
 
@@ -95,6 +98,7 @@ class TestTensor(unittest.TestCase):
                     for lead in range(3):
                         offset = 100 * (3 * beat + lead + 1)
 
+                        # Reconstruct the expected component order independently of the writer.
                         expected = (
                             np.arange(30)
                             .reshape(5, 3, 2)

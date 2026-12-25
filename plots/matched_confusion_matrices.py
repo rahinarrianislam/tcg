@@ -1,3 +1,5 @@
+"""Render verified confusion matrices for matched ECG models."""
+
 from pathlib import Path
 
 import matplotlib
@@ -235,6 +237,7 @@ def verify_cohort(ids, patients):
         patients,
     )
 
+    # Restrict these figures to the validation cohort used in the statistics tables.
     if not subset.strat_fold.eq(9).all():
         raise ValueError("Non-validation ECG found in predictions.")
 
@@ -314,6 +317,7 @@ def verify_metrics(y, predictions):
             f"Missing previous ensemble metrics: {path}"
         )
 
+    # Treat the previous metrics as a cross-check on the plotted counts.
     previous = pd.read_csv(path, index_col="model")
 
     if not previous.index.is_unique:
@@ -382,6 +386,7 @@ def annotation_color(value):
     # maximize contrast against each cell background
     rgb = np.asarray(CMAP(NORM(value))[:3])
 
+    # Convert display colors to linear light before calculating text contrast.
     linear = np.where(
         rgb <= 0.04045,
         rgb / 12.92,
@@ -431,6 +436,7 @@ def draw_matrix(
     ax.set_ylim(n, 0)
     ax.set_aspect("equal")
 
+    # Place each class label at the center of its matrix cell.
     positions = np.arange(n) + 0.5
 
     ax.set_xticks(positions)
@@ -604,6 +610,7 @@ def combined(models, matrices, name):
         hspace=0.17,
     )
 
+    # Keep the panel order fixed across lead configurations.
     for i, model in enumerate(models):
         row, col = divmod(i, 2)
 

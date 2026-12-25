@@ -1,3 +1,5 @@
+"""Compare T-wave encodings with paired patient resampling."""
+
 from pathlib import Path
 
 import numpy as np
@@ -40,6 +42,7 @@ for view in VIEWS:
 
             scores.append(p)
         
+    # Keep seeds separate until the ensemble calculation.
     predictions[view] = np.stack(scores)
 
 
@@ -101,6 +104,7 @@ samples = []
 
 for i in range(N_BOOT):
     draw = rng.integers(len(patients), size=len(patients))
+    # Draw a patient's recordings together to preserve within-patient dependence.
     idx = np.concatenate([blocks[j] for j in draw])
 
     assert len(np.unique(y[idx])) == 5

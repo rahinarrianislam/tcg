@@ -1,3 +1,5 @@
+"""Fit ten CDF components to one ECG beat."""
+
 import ast
 import sqlite3
 import sys
@@ -34,6 +36,7 @@ def fit_10cdf_beat(beat):
     radius = int(0.05 * fit.FS)
     baseline = np.median(beat[:radius])
     qrs = beat[fit.PRE - radius : fit.PRE + radius]
+    # Reverse the initial R timing for predominantly negative QRS complexes.
     if abs(qrs.min() - baseline) > abs(qrs.max() - baseline):
         amplitude, r_mp, r_mn = abs(qrs.min() - baseline), 10, -8
     else:
@@ -70,9 +73,11 @@ def fit_10cdf_beat(beat):
 
         # Preserve weight penalties (one per PQRST pair)
         waves = params[:30].reshape(5, 6)
+        # Matching paired weights limits the residual offset after the wave ends.
         weight_penalty = 10 * (waves[:, 0] - waves[:, 1])
         return np.r_[voltage_error, weight_penalty]
     
+    # Scale steps by the Jacobian because voltage and timing use different units.
     result = least_squares(
         residuals,
         np.clip(initial, lower, upper),

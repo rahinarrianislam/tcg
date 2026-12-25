@@ -1,3 +1,5 @@
+"""Plot measured and reconstructed beat classification errors."""
+
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -35,6 +37,7 @@ for ax, method, title, expected in zip(
 ):
     pred = data[method].to_numpy()
     assert np.isin(pred, classes).all()
+    # Check the historical count before attaching a model name to a panel.
     assert (actual == pred).sum() == expected
 
     cm = confusion_matrix(actual, pred, labels=classes)
@@ -44,6 +47,7 @@ for ax, method, title, expected in zip(
 
     image = ax.imshow(pct, cmap="Blues", vmin=0, vmax=100)
 
+    # Show the raw count alongside the within-class percentage.
     for i, j in np.ndindex(cm.shape):
         ax.text(
             j, i, f"{cm[i, j]}\n({pct[i, j]:.1f}%)",

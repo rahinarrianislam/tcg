@@ -1,3 +1,5 @@
+"""Map GE statements to PTB-XL diagnostic classes."""
+
 import ast
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -45,6 +47,7 @@ def main():
 
 
     ge = pd.read_csv(PLUS / "12sl_statements.csv").set_index("ecg_id")
+    # A duplicate report would give one ECG more than one interpretation.
     if not ge.index.is_unique:
         raise ValueError("Duplicate ECG IDs in GE statements file.")
 
@@ -67,6 +70,7 @@ def main():
 
     concept_classes = defaultdict(set)
     crosswalk = []
+    # Expand the crosswalk before scoring so a concept can map to multiple classes.
     for _, row in mapping.iterrows():
         code = row["Acronym"]
         label = scp_class.get(code)
@@ -89,6 +93,7 @@ def main():
 
     # compare GE interpretations against PTB-XL reference labels
     results = []
+    # Keep missing reports distinct from reports with no mapped diagnosis.
     for ecg_id, row in validation.iterrows():
         reference = ast.literal_eval(row["scp_codes"])
         ref_classes = {scp_class[c] for c in reference if c in scp_class}

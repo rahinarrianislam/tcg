@@ -1,3 +1,5 @@
+"""Inspect CNN errors by diagnostic class."""
+
 import ast
 import numpy as np
 import pandas as pd
@@ -26,6 +28,7 @@ p = np.load("cnn_test_proba.npy")
 
 # df.loc[ids] orders true labels like probability rows
 # argmax selects largest-probability class for every recording
+# Recover labels in prediction order even if metadata rows have moved.
 y = df.loc[ids, "Label"].map({c: i for i, c in enumerate(CLASSES)}).values
 pred = p.argmax(1)
 

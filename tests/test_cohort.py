@@ -1,3 +1,5 @@
+"""Test diagnostic mapping and cohort isolation."""
+
 import unittest
 
 from pathlib import Path
@@ -62,12 +64,14 @@ class TestCohort(unittest.TestCase):
         )
 
     def test_leakage(self):
+        # Reuse a training patient in validation under a different ECG ID.
         self.rows.loc[11, "patient_id"] = 1
 
         with self.assertRaisesRegex(ValueError, "patient"):
             cohort.select_cohort(self.rows)
 
     def test_duplicate(self):
+        # Keep the fold fixed to isolate the duplicate ECG check.
         duplicated = pd.concat(
             [self.rows, self.rows.iloc[:1]]
         )

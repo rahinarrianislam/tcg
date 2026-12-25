@@ -1,3 +1,5 @@
+"""Compare Transformer accuracy across beat representations."""
+
 import numpy as np
 import pandas as pd
 
@@ -23,12 +25,14 @@ assert (a[disease].sum(), b[disease].sum()) == (594, 671)
 
 print (f"Waveform fixed {(b & ~a).sum()} | lost {(a & ~b).sum()}")
 
+# Each recording contributes a gain, loss or tie between the two views.
 delta = b.astype(int) - a.astype(int)
 group, patients = pd.factorize(d.patient_id)
 n = len(patients)
 assert n == 1917
 
 for name, mask in [("Overall", np.ones(len(d), bool)), ("Exact disease", disease)]:
+    # Aggregate by patient before sampling to keep repeated ECGs together.
     counts = np.bincount(group[mask], minlength=n)
     gains = np.bincount(group[mask], weights=delta[mask], minlength=n)
     rng = np.random.default_rng(42)

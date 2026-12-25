@@ -1,3 +1,5 @@
+"""Check that a tensor CNN learns from pilot beats."""
+
 import numpy as np
 import pandas as pd
 import torch
@@ -41,6 +43,7 @@ def load_pilot():
 def make_batch(sequences):
     # Standardize 90 channels using real beats only
     
+    # Compute channel statistics before adding padding to shorter sequences.
     real_beats = torch.cat(sequences, dim=1)
     mean = real_beats.mean(dim=1, keepdim=True)
     std = real_beats.std(dim=1, keepdim=True, unbiased=False).clamp_min(1e-6)
@@ -100,6 +103,7 @@ def main():
     optimizer.step()
 
     weight_change = (model.conv.weight.detach() - weights_before).abs().max().item()
+    # A finite loss alone does not show that the optimizer updated any weights.
     if not np.isfinite(weight_change) or weight_change == 0:
         raise RuntimeError("Convolution weights did not update correctly.")
     

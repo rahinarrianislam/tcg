@@ -1,3 +1,5 @@
+"""Summarize 12-CDF fit errors and boundary hits."""
+
 import pandas as pd
 import numpy as np
 
@@ -11,6 +13,7 @@ print(df.groupby("label")[['rmse', 'r2', 'D_max']].mean().round(4))
 
 # T_alpha is dimensionless, J_offset is in mV, T_sigma in ms
 print("\n--- BOUNDARY HIT % BY ClASS ---")
+# A fit can converge at a parameter limit even when its voltage error is small.
 bounds = {
     'T_alpha': (-5.0, 5.0),
     'J_offset': (-1.0, 1.0),

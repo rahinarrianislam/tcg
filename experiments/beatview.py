@@ -1,3 +1,5 @@
+"""Compare fitted parameters with sampled beats in a Transformer."""
+
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +31,7 @@ def paired_inputs(ecg_id):
     for lead in range(3):
         for beat in range(n):
             components = t[lead, :, :, beat].reshape(5, 2, 3)
+            # Pair positive and negative values for each field before decoding.
             params = components.transpose(0, 2, 1).ravel().astype(np.float64)
             # fix extra offset at zero
             wave[lead, :, beat] = tcg.model_10cdf(GRID, np.r_[params, 0.0])
@@ -73,6 +76,7 @@ def prepare():
 
 
 def run(data, view, seed):
+    # Learn separate scales for each view from training beats alone.
     beats = torch.cat([x for x, _ in data["train"]], dim=1)
     mean = beats.mean(1, keepdim=True)
     std = beats.std(1, keepdim=True, unbiased=False).clamp_min(1e-6)
@@ -82,6 +86,7 @@ def run(data, view, seed):
     vx, vm, vy = pack_batch(data["validation"], mean, std)
 
     torch.manual_seed(seed)
+    # Keep the batch order paired across views regardless of model initialization.
     order = torch.Generator().manual_seed(seed)
     net = BeatTransformer()
     optimizer = torch.optim.Adam(net.parameters(), lr=LR)

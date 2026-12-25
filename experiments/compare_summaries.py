@@ -1,3 +1,5 @@
+"""Measure the contribution of beat summary features."""
+
 import numpy as np
 import pandas as pd
 
@@ -24,6 +26,7 @@ assert (a[disease].sum(), b[disease].sum()) == (594, 671)
 full = d
 d = pd.read_csv("encoderonly.csv").set_index("ecg_id")
 assert d.index.is_unique and len(d) == len(full)
+# Restore the paired recording order before subtracting correctness indicators.
 d = d.loc[full.ecg_id]
 np.testing.assert_array_equal(d.label.to_numpy(), y)
 np.testing.assert_array_equal(d.patient_id.to_numpy(), full.patient_id)
@@ -39,6 +42,7 @@ n = len(patients)
 assert n == 1917
 
 for name, mask in [("Overall", np.ones(len(d), bool)), ("Exact disease", disease)]:
+    # Resample patient totals while retaining the ECG denominator.
     counts = np.bincount(group[mask], minlength=n)
     gains = np.bincount(group[mask], weights=delta[mask], minlength=n)
     rng = np.random.default_rng(42)

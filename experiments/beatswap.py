@@ -1,3 +1,5 @@
+"""Test CNNs with measured and reconstructed inputs exchanged."""
+
 from pathlib import Path
 
 import numpy as np
@@ -78,6 +80,7 @@ def main():
             validation.append(p)
             models[name].append((net, mean, std))
 
+        # Reproduce the original prediction count before changing the input view.
         pred = np.mean(validation, axis=0).argmax(1)
         correct = int((pred == y[~train]).sum())
         assert correct == expected, f"{name}: expected {expected}, got {correct}"
@@ -86,6 +89,7 @@ def main():
     actual = np.asarray(CLASSES)[y[~train]]
     names = np.asarray(CLASSES)
 
+    # Hold training fixed to isolate the effect of switching inputs at inference.
     for trained, own_view, _, expected in settings:
         choices = []
         print(f"\nEnsemble trained on {trained} beats")

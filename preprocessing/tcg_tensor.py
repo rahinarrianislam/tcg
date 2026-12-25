@@ -1,5 +1,6 @@
 from importlib import import_module
 from math import gcd
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -67,8 +68,9 @@ def build_tensor(ecg_id, metadata=None):
             converged[lead_idx, beat_idx] = result["converged"]
 
     output = f"tcg_tensor_{ecg_id}.npz"
+    temporary = Path(output).with_suffix(".tmp.npz")
     np.savez_compressed(
-        output,
+        temporary,
         tensor=tensor,
         baseline_mV=baseline,
         rmse_mV=rmse,
@@ -80,6 +82,16 @@ def build_tensor(ecg_id, metadata=None):
         qrs_samples=peaks,
         sampling_hz=fit.FS,
     )
+
+    # validate completed archive before replacing final file
+    with np.load(temporary, allow_pickle=False) as saved:
+        assert saved["ecg_id"].item() == ecg_id
+        assert saved["tensor"].shape == (3, 10, 3, len(peaks))
+        assert np.isfinite(saved["tensor"]).all()
+        assert np.isfinite(saved["baseline_mV"]).all()
+        assert np.isfinite(saved["rmse_mV"]).all()
+
+    temporary.replace(output)
 
     print(f"Saved {output}")
     print(f"Tensor shape (leads, components, fields, beats): {tensor.shape}")

@@ -1,3 +1,5 @@
+"""Tune LightGBM and explain PTB-XL feature contributions."""
+
 import pandas as pd
 import lightgbm as lgb
 from sklearn.metrics import classification_report, accuracy_score, roc_auc_score
@@ -106,6 +108,7 @@ def objective(trial):
               callbacks = [lgb.early_stopping(stopping_rounds=30, verbose=False)])
         
         preds = m.predict_proba(X_train[va])
+        # Some folds may omit a class, so check which labels can contribute to AUROC.
         present = np.unique(y_train[va])
         cv_scores.append(roc_auc_score(y_train[va], preds[:, present] / preds[:, present].sum(axis=1, keepdims=True),
                                        multi_class='ovr', average='macro', labels=present))
@@ -129,6 +132,7 @@ print(study.best_params)
 
 print("\nTraining final optimized LightGBM model...")
 best_params = dict(study.best_params)
+# Reuse the selected boosting duration when fitting the final classifier.
 best_params['n_estimators'] = study.best_trial.user_attrs['best_iter']
 
 model = lgb.LGBMClassifier(**best_params, subsample_freq=1, class_weight='balanced',
@@ -157,6 +161,7 @@ if len(sys.argv) > 1:
     raise SystemExit(0)
 
 print("\nGenerating SHAP explainability on PTB-XL Fold 10...")
+# Explain the fitted model in the same feature order used for prediction.
 explainer = shap.TreeExplainer(model)
 sv = explainer.shap_values(X_test)
 

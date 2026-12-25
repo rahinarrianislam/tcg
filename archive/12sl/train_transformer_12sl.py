@@ -146,6 +146,7 @@ def run(seed, auxiliary, data, out):
         lr=0.0003,
     )
 
+    # give both runs same batch order; ignoring model random draws
     order = torch.Generator().manual_seed(seed)
     x, mask, labels = train
     vx, vmask, vlabels = validation
@@ -160,6 +161,7 @@ def run(seed, auxiliary, data, out):
             logits = diagnosis_head(features)
             loss = nn.functional.cross_entropy(logits, labels[indices])
 
+            # exclude missing reports from GE loss, maintain diagnosis labels
             # only GE model gets second loss
             present = observed[indices]
             if auxiliary and present.any():

@@ -1,5 +1,4 @@
 from pathlib import Path
-import re
 import pandas as pd
 
 FEATURES = Path("ptbxl_plus/features")
@@ -12,17 +11,20 @@ SOURCES = {
     "ECGDeli": "ecgdeli_features.csv",
 }
 
-ALL_LEADS = ("I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6")
+ALL_LEADS = set("I II III AVR AVL AVF V1 V2 V3 V4 V5 V6".split())
 TARGET_LEADS = {"II", "V1", "V5"}
-LEAD_RE = re.compile(r"(?:^|_)(I|II|III|aVR|aVL|aVF|V1|V2|V3|V4|V5|V6)(?:$|_)")
 
 
 def classify_column(col):
-    matches = LEAD_RE.findall(col)
-    if not matches:
+    tokens = set(col.upper().split("_"))
+    leads = tokens & ALL_LEADS
+
+    if "GLOBAL" in tokens or not leads:
         return "global"
-    if set(matches).issubset(TARGET_LEADS):
+
+    if leads.issubset(TARGET_LEADS):
         return "target_3lead"
+
     return "other_lead"
 
 

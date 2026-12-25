@@ -1,3 +1,5 @@
+"""Build and validate the shared paired-beat cache."""
+
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -134,6 +136,7 @@ def reference_arrays(rows):
 def validate_cache(path, rows):
     expected = reference_arrays(rows)
 
+    # Matching dimensions alone cannot detect a cache with permuted ECG rows.
     with np.load(path, allow_pickle=False) as saved:
         missing = set(expected) - set(saved.files)
 
@@ -182,11 +185,13 @@ def validate_cache(path, rows):
 def build_cache(paired_beats):
     rows, records = load_reference()
 
+    # Axis one pairs measured and reconstructed median beats for each ECG.
     x = np.empty(EXPECTED_SHAPE, dtype=np.float32)
 
     for i, row in enumerate(rows.itertuples(index=False)):
         ecg_id = row.ecg_id
 
+        # Verify the archived tensor belongs to the current manifest entry.
         tensor_path = Path(f"tcg_tensor_{ecg_id}.npz")
 
         with np.load(tensor_path, allow_pickle=False) as saved:
@@ -258,6 +263,7 @@ def build_cache(paired_beats):
 
 
 def load_paired(paired_beats=None):
+    # Existing caches must pass validation even when construction is skipped.
     if not CACHE.exists():
         if paired_beats is None:
             raise FileNotFoundError(

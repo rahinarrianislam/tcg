@@ -1182,6 +1182,9 @@ def bootstrap(reference, predictions, ensemble, output):
     return frame
 
 
+import sklearn
+
+
 def main():
     parser = argparse.ArgumentParser()
 

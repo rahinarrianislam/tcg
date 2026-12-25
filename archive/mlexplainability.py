@@ -1,3 +1,5 @@
+"""Explain historical beat classifications with TreeSHAP."""
+
 import pandas as pd
 import lightgbm as lgb
 import shap
@@ -17,6 +19,7 @@ encoder = LabelEncoder()
 y = encoder.fit_transform(y_labels)
 
 # Split the dataset into training and testing sets
+# This split samples rows, so beats from one patient may appear on both sides.
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
 # Train the LightGBM model

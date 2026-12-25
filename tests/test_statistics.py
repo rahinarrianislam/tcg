@@ -1,3 +1,5 @@
+"""Verify weighted metrics against explicit patient resampling."""
+
 import unittest
 
 import numpy as np
@@ -15,6 +17,7 @@ class TestStatistics(unittest.TestCase):
         counts = np.array([2, 0, 1, 1, 1, 1, 1, 1, 1, 1])
         weights = counts[patients]
 
+        # Expand the sampled patients into rows for the independent reference calculation.
         indices = np.repeat(
             np.arange(len(y)),
             weights,
