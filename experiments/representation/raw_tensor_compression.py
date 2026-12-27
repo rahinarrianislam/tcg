@@ -412,7 +412,7 @@ def main():
             out / f"features_{b}bit.npy",
             mode="w+",
             dtype=np.float32,
-            shape=(offsets[-1], 12, 40),
+            shape=(int(offsets[-1]), 12, 40),
         )
         for b in BITS
     }
