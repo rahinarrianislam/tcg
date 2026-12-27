@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-27T20:32:08.485421+00:00",
+  "repository_commit_at_recovery": "25bce3aca57435ee00e7677ac09a1a7e9c4653c3",
+  "provenance_type": "retrospective",
+  "historical_execution_identity_proven": false,
+  "records": [
+    {
+      "experiment": "ludb_e2a_quantiles_v1",
+      "source": "reproducibility/recovered/ludb_e2a_candidates/ludb_e2a_quantiles_e436593056ff.py",
+      "source_sha256": "e436593056ff2dbf2af170d40fff982d51b2229b08003e18cff0a8e2f42ec7b1",
+      "source_lines": 388,
+      "recovery_method": "shell_history",
+      "provenance_status": "superseded_historical_candidate",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "output_definition_verified": true,
+      "artifacts": [
+        {
+          "path": "results/ludb_e2a_quantiles_v1/DONE.txt",
+          "bytes": 15,
+          "sha256": "a77b9ebd1a8efeba045b32aaa1b24ea544786d719a43396cf2a6afe3ac3be34f"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/development_search.csv",
+          "bytes": 3946,
+          "sha256": "732faa9dcb6abf279fb2a811d31d2d356220c6d0afe6547b5c3dc361f6a90e9c"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/evaluation_summary.csv",
+          "bytes": 2357,
+          "sha256": "1d34eeeabebf8397fed6e6bef96f1f66484b78acdb44df3b24fc1add399fad48"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/heldout_landmarks.csv",
+          "bytes": 1146379,
+          "sha256": "b79ed4ec207527dd321eb809cd71fffbdc9675ddfd844008204e95fc9aaf4ab6"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/locked_thresholds.json",
+          "bytes": 496,
+          "sha256": "ef6a7402403e0aa8789a70a18a61da340042d84ba5a64d667013cb2b7f62f383"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/split.csv",
+          "bytes": 3025,
+          "sha256": "7fb9a5d8c7bd3cdaec8155d19380c4d28560ba7fb19a1140e585812562c8a432"
+        }
+      ]
+    },
+    {
+      "experiment": "ludb_e2a_quantiles_v1",
+      "source": "reproducibility/recovered/ludb_e2a_candidates/ludb_e2a_quantiles_58396dbb75e8.py",
+      "source_sha256": "58396dbb75e8a29dbb415097df403e3f238c4dc56bf7a80a4cc0826b78f815df",
+      "source_lines": 518,
+      "recovery_method": "shell_history",
+      "provenance_status": "retrospective_schema_verified",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "output_definition_verified": true,
+      "artifacts": [
+        {
+          "path": "results/ludb_e2a_quantiles_v1/DONE.txt",
+          "bytes": 15,
+          "sha256": "a77b9ebd1a8efeba045b32aaa1b24ea544786d719a43396cf2a6afe3ac3be34f"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/development_search.csv",
+          "bytes": 3946,
+          "sha256": "732faa9dcb6abf279fb2a811d31d2d356220c6d0afe6547b5c3dc361f6a90e9c"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/evaluation_summary.csv",
+          "bytes": 2357,
+          "sha256": "1d34eeeabebf8397fed6e6bef96f1f66484b78acdb44df3b24fc1add399fad48"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/heldout_landmarks.csv",
+          "bytes": 1146379,
+          "sha256": "b79ed4ec207527dd321eb809cd71fffbdc9675ddfd844008204e95fc9aaf4ab6"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/locked_thresholds.json",
+          "bytes": 496,
+          "sha256": "ef6a7402403e0aa8789a70a18a61da340042d84ba5a64d667013cb2b7f62f383"
+        },
+        {
+          "path": "results/ludb_e2a_quantiles_v1/split.csv",
+          "bytes": 3025,
+          "sha256": "7fb9a5d8c7bd3cdaec8155d19380c4d28560ba7fb19a1140e585812562c8a432"
+        }
+      ],
+      "canonical_source": "experiments/explainability/ludb_e2a_quantiles.py",
+      "canonical_selection_evidence": [
+        "Archived output schema matches revised implementation",
+        "Recovered source SHA256 verified",
+        "Archived artifact SHA256 verified",
+        "Revised implementation includes interval reproduction"
+      ],
+      "canonical_selected_at_utc": "2026-12-27T20:32:47.317191+00:00"
+    },
+    {
+      "experiment": "ludb_e2c_dwt_v1",
+      "source": "experiments/explainability/ludb_e2c_dwt.py",
+      "source_sha256": "2dd20b7d9babdf0e1e968459537ad99934645b15ce41901204849d921a79c14b",
+      "source_lines": 632,
+      "recovery_method": "shell_history",
+      "provenance_status": "retrospective_consistent",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "output_definition_verified": true,
+      "artifacts": [
+        {
+          "path": "results/ludb_e2c_dwt_v1/DONE.txt",
+          "bytes": 15,
+          "sha256": "21e395b20ccc36da3634b1dd5d54ff8b3cdeb76434a485d5b386c04b359b1349"
+        },
+        {
+          "path": "results/ludb_e2c_dwt_v1/config.json",
+          "bytes": 351,
+          "sha256": "be66d1d3be29234fbfc433ad5660f5d4766c6b86c15052a2a061231a0117b0f4"
+        },
+        {
+          "path": "results/ludb_e2c_dwt_v1/delineation_failures.csv",
+          "bytes": 349,
+          "sha256": "a6d1dfe27b6cecab06dde01e63da1f55442155942a96b7cc10b9dfdd16ed6fff"
+        },
+        {
+          "path": "results/ludb_e2c_dwt_v1/evaluation_summary.csv",
+          "bytes": 7232,
+          "sha256": "d377ba4268c7108c00b652b9955f1a126883a5b6e7e1f18f1265b43ec777f168"
+        },
+        {
+          "path": "results/ludb_e2c_dwt_v1/interval_observations.csv",
+          "bytes": 2010003,
+          "sha256": "97ee1ad4929408d90fa3cea6c66a878e202bc05383e3877ce83f6730115dc384"
+        },
+        {
+          "path": "results/ludb_e2c_dwt_v1/landmark_observations.csv",
+          "bytes": 3343280,
+          "sha256": "a06da312ff9607f5fd830537093d585ce9923441b5ec61bf5f84ebc1bd5fadd3"
+        },
+        {
+          "path": "results/ludb_e2c_dwt_v1/reconstruction_quality.csv",
+          "bytes": 32388,
+          "sha256": "cb765354d9bb7d6788603720f3c9e9f983e632b0997cf5cbbce7310a1b105ac1"
+        }
+      ]
+    },
+    {
+      "experiment": "ludb_e2c_followup_v1",
+      "source": "experiments/explainability/ludb_e2c_followup.py",
+      "source_sha256": "a5f397aeb120d6c21ebeafc6454b728e3834652c33c9baf12cd4a653092db8d1",
+      "source_lines": 809,
+      "recovery_method": "shell_history",
+      "provenance_status": "retrospective_consistent",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "output_definition_verified": true,
+      "artifacts": [
+        {
+          "path": "results/ludb_e2c_followup_v1/DONE.txt",
+          "bytes": 25,
+          "sha256": "b13b068d57f859820b0596165b85c8ff3f920c1e47401332aee8c90e5406bad3"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/assembly_quality.csv",
+          "bytes": 28006,
+          "sha256": "810776ba2f47310d2e651c726245c376249a7123fe0d2300dabfd9f263b3e1d2"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/config.json",
+          "bytes": 358,
+          "sha256": "6d753ed0b8ab4cf0aa6f0df29dc208298f6e52892c4bcb494a2b2b06040cb5aa"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/delineation_failures.csv",
+          "bytes": 472,
+          "sha256": "ddb389c63b7969b2208624afe137af2bec9258841fcd9292e9fd9b403b095854"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/delineation_statistics.csv",
+          "bytes": 136243,
+          "sha256": "06ce4df04b6e28bf57909f46c0263a40b812e5c9fc498ce9cdde7c5c96f1e02f"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/derivative_by_lead.csv",
+          "bytes": 1823,
+          "sha256": "aede9f7764dd0161077fcae104a044f609c97262d6906b6d7bbba79fc08bc99a"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/derivative_observations.csv",
+          "bytes": 3965935,
+          "sha256": "17df96a1eb2609a681fcf04b5454a691bc9488c285f5554f5a388c45aff9c72a"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/derivative_summary.csv",
+          "bytes": 612,
+          "sha256": "af1223fc0952712cce081b114b6d727c370162bae4dc2f514a8142be4473ad5f"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/interval_observations.csv",
+          "bytes": 2052959,
+          "sha256": "78776eb53b1c9052f7af61b6279fa0fa6009e3cb699490c9b283cd5acafda9a9"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/landmark_observations.csv",
+          "bytes": 3439862,
+          "sha256": "c825f80ae292dba1c06c2a4cd8239bc6f4ec99683301496fcdb35b9350bf18ea"
+        },
+        {
+          "path": "results/ludb_e2c_followup_v1/record_74_diagnostics.json",
+          "bytes": 11723,
+          "sha256": "fb6cacb320baa6637ba4ae5c5844ee5db4a655e1788cbd65c2dbe83a65112e93"
+        }
+      ]
+    },
+    {
+      "experiment": "ludb_e2_final_controls_v1",
+      "source": "experiments/explainability/ludb_e2_final_controls.py",
+      "source_sha256": "a4e570fc11e7abef58e0ef895dc9d097a0118cf163539f9e747386904a702b99",
+      "source_lines": 892,
+      "recovery_method": "shell_history",
+      "provenance_status": "retrospective_consistent",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "output_definition_verified": true,
+      "artifacts": [
+        {
+          "path": "results/ludb_e2_final_controls_v1/DONE.txt",
+          "bytes": 40,
+          "sha256": "c71bbd33fd3c19225bea7607378fc44effd9c273d9d7ab7e309f8dca4ce83798"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/boundary_derivative_by_lead.csv",
+          "bytes": 12201,
+          "sha256": "01124b71f6ef7c3b32f4d2a2e0eb06c0a44926b156de08718726dd75b0c0d10a"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/boundary_derivative_observations.csv",
+          "bytes": 10248804,
+          "sha256": "6ff0eb59b207984736745e6aaa741839b7b15fdd65c553bb3861d3b5c7b3e444"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/boundary_derivative_summary.csv",
+          "bytes": 3946,
+          "sha256": "037acad957ca3d825e605985a7f10ca6856ed2b47ab66bc4cb1cf37657dced79"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/config.json",
+          "bytes": 265,
+          "sha256": "1c562fe3658043610818d77daadc345ee2033285db7fed6e5797aad1044db56d"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/e2a_adjusted_statistics.csv",
+          "bytes": 1741,
+          "sha256": "fe97e015086049bdd185249b76b4a4a86f2e05f7395e5ad41dacbd7ad688df98"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/matched_method_observations.csv",
+          "bytes": 2206191,
+          "sha256": "d7655d0e6a1a7ab7f058bef37104c184fa246abd19ca77e4faf26a8c91e226dd"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/matched_method_statistics.csv",
+          "bytes": 11150,
+          "sha256": "610e3a4afc69d472c5f681e9aa4c07d01841a9221cc6c40db0918ee423b2ff99"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/matched_method_summary.csv",
+          "bytes": 4235,
+          "sha256": "e3740eeed07caf6866a4018e180effec8d4f19cb2dfdbb08f9485ef0dc7e88ae"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/record_74_detector_audit.json",
+          "bytes": 513,
+          "sha256": "132ce94fda3bd80ca748918837ba92876cdcf4246c31b50dfba34bac18fda340"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/single_beat_failures.csv",
+          "bytes": 23,
+          "sha256": "8aefd5b51854d5040ddf66da6b686046c32120a2a5effa950fd3630c57d65ffa"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/single_beat_matched_observations.csv",
+          "bytes": 1884627,
+          "sha256": "8c4fa6b88507deb88581ec58e662a8bc14369f614bf92b227f192e6a62ba3858"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/single_beat_observations.csv",
+          "bytes": 529444,
+          "sha256": "72e372175a8d4237c02dfda69ea36e067cc42385ee1372dc1ed70a3025ff4bf4"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/single_beat_statistics.csv",
+          "bytes": 5661,
+          "sha256": "19672a7f38d9387e78797bf7dc9529b08ea784b67965dd5069c78500d5b83309"
+        },
+        {
+          "path": "results/ludb_e2_final_controls_v1/single_beat_summary.csv",
+          "bytes": 3195,
+          "sha256": "fd83cb8a2dbb73183c147335658dab3f6974f784ab1778648815c9418f1d13cf"
+        }
+      ]
+    },
+    {
+      "experiment": "temporal_confirmation_statistics_v1",
+      "source": "experiments/representation/temporal_confirmation_statistics.py",
+      "source_sha256": "5d3daecdc87cb1a166c32dbbfa57ca72db08ba94746b50ca3370abe1ec9ed112",
+      "source_lines": 411,
+      "recovery_method": "shell_history",
+      "provenance_status": "retrospective_consistent",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "output_definition_verified": true,
+      "artifacts": [
+        {
+          "path": "results/temporal_confirmation_statistics_v1/DONE.txt",
+          "bytes": 48,
+          "sha256": "c7b5b8ea1c4e3977270868da3852f0469d358bbef6ea19507ae405b6c3ca6b8b"
+        },
+        {
+          "path": "results/temporal_confirmation_statistics_v1/SSL2_bootstrap.npz",
+          "bytes": 2589508,
+          "sha256": "cd006493834921cb2f9e7b7dc93dea2bf5a4da87eaf9fb977a119c5ee46c6745"
+        },
+        {
+          "path": "results/temporal_confirmation_statistics_v1/UA1_bootstrap.npz",
+          "bytes": 2512391,
+          "sha256": "afe4eb343d948f26b37e5ff4ed591bff45a8bd93f4afba360b73a5bf67c4d66a"
+        },
+        {
+          "path": "results/temporal_confirmation_statistics_v1/config.json",
+          "bytes": 509,
+          "sha256": "904625f09c8a027d446d7927f40ae820a46ad110e0ca2bb591882fe69675a941"
+        },
+        {
+          "path": "results/temporal_confirmation_statistics_v1/paired_statistics.csv",
+          "bytes": 11427,
+          "sha256": "5e3a7da0bf6d561998e2fc0c901097b59c40887abccc23dd9fc78346779609a3"
+        },
+        {
+          "path": "results/temporal_confirmation_statistics_v1/point_estimates.csv",
+          "bytes": 3145,
+          "sha256": "18b838336c0825ae2ed04b54efa839e1d268111810b380685b028d98de723526"
+        },
+        {
+          "path": "results/temporal_confirmation_statistics_v1/seed_sensitivity.csv",
+          "bytes": 3372,
+          "sha256": "5994089272e9f0fff27d5bf85246385892cb425b355f53516564a3597cd298ee"
+        }
+      ]
+    },
+    {
+      "experiment": "ua2_confirmation_statistics_v1",
+      "source": "experiments/representation/ua2_confirmation_statistics.py",
+      "canonical_source": "experiments/representation/ua2_confirmation_statistics.py",
+      "source_sha256": "f894a9433529a43f6dc2b38ed5f4048f53ff369c6c8f73654524f39f702e6a5f",
+      "source_lines": 533,
+      "recovery_method": "active_shell_history",
+      "provenance_status": "retrospective_consistent",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "archived_configuration_verified": true,
+      "recovered_at_utc": "2026-12-27T20:36:09.076655+00:00",
+      "artifacts": [
+        {
+          "path": "results/ua2_confirmation_statistics_v1/DONE.txt",
+          "bytes": 79,
+          "sha256": "51710242254e31cb2e3951cd00f2d5832d04df9ee0ca26e95c366998df5c2c61"
+        },
+        {
+          "path": "results/ua2_confirmation_statistics_v1/bootstrap.npz",
+          "bytes": 3790776,
+          "sha256": "0273a8015148b4f095c79ce8d1c3e182bfa01ac65bb46bcdd16d27b40b697f16"
+        },
+        {
+          "path": "results/ua2_confirmation_statistics_v1/config.json",
+          "bytes": 267,
+          "sha256": "60de45038f9a36e71696dcb8b20c3d6cccbe53f42e65fec03cddbf1b65b9275f"
+        },
+        {
+          "path": "results/ua2_confirmation_statistics_v1/paired_statistics.csv",
+          "bytes": 8717,
+          "sha256": "8e282407462aae16d8d0ef4050fe3aee633456d9d8b532301821bd942a618167"
+        },
+        {
+          "path": "results/ua2_confirmation_statistics_v1/point_estimates.csv",
+          "bytes": 1337,
+          "sha256": "259634673c8374be4827d841ffa9efa56298fae3a414e684a6295793f24a78bc"
+        },
+        {
+          "path": "results/ua2_confirmation_statistics_v1/seed_sensitivity.csv",
+          "bytes": 9264,
+          "sha256": "2dc807cda96bfde96c817507c3899c3f78eb2336434cb0f0f8c118ec12374fed"
+        }
+      ]
+    },
+    {
+      "experiment": "x2_ssl_faithfulness_v1",
+      "source": "reproducibility/recovered/x2_ssl_candidates/x2_ssl_faithfulness_3515a36596fe.py",
+      "source_sha256": "3515a36596febc9cc5dcd69d1e31e4d6d644f908a9b73809b28e864bd8636674",
+      "source_lines": 497,
+      "recovery_method": "active_shell_history",
+      "provenance_status": "superseded_historical_candidate",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "recovered_at_utc": "2026-12-27T20:36:47.823777+00:00",
+      "superseded_reason": "Incorrect restriction of original attribution donors to folds <= 7"
+    },
+    {
+      "experiment": "x2_ssl_faithfulness_v1",
+      "source": "experiments/explainability/x2_ssl_faithfulness.py",
+      "source_sha256": "58d8884736bd5074be03ca876738036ceed1ea329690592776a0f2d944fab199",
+      "source_lines": 533,
+      "recovery_method": "active_shell_history",
+      "provenance_status": "retrospective_configuration_verified",
+      "historical_execution_hash_available": false,
+      "syntax_verified": true,
+      "recovered_at_utc": "2026-12-27T20:36:47.830365+00:00",
+      "canonical_source": "experiments/explainability/x2_ssl_faithfulness.py",
+      "archived_configuration_verified": true,
+      "canonical_selection_evidence": [
+        "Original attribution donors restricted to folds 1-8",
+        "Independent deletion donors restricted to folds 1-7",
+        "Archived configuration matches corrected donor restrictions"
+      ],
+      "encoding_note": "Recovered diagnostic strings may contain shell-history encoding artifacts. Recovered source bytes preserved unchanged.",
+      "artifacts": [
+        {
+          "path": "results/x2_ssl_faithfulness_v1/DONE.txt",
+          "bytes": 56,
+          "sha256": "1db6cae8589ff0e096d1b969103583cf1cb80d8beaa9d4470aeaa74b0dc35729"
+        },
+        {
+          "path": "results/x2_ssl_faithfulness_v1/config.json",
+          "bytes": 601,
+          "sha256": "6531007e1cbfde7ee1eccc94b2f127335f08f385b9bdb716efb4b05ce8357def"
+        },
+        {
+          "path": "results/x2_ssl_faithfulness_v1/deletion_observations.npz",
+          "bytes": 545765,
+          "sha256": "184708573de530fc691d4f1dbca28aa761274a93f69a5309aea244ddeeb62b3e"
+        },
+        {
+          "path": "results/x2_ssl_faithfulness_v1/faithfulness.csv",
+          "bytes": 1604,
+          "sha256": "8655b9ef200081592e87b7f09689c7cb078bd7265b55c9e3e5f194822ebe4c52"
+        },
+        {
+          "path": "results/x2_ssl_faithfulness_v1/lead_attributions.csv",
+          "bytes": 3449,
+          "sha256": "370dde2b5110f4453ede3b46a29a43ffafd7504923510a2e1d3ec8c3e01ed3a8"
+        },
+        {
+          "path": "results/x2_ssl_faithfulness_v1/reproduction.csv",
+          "bytes": 161,
+          "sha256": "a0488e5941fc60ef4698654da15999a84468d41fe500553848cf8896b8db363f"
+        },
+        {
+          "path": "results/x2_ssl_faithfulness_v1/seed_sensitivity.csv",
+          "bytes": 499,
+          "sha256": "2e29e11f7123420d6adac132760f1eb16e12fdab86c50b6004b826592f593d3d"
+        }
+      ]
+    }
+  ],
+  "pending": []
+}
