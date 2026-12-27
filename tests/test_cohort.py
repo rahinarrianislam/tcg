@@ -14,6 +14,7 @@ from preprocessing import tensorcohort as cohort
 class TestCohort(unittest.TestCase):
 
     def setUp(self):
+        # Use isolated temporary fixtures rather than modifying research datasets.
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
 
@@ -51,6 +52,7 @@ class TestCohort(unittest.TestCase):
         )
 
     def test_mapping(self):
+        # Verify that partition names follow the expected cohort mapping.
         result = cohort.select_cohort(self.rows)
 
         self.assertEqual(

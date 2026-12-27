@@ -1,3 +1,5 @@
+"""Analyze wearable ECG reconstruction results."""
+
 from pathlib import Path
 
 import numpy as np

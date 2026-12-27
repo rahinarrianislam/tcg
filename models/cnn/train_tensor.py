@@ -1,3 +1,5 @@
+"""Train convolutional classifiers on fitted ECG tensors."""
+
 from copy import deepcopy
 from pathlib import Path
 

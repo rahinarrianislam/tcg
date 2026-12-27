@@ -1,339 +1,915 @@
-# Tensor Cardiography (TCG)
+# Tensor Cardiography
 
-Physiologically interpretable electrocardiogram representation using
-parametric waveform decomposition and machine learning.
+[![Scientific regression tests](https://github.com/rahinarrianislam/tcg/actions/workflows/tests.yml/badge.svg)](https://github.com/rahinarrianislam/tcg/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 
-## Overview
+Tensor Cardiography (TCG) is a research implementation of parametric
+electrocardiogram decomposition, beat-aligned tensor extraction and
+machine learning for cardiac classification.
 
-This repository investigates whether electrocardiograms can be represented
-as structured tensors of waveform parameters while retaining information
-relevant to cardiac classification.
+The repository includes waveform reconstruction, numerical optimization,
+gradient-boosted classifiers, convolutional networks, Transformers,
+explainability experiments and statistical evaluation.
 
-The representation decomposes individual beats into parameterized
-components associated with the P wave, QRS complex and T wave.
-Each component has an amplitude, temporal location and spread.
 
-The research evaluates four central questions.
+## Contents
 
-- How accurately can the parametric representation reconstruct ECG signals?
-- How much diagnostic information survives the transformation?
-- Can models operating on structured tensors compete with conventional
-  ECG features and waveform-based classifiers?
-- Can model predictions be explained through identifiable waveform
-  components and their physiological relationships?
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Dataset preparation](#dataset-preparation)
+- [Quick start](#quick-start)
+- [Cohort extraction](#cohort-extraction)
+- [Running experiments](#running-experiments)
+- [Tensor format](#tensor-format)
+- [Repository structure](#repository-structure)
+- [Testing](#testing)
+- [Reproducibility](#reproducibility)
+- [Troubleshooting](#troubleshooting)
+- [References](#references)
 
-The project includes numerical fitting, gradient-boosted models,
-convolutional networks, Transformer architectures, statistical evaluation
-and reconstruction experiments.
+## Requirements
 
-This is research software. It has not been validated for clinical use.
+The primary development environment uses Python 3.13.8 on macOS.
+
+| Component | Requirement |
+|---|---|
+| Python | 3.13 |
+| Package manager | pip |
+| Signal processing | NumPy, SciPy, WFDB |
+| Data processing | pandas, joblib |
+| Classification | scikit-learn, LightGBM |
+| Neural networks | PyTorch |
+| Visualization | Matplotlib |
+| Testing | pytest, pytest-cov, Ruff |
+
+Core tensor extraction runs on the CPU. Neural network experiments
+may support hardware acceleration depending on the implementation
+and available PyTorch backend.
+
+The continuous integration workflow runs the scientific regression
+suite on Ubuntu with Python 3.13. Full experiment compatibility across
+operating systems has not been established.
 
 ## Installation
 
-The development environment uses Python 3.13.8 on macOS.
-Core tensor extraction runs on the CPU.
-
-### 1. Clone the repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/rahinarrianislam/tcg.git
 cd tcg
 ```
 
-### 2. Create a virtual environment
+### Create a virtual environment
 
 ```bash
 python3.13 -m venv venv
 source venv/bin/activate
+
 python -m pip install --upgrade pip
 ```
 
-### 3. Install dependencies
+Confirm the active Python interpreter.
 
-For preprocessing, tensor extraction and reconstruction, run
+```bash
+python --version
+python -c "import sys; print(sys.executable)"
+```
+
+### Install dependencies
+
+Choose the dependency set appropriate for your workflow.
+
+| File | Purpose |
+|---|---|
+| [`requirements-core.txt`](requirements-core.txt) | Signal processing, fitting and tensor extraction |
+| [`requirements-research.txt`](requirements-research.txt) | Core dependencies, classification and research experiments |
+| [`requirements-dev.txt`](requirements-dev.txt) | Core dependencies, regression testing and linting |
+
+For tensor extraction and reconstruction only:
 
 ```bash
 python -m pip install -r requirements-core.txt
 ```
 
-For additional classification and research dependencies, run
+For the broader research environment:
 
 ```bash
 python -m pip install -r requirements-research.txt
 ```
 
-The requirements record direct dependency versions from the development
-environment. Individual experimental modules may require additional
-packages or external datasets.
-
-### 4. Verify the installation
-
-Run the following synthetic waveform test from the repository root.
-No ECG dataset is required.
+For development and testing:
 
 ```bash
-python -c "import numpy as np; from preprocessing.tcg_tensor import fit, model; r = model.fit_10cdf_beat(np.exp(-0.5*(fit.T_AX/12)**2)); assert r['converged'] and len(r['params']) == 31 and np.isfinite(r['fitted_mV']).all(); print('PASS | 10-CDF reconstruction')"
+python -m pip install -r requirements-dev.txt
 ```
 
-Expected output
+The research and development requirements include the core
+dependencies. Both can be installed in the same environment.
 
-```text
-PASS | 10-CDF reconstruction
+Verify dependency consistency.
+
+```bash
+python -m pip check
 ```
 
-## Data preparation
+### Verify the installation
+
+The following synthetic reconstruction test requires no external
+datasets.
+
+```bash
+python - <<'PY'
+import numpy as np
+
+from preprocessing.tcg_tensor import fit, model
+
+waveform = np.exp(-0.5 * (fit.T_AX / 12.0) ** 2)
+result = model.fit_10cdf_beat(waveform)
+
+assert result["converged"]
+assert len(result["params"]) == 31
+assert np.isfinite(result["fitted_mV"]).all()
+
+print("PASS | 10-CDF reconstruction")
+PY
+```
+
+## Dataset preparation
 
 ### PTB-XL
 
-The primary development dataset is
+The primary dataset is
 [PTB-XL version 1.0.3](https://physionet.org/content/ptb-xl/1.0.3/).
 
 Download the dataset from PhysioNet and extract it into the following
-directory structure.
+directory structure relative to the repository root.
 
 ```text
 tcg/
-    ptb-xl/
-        1.0.3/
-            ptbxl_database.csv
-            scp_statements.csv
-            records500/
-            records100/
+└── ptb-xl/
+    └── 1.0.3/
+        ├── ptbxl_database.csv
+        ├── scp_statements.csv
+        ├── records100/
+        └── records500/
 ```
 
-The tensor extraction pipeline reads the high-resolution waveform files
-specified by the `filename_hr` metadata field.
+The tensor extraction pipeline reads high-resolution recordings using
+the `filename_hr` field in `ptbxl_database.csv`.
 
-Check the required paths before extraction.
+Verify the required paths.
 
 ```bash
-python -c "from pathlib import Path; d=Path('ptb-xl/1.0.3'); assert all((d/x).exists() for x in ['ptbxl_database.csv','scp_statements.csv','records500']); print('PASS | PTB-XL paths')"
+python - <<'PY'
+from pathlib import Path
+
+import pandas as pd
+
+root = Path("ptb-xl/1.0.3")
+
+for name in ("ptbxl_database.csv", "scp_statements.csv", "records500"):
+    path = root / name
+    if not path.exists():
+        raise FileNotFoundError(path)
+
+records = pd.read_csv(root / "ptbxl_database.csv", index_col="ecg_id")
+
+assert records.index.is_unique
+assert {"patient_id", "strat_fold", "filename_hr"} <= set(records.columns)
+
+record = root / records.loc[13821, "filename_hr"]
+
+for suffix in (".hea", ".dat"):
+    if not record.with_suffix(suffix).is_file():
+        raise FileNotFoundError(record.with_suffix(suffix))
+
+print("PASS | PTB-XL metadata and example recording")
+PY
 ```
 
-Raw datasets, patient-level prediction archives and generated tensor
-files are maintained locally.
+### PTB-XL+
+
+Experiments comparing conventional ECG features require
+[PTB-XL+](https://physionet.org/content/ptb-xl-plus/1.0.1/).
+
+Place the extracted feature tables in the following directory.
+
+```text
+tcg/
+└── ptbxl_plus/
+    └── features/
+        ├── 12sl_features.csv
+        ├── unig_features.csv
+        └── ecgdeli_features.csv
+```
+
+| File | Feature source |
+|---|---|
+| `12sl_features.csv` | GE Marquette 12SL |
+| `unig_features.csv` | University of Glasgow |
+| `ecgdeli_features.csv` | ECGDeli |
+
+Feature tables are aligned with the tensor cohort using ECG
+identifiers. Comparisons of extracted features should be distinguished
+from evaluations of diagnostic statements produced by the original
+software.
 
 ### Additional datasets
 
-Separate experiments investigate waveform delineation, noise robustness
-and wearable acquisition.
+The following datasets support separate validation, reconstruction
+and robustness experiments.
 
-- [LUDB](https://physionet.org/content/ludb/) for waveform annotations.
-- [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/)
-  for reference ECG recordings.
-- [MIT-BIH Noise Stress Test Database](https://physionet.org/content/nstdb/)
-  for standardized noise stress testing.
+| Dataset | Application |
+|---|---|
+| [LUDB](https://physionet.org/content/ludb/) | Waveform delineation and physiological landmark validation |
+| [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/) | Reference ECG recordings |
+| [MIT-BIH Noise Stress Test Database](https://physionet.org/content/nstdb/) | Standardized noise robustness |
+| [ScientISST MOVE](https://physionet.org/content/scientisst-move-biosignals/1.0.1/) | Wearable physiological signal analysis |
 
-These datasets are optional for the core PTB-XL extraction workflow.
-Dataset-specific experiments may require separate preparation scripts.
+Collaborator-provided wearable recordings require separate data access and preparation arrangements.
 
-## Running the pipeline
+These datasets are optional for the core PTB-XL workflow. Their
+experiments have separate acquisition, preprocessing and directory
+requirements.
 
-Run all commands from the repository root with the virtual environment
-activated.
+Raw recordings, patient-level data, extracted tensors and trained
+model artifacts are maintained separately from the source repository.
 
-### Step 1. Extract a single ECG
+## Quick start
+
+Run the following commands from the repository root with the virtual
+environment activated.
+
+### Extract a single recording
 
 ```bash
 python -m preprocessing.tcg_tensor
 ```
 
-The example processes ECG 13821 and writes `tcg_tensor_13821.npz`
-in the repository root. Running it again replaces that example archive.
+The example processes PTB-XL recording `13821` and creates:
+
+```text
+tcg_tensor_13821.npz
+```
+
+Running the example again replaces the existing example archive.
 
 The extraction pipeline performs the following operations.
 
 1. Read the high-resolution ECG recording.
 2. Select leads II, V1 and V5.
-3. Resample the selected signals to 360 Hz.
+3. Resample the signals to 360 Hz.
 4. Apply notch and bandpass filtering.
-5. Detect QRS locations and extract complete, aligned beat windows.
-6. Fit the constrained 10-CDF model independently to each lead and beat.
-7. Store the fitted tensor, baseline, reconstruction error and metadata.
+5. Detect QRS locations and align complete beat windows.
+6. Fit the constrained 10-CDF model to each lead and beat.
+7. Validate and save the resulting tensor archive.
 
-### Step 2. Inspect the tensor
+### Inspect the extracted tensor
 
 ```bash
-python -c "import numpy as np; z=np.load('tcg_tensor_13821.npz',allow_pickle=False); print('Fields:',z.files); print('Shape:',z['tensor'].shape); print('Leads:',z['leads']); print('Converged:',z['converged'].sum(),'/',z['converged'].size)"
+python - <<'PY'
+import numpy as np
+
+with np.load("tcg_tensor_13821.npz", allow_pickle=False) as data:
+    tensor = data["tensor"]
+
+    print("ECG ID:", data["ecg_id"].item())
+    print("Leads:", data["leads"])
+    print("Tensor shape:", tensor.shape)
+    print("Sampling rate:", data["sampling_hz"].item())
+    print("Retained beats:", tensor.shape[-1])
+    print("Converged fits:", data["converged"].sum())
+    print("Total fits:", data["converged"].size)
+    print("Median RMSE (uV):", np.median(data["rmse_mV"]) * 1000)
+
+    assert tensor.shape[:3] == (3, 10, 3)
+    assert np.isfinite(tensor).all()
+PY
 ```
 
-### Step 3. Extract the full cohort
+A successful extraction produces a tensor with shape
+`(3, 10, 3, B)`, where `B` is the number of retained beats.
+
+## Cohort extraction
+
+### Generate the full tensor cohort
 
 ```bash
 python -u -m preprocessing.tensorcohort
 ```
 
-Full-cohort extraction is computationally intensive. Run the single-record
-example first and ensure sufficient disk space is available.
+The cohort builder constructs the recording manifest and extracts
+individual ECG tensors using parallel CPU workers.
 
-The extraction process produces the following local artifacts.
+> [!IMPORTANT]
+> Full-cohort extraction is computationally intensive. Verify the
+> single-record workflow before starting a complete extraction.
+> The current cohort builder uses four parallel workers.
 
-| Artifact | Purpose |
+### Generated artifacts
+
+| Artifact | Description |
 |---|---|
-| `tensor_cohort_full_manifest.csv` | Recording identifiers, patient identifiers, labels and partitions |
-| `tcg_tensor_<ecg_id>.npz` | Individual ECG tensor archives |
-| `tensor_cohort_completed.txt` | Extraction progress tracking |
+| `tensor_cohort_full_manifest.csv` | ECG identifiers, patient identifiers, labels and partitions |
+| `tensor_cohort_completed.txt` | Successfully extracted recording identifiers |
+| `tcg_tensor_<ecg_id>.npz` | Individual tensor archives |
 
-The cohort builder supports resuming interrupted extraction using its
-completion log and existing archives. Review any reported failures before
-training downstream models.
+### Resume interrupted extraction
 
-### Step 4. Run research experiments
+Rerun the original command.
 
-Classification experiments use extracted tensors and experiment-specific
-cohort manifests, target definitions and feature sources.
+```bash
+python -u -m preprocessing.tensorcohort
+```
 
-The repository map below identifies the relevant implementations.
-Commercial feature comparisons require their corresponding external
-feature tables. Statistical evaluation requires saved model predictions.
+The extractor checks the completion log and existing archives before
+scheduling pending recordings.
 
-## Tensor representation
+Existing archives are checked for recording identity, lead ordering,
+sampling frequency, tensor dimensions and finite values.
 
-For an ECG with B retained beats, the primary tensor has shape
-`(3, 10, 3, B)`.
+Preserve the completion log and tensor archives together. Avoid running
+multiple cohort extractors against the same output directory.
 
-| Axis | Size | Meaning |
+### Check extraction progress
+
+```bash
+python - <<'PY'
+from pathlib import Path
+
+import pandas as pd
+
+manifest = pd.read_csv("tensor_cohort_full_manifest.csv")
+log = Path("tensor_cohort_completed.txt")
+
+completed = set(log.read_text().split()) if log.exists() else set()
+expected = set(manifest.ecg_id.astype(str))
+
+available = {
+    identifier for identifier in completed & expected
+    if Path(f"tcg_tensor_{identifier}.npz").is_file()
+}
+
+print("Expected recordings:", len(expected))
+print("Completed recordings:", len(available))
+print("Remaining recordings:", len(expected - available))
+print(f"Progress: {100 * len(available) / len(expected):.2f}%")
+PY
+```
+
+Review reported extraction failures before running downstream
+experiments.
+
+## Running experiments
+
+Install the research dependencies before running classification
+experiments.
+
+```bash
+python -m pip install -r requirements-research.txt
+```
+
+The following workflow describes the matched PTB-XL representation
+study. Other experiments have their own input requirements.
+
+### 1. Align the recording cohort
+
+Requires the completed tensor cohort and PTB-XL+ feature tables.
+
+```bash
+python -m experiments.commercial.cohort_alignment
+```
+
+The alignment process checks recording identifiers, class membership,
+feature availability and patient separation.
+
+Primary output:
+
+```text
+results/commercial/matched_cohort.csv
+```
+
+The current implementation checks the reference study cohort of
+21,386 successfully extracted recordings. A different extraction
+outcome or dataset version may trigger a validation error.
+
+Investigate discrepancies before changing cohort assertions.
+
+### 2. Construct diagnostic targets
+
+Generate the recording-level diagnostic label audit before running
+the multilabel representation study.
+
+```bash
+python - <<'PY'
+from experiments.commercial import diagnostic_label_audit as audit
+
+audit.OUTPUT.mkdir(parents=True, exist_ok=True)
+
+records, statements = audit.build_audit()
+audit.summarize_labels(records)
+
+print("Audited recordings:", len(records))
+print("Output:", audit.OUTPUT)
+PY
+```
+
+Primary output:
+
+```text
+results/diagnostic_label_audit/recording_label_audit.csv
+```
+
+The complete diagnostic audit also analyzes saved classifier
+predictions and therefore requires additional benchmark artifacts.
+
+### 3. Train the representation benchmark
+
+```bash
+python -u -m experiments.commercial.representation_multilabel
+```
+
+This benchmark compares nine tensor representations under three
+classification strategies.
+
+| Strategy | Target formulation |
+|---|---|
+| `multiclass` | One assigned diagnostic superclass |
+| `binary_assigned` | Independent binary classifiers using assigned labels |
+| `binary_multilabel` | Independent binary classifiers using eligible multilabel targets |
+
+The reference configuration uses ten random seeds and 7,920 model
+fits across its representations, classes and held-out folds.
+
+Experiment outputs are organized by configuration fingerprint.
+
+```text
+results/
+└── representation_multilabel_v1/
+    └── <run_id>/
+        ├── configuration.json
+        ├── checkpoints/
+        ├── predictions/
+        ├── ensemble_results.csv
+        ├── individual_results.csv
+        ├── per_class_results.csv
+        ├── locked_thresholds.csv
+        ├── seed_summary.csv
+        └── DONE.txt
+```
+
+Rerunning the same experiment with an unchanged fingerprint allows
+existing valid checkpoints to be reused.
+
+Changes to the source, inputs or configuration may produce a new
+fingerprint.
+
+### 4. Run statistical evaluation
+
+List completed representation studies.
+
+```bash
+find results/representation_multilabel_v1 -name DONE.txt -print
+```
+
+Run statistical verification for the desired study by supplying its
+directory name to `--run`.
+
+For the original reference configuration:
+
+```bash
+python -u -m experiments.commercial.representation_statistics \
+    --run 44094890d0e4c99dae60
+```
+
+Use the fingerprint produced by your own training run when it differs
+from the reference configuration.
+
+The statistical evaluation verifies saved predictions and computes
+paired patient-level comparisons.
+
+```text
+results/representation_multilabel_v1/<run_id>/statistics_v1/
+```
+
+### Additional experiment families
+
+| Area | Purpose |
+|---|---|
+| Commercial benchmarking | Matched conventional ECG feature comparisons |
+| Representation learning | Tensor encodings, morphology and waveform grouping |
+| Neural classification | CNN and Transformer architectures |
+| Optimization | Numerical fitting and computational efficiency |
+| Reconstruction | Waveform fidelity and information preservation |
+| Explainability | Feature attribution and controlled perturbations |
+| Robustness | Noise sensitivity and reconstruction under artifacts |
+| Wearable analysis | Signal quality and motion-related reconstruction |
+
+Experimental modules may depend on previously generated datasets,
+feature caches, model checkpoints or prediction archives. Inspect the
+corresponding module before execution.
+
+## Tensor format
+
+The core three-lead extractor stores one compressed NumPy archive
+per ECG recording.
+
+### Dimensions
+
+```text
+tensor.shape = (3, 10, 3, B)
+```
+
+| Axis | Dimension | Description |
 |---|---:|---|
-| Lead | 3 | II, V1, V5 |
-| Component | 10 | P+, P−, Q+, Q−, R+, R−, S+, S−, T+, T− |
-| Parameter | 3 | Weight, midpoint, spread |
-| Beat | B | Complete aligned beats |
+| 0 | 3 | ECG leads |
+| 1 | 10 | Waveform components |
+| 2 | 3 | Fitted parameters |
+| 3 | B | Retained beats |
 
-Each lead and beat contains 30 component parameters and one separately
+### Ordering
+
+| Attribute | Order |
+|---|---|
+| Leads | II, V1, V5 |
+| Components | P+, P−, Q+, Q−, R+, R−, S+, S−, T+, T− |
+| Parameters | Weight, midpoint, spread |
+
+Each lead-beat fit contains 30 component parameters and one separately
 stored baseline.
 
-| Field | Unit | Meaning |
+### Archive fields
+
+| Field | Shape | Description |
 |---|---|---|
-| `weight_mV` | mV | Component weight |
-| `midpoint_ms` | ms | Temporal midpoint relative to the QRS marker |
-| `spread_ms` | ms | Component spread |
-| `baseline_mV` | mV | Shared baseline for one lead and beat |
-| `rmse_mV` | mV | Waveform reconstruction error |
+| `tensor` | `(3, 10, 3, B)` | Fitted component parameters |
+| `baseline_mV` | `(3, B)` | Baseline potential |
+| `rmse_mV` | `(3, B)` | Reconstruction error |
+| `converged` | `(3, B)` | Optimizer convergence status |
+| `qrs_samples` | `(B,)` | QRS sample locations |
+| `ecg_id` | Scalar | Recording identifier |
+| `sampling_hz` | Scalar | Sampling frequency |
+| `leads` | `(3,)` | Lead names |
+| `components` | `(10,)` | Component names |
+| `fields` | `(3,)` | Parameter names |
 
-The fitted waveform components are mathematical representations.
-Their physiological correspondence requires independent validation.
+### Parameter units
 
-## Classification and evaluation
-
-The project investigates five PTB-XL diagnostic superclasses.
-
-| Code | Diagnostic superclass |
+| Parameter | Unit |
 |---|---|
-| CD | Conduction disturbance |
-| HYP | Hypertrophy |
-| MI | Myocardial infarction |
-| NORM | Normal ECG |
-| STTC | ST/T changes |
+| `weight_mV` | Millivolts |
+| `midpoint_ms` | Milliseconds relative to the QRS marker |
+| `spread_ms` | Milliseconds |
+| `baseline_mV` | Millivolts |
 
-Both single-label and multilabel formulations are investigated.
-Their metrics should be interpreted within the corresponding target
-definition and evaluation cohort.
+Some experiments extend the representation to twelve leads.
+Read the archive metadata before assuming a particular lead count
+or ordering.
 
-The base cohort manifest follows these partitions.
+## Repository structure
 
-| PTB-XL folds | Purpose |
+| Directory | Purpose |
 |---|---|
-| 1–8 | Training and model development |
-| 9 | Validation |
-| 10 | Test partition |
+| [`preprocessing/`](preprocessing/) | Signal processing, waveform fitting and tensor extraction |
+| [`models/`](models/) | Classification architectures and training implementations |
+| [`experiments/`](experiments/) | Research experiments and benchmark workflows |
+| [`evaluation/`](evaluation/) | Statistical evaluation, diagnostic mapping and error analysis |
+| [`plots/`](plots/) | Figure generation and visualization |
+| [`tests/`](tests/) | Scientific regression tests |
+| [`archive/`](archive/) | Historical and superseded implementations |
+| [`.github/workflows/`](.github/workflows/) | Continuous integration |
 
-Experiments using a separate stopping set may reserve fold 8 for
-early stopping. Cross-validation experiments define their own held-out
-development folds.
+### Core implementation
 
-Evaluation includes AUROC, average precision, F1, recall, precision,
-specificity, calibration and reconstruction error where applicable.
-
-Paired patient-level bootstrap comparisons resample patients while
-retaining their associated ECGs. Individual experiments specify their
-comparison families and multiplicity adjustments.
-
-## Explainability
-
-The central research objective is to connect model behavior to
-interpretable ECG structure.
-
-The evaluation investigates waveform-component relevance, lead-specific
-contributions, parameter sensitivity, reconstruction fidelity and the
-effect of controlled changes to the representation.
-
-Physiological alignment and attribution faithfulness are separate
-evaluation questions. A component name alone does not establish that
-the fitted component corresponds to an annotated physiological event.
-
-## Repository map
-
-| Path | Responsibility |
+| Module | Responsibility |
 |---|---|
-| [`preprocessing/fit.py`](preprocessing/fit.py) | CDF waveform model, numerical optimization and signal constants. |
-| [`preprocessing/10cdfmodel.py`](preprocessing/10cdfmodel.py) | Constrained 10-CDF beat fitting and reconstruction. |
-| [`preprocessing/tcg_tensor.py`](preprocessing/tcg_tensor.py) | Three-lead, beat-aligned tensor extraction. |
-| [`preprocessing/tensorcohort.py`](preprocessing/tensorcohort.py) | Cohort construction and resumable tensor extraction. |
-| [`preprocessing/ptbxl_pipeline.py`](preprocessing/ptbxl_pipeline.py) | Earlier PTB-XL feature extraction pipeline. |
-| [`models/lightgbm/`](models/lightgbm/) | Gradient-boosted classification models. |
-| [`models/cnn/`](models/cnn/) | Convolutional architectures and tensor classification. |
-| [`models/transformer/`](models/transformer/) | Transformer architectures. |
-| [`experiments/commercial/matched_comparison.py`](experiments/commercial/matched_comparison.py) | Matched comparisons against conventional ECG representations. |
-| [`experiments/commercial/matched_statistics.py`](experiments/commercial/matched_statistics.py) | Paired patient-bootstrap comparisons. |
-| [`experiments/commercial/waveform_ablation.py`](experiments/commercial/waveform_ablation.py) | Waveform component ablation experiments. |
-| [`experiments/commercial/diagnostic_label_audit.py`](experiments/commercial/diagnostic_label_audit.py) | Diagnostic label ambiguity and co-occurrence analysis. |
-| [`experiments/commercial/train_multilabel_tcg.py`](experiments/commercial/train_multilabel_tcg.py) | Multilabel TCG classification. |
-| [`experiments/commercial/representation_multilabel.py`](experiments/commercial/representation_multilabel.py) | Representation and supervision strategy comparisons. |
-| [`experiments/commercial/representation_statistics.py`](experiments/commercial/representation_statistics.py) | Statistical verification of representation experiments. |
-| [`experiments/unicardio/`](experiments/unicardio/) | TCG-conditioned neural reconstruction experiments. |
-| [`evaluation/`](evaluation/) | Evaluation, diagnostic mapping and error analysis. |
-| [`plots/`](plots/) | Research figure generation. |
-| [`archive/`](archive/) | Historical and superseded research implementations. |
+| [`fit.py`](preprocessing/fit.py) | Waveform functions, signal constants and numerical fitting |
+| [`10cdfmodel.py`](preprocessing/10cdfmodel.py) | Constrained 10-CDF beat reconstruction |
+| [`tcg_tensor.py`](preprocessing/tcg_tensor.py) | Beat alignment and tensor construction |
+| [`tensorcohort.py`](preprocessing/tensorcohort.py) | Cohort selection and resumable extraction |
+| [`ptbxl_pipeline.py`](preprocessing/ptbxl_pipeline.py) | Earlier PTB-XL feature extraction workflow |
+
+### Classification and evaluation
+
+| Module | Responsibility |
+|---|---|
+| [`models/lightgbm/`](models/lightgbm/) | Gradient-boosted classifiers |
+| [`models/cnn/`](models/cnn/) | Convolutional architectures |
+| [`models/transformer/`](models/transformer/) | Transformer architectures |
+| [`cohort_alignment.py`](experiments/commercial/cohort_alignment.py) | Recording-level cohort matching |
+| [`diagnostic_label_audit.py`](experiments/commercial/diagnostic_label_audit.py) | Label ambiguity and diagnostic co-occurrence |
+| [`waveform_ablation.py`](experiments/commercial/waveform_ablation.py) | Waveform representation ablations |
+| [`train_multilabel_tcg.py`](experiments/commercial/train_multilabel_tcg.py) | Independent multilabel classification |
+| [`representation_multilabel.py`](experiments/commercial/representation_multilabel.py) | Representation and target comparisons |
+| [`representation_statistics.py`](experiments/commercial/representation_statistics.py) | Prediction verification and statistical inference |
+
+Historical implementations are retained for comparison and may use
+different input formats, assumptions or evaluation protocols.
+
+## Testing
+
+Install development dependencies.
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+### Run the regression suite
+
+```bash
+python -m pytest -v
+```
+
+### Generate a coverage report
+
+```bash
+python -m pytest -v \
+    --cov=preprocessing \
+    --cov-report=term-missing
+```
+
+### Check code quality
+
+```bash
+python -m ruff check tests preprocessing
+```
+
+### Verify Python syntax
+
+```bash
+python -m compileall -q \
+    preprocessing models experiments evaluation plots tests
+```
+
+The regression suite covers numerical fitting, reconstruction,
+tensor serialization, cohort integrity, patient separation and
+statistical calculations.
+
+GitHub Actions runs automated checks on pushes and pull requests
+targeting `main`.
+
+See the [continuous integration workflow](.github/workflows/tests.yml)
+for the exact configuration.
 
 ## Reproducibility
 
-For each experiment, retain the following information.
+### Diagnostic targets
 
-- Git commit and any local source modifications.
-- Python and dependency versions.
-- Dataset version and cohort definition.
-- Patient partitions and target construction.
-- Random seeds and model configuration.
-- Decision thresholds and their selection procedure.
-- Prediction archives and statistical evaluation settings.
+The primary classification experiments use five PTB-XL diagnostic
+superclasses.
 
-Generated results and model checkpoints are stored separately from
-the source code. Preserve the corresponding configurations when
-reproducing published results.
+| Code | Diagnostic superclass |
+|---|---|
+| `CD` | Conduction disturbance |
+| `HYP` | Hypertrophy |
+| `MI` | Myocardial infarction |
+| `NORM` | Normal ECG |
+| `STTC` | ST/T changes |
+
+Single-label and multilabel experiments use different target
+definitions. Their metrics should be interpreted within the
+corresponding evaluation protocol.
+
+### Patient partitions
+
+The reference multilabel development workflow uses the following
+PTB-XL partitions.
+
+| Folds | Purpose |
+|---|---|
+| 1–7 | Model development |
+| 8 | Early stopping |
+| 9 | Validation |
+| 10 | Test partition, excluded from this development workflow |
+
+Cross-validation experiments additionally hold out individual
+development folds when constructing out-of-fold predictions.
+
+Partition membership is defined at the patient level. Multiple ECGs
+from the same patient must remain within the same partition.
+
+### Experiment provenance
+
+Record the following information when reproducing an experiment.
+
+- Git commit and local source modifications.
+- Python version and installed dependencies.
+- Dataset version and recording cohort.
+- Patient partitions and target definitions.
+- Preprocessing and fitting configuration.
+- Model hyperparameters and random seeds.
+- Decision thresholds and selection procedures.
+- Prediction archives and statistical settings.
+
+Capture the local environment using:
+
+```bash
+git rev-parse HEAD
+git status --short
+python --version
+python -m pip freeze
+```
+
+The requirements files record direct dependencies from the development
+environment. They do not constitute a complete platform-independent
+environment lock.
+
+### Statistical evaluation
+
+Depending on the experiment, evaluation includes AUROC, average
+precision, F1, sensitivity, specificity, precision, Brier score and
+waveform reconstruction error.
+
+Paired patient-level bootstrap analyses resample patients while
+retaining their associated recordings. Individual studies define their
+comparison families and multiplicity adjustments.
+
+### Data management
+
+Keep raw recordings, patient-derived arrays, local caches, prediction
+archives and model checkpoints outside version control.
+
+Review staged files before committing changes.
+
+```bash
+git status --short
+git diff --cached --stat
+```
 
 ## Troubleshooting
 
-**Python command unavailable**
+<details>
+<summary>Python is unavailable or the wrong environment is active</summary>
 
 ```bash
 source venv/bin/activate
 python --version
+python -c "import sys; print(sys.executable)"
 ```
 
-**Module import errors**
+Alternatively, invoke the virtual environment directly.
 
-Run Python modules from the repository root using `python -m`.
-Confirm that the appropriate requirements file has been installed.
+```bash
+venv/bin/python -m preprocessing.tcg_tensor
+```
 
-**Missing ECG recordings**
+</details>
 
-Verify the dataset directory and the relative paths referenced by
-`ptbxl_database.csv`.
+<details>
+<summary>ModuleNotFoundError when running a script</summary>
 
-**Interrupted cohort extraction**
+Run commands from the repository root using module execution.
 
-Retain the existing tensor archives and completion log.
-Rerun the cohort extraction module and review its progress summary.
+```bash
+python -m preprocessing.tcg_tensor
+```
 
-## Attribution
+Confirm that the required dependency set has been installed.
 
-The parametric ECG representation builds on prior work by Tsukada
-and colleagues on tensor cardiography.
+```bash
+python -m pip check
+```
 
-PTB-XL is provided by Wagner and colleagues through PhysioNet.
+</details>
 
-- Wagner et al. [PTB-XL, a large publicly available electrocardiography dataset, version 1.0.3](https://doi.org/10.13026/kfzx-aw45).
-- [PhysioNet](https://physionet.org/).
+<details>
+<summary>Missing ECG recordings or metadata</summary>
 
-Consult the original dataset documentation for attribution and
-redistribution requirements.
+Check the PTB-XL directory structure and confirm that the recording
+paths referenced by `filename_hr` exist.
+
+The extraction pipeline expects both the waveform data and associated
+WFDB headers.
+
+</details>
+
+<details>
+<summary>Interrupted tensor extraction</summary>
+
+Preserve the existing tensor archives and completion log, then rerun:
+
+```bash
+python -u -m preprocessing.tensorcohort
+```
+
+Check the reported number of reused recordings and review any failed
+ECG identifiers.
+
+</details>
+
+<details>
+<summary>Unexpected cohort size or alignment failure</summary>
+
+Verify the dataset version, completion log, recording identifiers,
+patient partitions and PTB-XL+ feature availability.
+
+Several benchmark modules intentionally enforce the reference cohort
+configuration. Investigate differences before modifying these checks.
+
+</details>
+
+<details>
+<summary>High CPU utilization during parallel experiments</summary>
+
+Limit numerical library thread counts before launching CPU-intensive
+experiments.
+
+```bash
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1
+```
+
+These settings limit supported numerical libraries. Explicit worker
+counts configured within individual experiments remain independent.
+
+</details>
+
+<details>
+<summary>Check PyTorch hardware acceleration</summary>
+
+```bash
+python - <<'PY'
+import torch
+
+print("PyTorch:", torch.__version__)
+print("CUDA available:", torch.cuda.is_available())
+print("MPS available:", torch.backends.mps.is_available())
+PY
+```
+
+Hardware support depends on the installed PyTorch build, operating
+system and individual experiment implementation.
+
+</details>
+
+## References
+
+### Tensor Cardiography
+
+- Tsukada et al. (2024). [Tensor cardiography: A novel ECG analysis of deviations in collective myocardial action potential transitions based on point processes and cumulative distribution functions](https://doi.org/10.1371/journal.pdig.0000273). *PLOS Digital Health.*
+- Tsukada et al. (2026). [Enhanced precision of tensor electrocardiography through increased cumulative distribution function resolution: Validation in healthy individuals](https://doi.org/10.64898/2026.05.31.26354561). *medRxiv preprint.*
+
+### Datasets and physiological validation
+
+- Wagner et al. (2020). [PTB-XL, a large publicly available electrocardiography dataset](https://doi.org/10.1038/s41597-020-0495-6). *Scientific Data.* [Dataset v1.0.3](https://doi.org/10.13026/kfzx-aw45).
+- Strodthoff et al. (2023). [PTB-XL+, a comprehensive electrocardiographic feature dataset](https://doi.org/10.1038/s41597-023-02153-8). *Scientific Data.* [Dataset v1.0.1](https://doi.org/10.13026/g6h6-7g88).
+- Kalyakulina et al. (2020). [LUDB: A New Open-Access Validation Tool for Electrocardiogram Delineation Algorithms](https://doi.org/10.1109/ACCESS.2020.3029211). *IEEE Access.* [Dataset v1.0.1](https://doi.org/10.13026/eegm-h675).
+- Moody and Mark (2001). [The impact of the MIT-BIH Arrhythmia Database](https://doi.org/10.1109/51.932724). *IEEE Engineering in Medicine and Biology Magazine.* [Dataset](https://doi.org/10.13026/C2F305).
+- Moody, Muldrow and Mark (1984). [A noise stress test for arrhythmia detectors](https://ecg.mit.edu/george/publications/nst-cinc-1984.pdf). *Computers in Cardiology.* [MIT-BIH Noise Stress Test Database](https://doi.org/10.13026/C2HS3T).
+- Areias Saraiva et al. (2024). [ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments](https://doi.org/10.13026/hyxq-r919). *PhysioNet.* Version 1.0.1.
+- Goldberger et al. (2000). [PhysioBank, PhysioToolkit, and PhysioNet](https://doi.org/10.1161/01.CIR.101.23.e215). *Circulation.*
+- Pollard et al. (2026). [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z). *Nature Health.*
+
+Dataset releases listed here should be checked against the exact
+versions recorded in individual experiment configurations.
+
+### Conventional ECG features and classification benchmarks
+
+- Pilia et al. (2021). [ECGdeli: An open source ECG delineation toolbox for MATLAB](https://doi.org/10.1016/j.softx.2020.100639). *SoftwareX.*
+- Strodthoff et al. (2021). [Deep Learning for ECG Analysis: Benchmarks and Insights from PTB-XL](https://doi.org/10.1109/JBHI.2020.3022989). *IEEE Journal of Biomedical and Health Informatics.*
+
+GE Marquette 12SL and University of Glasgow feature comparisons use
+the corresponding feature tables distributed through PTB-XL+.
+
+### Numerical optimization and parameter identifiability
+
+- Golub and Pereyra (2003). [Separable nonlinear least squares: The variable projection method and its applications](https://doi.org/10.1088/0266-5611/19/2/201). *Inverse Problems.*
+- Raue et al. (2009). [Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood](https://doi.org/10.1093/bioinformatics/btp358). *Bioinformatics.*
+- Akiba et al. (2019). [Optuna: A Next-generation Hyperparameter Optimization Framework](https://doi.org/10.1145/3292500.3330701). *KDD.*
+
+### Machine learning architectures
+
+- Ke et al. (2017). [LightGBM: A Highly Efficient Gradient Boosting Decision Tree](https://papers.nips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html). *NeurIPS.*
+- He et al. (2016). [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385). *CVPR.*
+- Fawaz et al. (2020). [InceptionTime: Finding AlexNet for Time Series Classification](https://doi.org/10.1007/s10618-020-00710-y). *Data Mining and Knowledge Discovery.*
+- Vaswani et al. (2017). [Attention Is All You Need](https://arxiv.org/abs/1706.03762). *NeurIPS.*
+- Zaheer et al. (2017). [Deep Sets](https://papers.nips.cc/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html). *NeurIPS.*
+- Ronneberger, Fischer and Brox (2015). [U-Net: Convolutional Networks for Biomedical Image Segmentation](https://arxiv.org/abs/1505.04597). *MICCAI.*
+
+### Explainability and statistical evaluation
+
+- Lundberg and Lee (2017). [A Unified Approach to Interpreting Model Predictions](https://papers.nips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html). *NeurIPS.*
+- Efron and Tibshirani (1993). *An Introduction to the Bootstrap.* Chapman & Hall.
+
+### Related methodological literature
+
+The following work provides methodological context and informs
+ongoing research. Inclusion does not imply that the original
+architecture or pretrained weights have been reproduced.
+
+- Chen et al. (2025). [Versatile Cardiovascular Signal Generation with a Unified Diffusion Transformer (UniCardio)](https://arxiv.org/abs/2505.22306).
+- [Guiding Masked Representation Learning to Capture Spatio-Temporal Relationship of Electrocardiogram (ST-MEM)](https://arxiv.org/abs/2402.09450). *ICLR 2024.*
+- [ECG-FM: An Open Electrocardiogram Foundation Model](https://arxiv.org/abs/2408.05178).
+- Rueda, Larriba and Peddada (2019). [Frequency Modulated Möbius Model Accurately Predicts Rhythmic Signals in Biological and Physical Sciences](https://doi.org/10.1038/s41598-019-54569-1). *Scientific Reports.*
+- Rueda, Larriba and Lamela (2021). [The hidden waves in the ECG uncovered revealing a sound automated interpretation method](https://doi.org/10.1038/s41598-021-82520-w). *Scientific Reports.*
+- Jain and Wallace (2019). [Attention is not Explanation](https://doi.org/10.18653/v1/N19-1357). *NAACL.*
+- Adebayo et al. (2018). [Sanity Checks for Saliency Maps](https://proceedings.neurips.cc/paper_files/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html). *NeurIPS.*
+
+### Additional datasets identified for evaluation
+
+- [Simultaneous smartwatch and 12-lead electrocardiograms](https://physionet.org/content/smartwatch-and-12-lead-ecg/1.0.0/).
+- [Brno University of Technology ECG Quality Database (BUT QDB)](https://physionet.org/content/butqdb/1.0.0/).
+
+These resources are candidates for additional external validation.

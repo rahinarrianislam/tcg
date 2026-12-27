@@ -1,3 +1,5 @@
+"""Fit ECG waveforms using the four-CDF model."""
+
 import numpy as np
 import pandas as pd
 import wfdb
@@ -15,14 +17,17 @@ QRS = (T_AX >= -60) & (T_AX <= 60)
 TW = (T_AX >= 110) & (T_AX <= 460)
 
 def r_model(t, p):
+    # Represent depolarization with opposing ascending CDF components.
     kp, kn, mp, mn, sp, sn, b = p
     return kp * norm.cdf((t - mp) / sp) - kn * norm.cdf((t - mn) / sn) + b
 
 def t_model(t, p):
+    # Represent repolarization using complementary CDF components.
     kp, kn, mp, mn, sp, sn, b = p
     return kp * (1 - norm.cdf((t - mp) / sp)) - kn * (1 - norm.cdf((t - mn) / sn)) + b
 
 def load_beats(record, symbols, max_beats=30):
+    # Use annotated beats and exclude windows that exceed signal boundaries.
     rec = wfdb.rdrecord(record, pn_dir="mitdb")
     ann = wfdb.rdann(record, "atr", pn_dir="mitdb")
     sig = rec.p_signal[:, 0]
@@ -38,12 +43,14 @@ def load_beats(record, symbols, max_beats=30):
     return np.array(out)
     
 def fit_wave(fn, t, y, p0, lo, hi):
+    # Constrain the nonlinear fit to the specified parameter bounds.
     res = least_squares(lambda p: fn(t, p) - y, p0, bounds=(lo, hi))
     fit = fn(t, res.x)
     r2 = 1 - np.sum((y - fit) ** 2) / np.sum((y - y.mean()) ** 2)
     return res.x, fit, r2
 
 def fit_beat(beat):
+    # Estimate the baseline before fitting separate QRS and T-wave regions.
     base = np.median(beat[:int(0.05 * FS)])
     tr, yr, = T_AX[QRS], beat[QRS]
     ar = max(yr.max() - base, 0.05)
@@ -64,6 +71,7 @@ def fit_beat(beat):
     return pr, pt, fr, ft, r2r, r2t
 
 def features(pr, pt, r2r, r2t):
+    # Retain component amplitudes, spreads and relative timing relationships.
     kRp, kRn, mRp, mRn, sRp, sRn, bR = pr
     kTp, kTn, mTp, mTn, sTp, sTn, bT = pt
     return dict(

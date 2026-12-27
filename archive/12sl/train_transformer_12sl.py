@@ -1,3 +1,5 @@
+"""Train the archived Transformer for 12SL experiments."""
+
 import argparse
 import ast
 from collections import Counter

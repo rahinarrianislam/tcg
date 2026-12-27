@@ -1,3 +1,5 @@
+"""Investigate physiological artifacts in wearable recordings."""
+
 from pathlib import Path
 from time import monotonic
 from hashlib import sha256

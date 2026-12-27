@@ -1,3 +1,5 @@
+"""Evaluate Transformer architectures for TCG tensors."""
+
 from pathlib import Path
 from hashlib import sha256
 from time import perf_counter

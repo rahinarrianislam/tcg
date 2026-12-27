@@ -1,3 +1,5 @@
+"""Validate TCG morphology against annotated LUDB waveforms."""
+
 from pathlib import Path
 from hashlib import sha256
 from time import perf_counter

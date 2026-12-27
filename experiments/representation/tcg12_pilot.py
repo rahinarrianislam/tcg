@@ -1,3 +1,5 @@
+"""Evaluate a twelve-lead tensor cardiography pilot."""
+
 from pathlib import Path
 from time import perf_counter
 from math import gcd
@@ -43,6 +45,7 @@ SEED = 42
 
 
 def digest(path):
+    # Record implementation hashes for reproducibility.
     h = hashlib.sha256()
 
     with Path(path).open("rb") as f:
@@ -53,6 +56,7 @@ def digest(path):
 
 
 def select_cohort():
+    # Restrict the extraction pilot to development folds.
     cohort = pd.read_csv(MATCHED)
 
     cohort = cohort.loc[
@@ -118,6 +122,7 @@ def select_cohort():
 
 
 def read_signal(path):
+    # Resolve lead names before constructing the canonical signal array.
     signal, header = wfdb.rdsamp(str(path))
 
     available = [
@@ -168,6 +173,7 @@ def read_signal(path):
 
 
 def process_record(row, destination):
+    # Validate the original tensor before extracting additional leads.
     ecg_id = int(row.ecg_id)
 
     archive = Path(f"tcg_tensor_{ecg_id}.npz")
@@ -303,6 +309,7 @@ def process_record(row, destination):
 
 
 def summarize_record(path, row):
+    # Verify recording identity and saved lead metadata before aggregation.
     rows = []
 
     with np.load(path, allow_pickle=False) as z:
@@ -346,6 +353,7 @@ def summarize_record(path, row):
 
 
 def run():
+    # Bind the pilot configuration to the original fitter and model implementations.
     start = perf_counter()
 
     cohort = select_cohort()
@@ -529,6 +537,7 @@ def run():
 
 
 def main():
+    # Use an exclusive lock to prevent duplicate extraction runs.
     ROOT.mkdir(parents=True, exist_ok=True)
 
     with (ROOT / ".lock").open("a") as lock:

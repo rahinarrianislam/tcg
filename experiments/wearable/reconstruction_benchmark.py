@@ -1,3 +1,5 @@
+"""Benchmark wearable ECG reconstruction methods."""
+
 from pathlib import Path
 import time
 

@@ -1,3 +1,5 @@
+"""Compare TCG against matched waveform classifiers."""
+
 from pathlib import Path
 from time import perf_counter
 from hashlib import sha256
@@ -72,6 +74,7 @@ def require(condition, message):
 
 
 def seed_all(seed):
+    # Synchronize random seeds across Python, NumPy and supported devices.
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -84,12 +87,14 @@ def seed_all(seed):
 
 
 def atomic_npz(path, **arrays):
+    # Write checkpoints atomically to avoid partially saved predictions.
     temporary = path.with_suffix(".tmp.npz")
     np.savez_compressed(temporary, **arrays)
     temporary.replace(path)
 
 
 def save_csv(frame, path):
+    # Replace completed result tables atomically.
     temporary = path.with_suffix(".tmp.csv")
     frame.to_csv(temporary, index=False)
     temporary.replace(path)
@@ -295,6 +300,7 @@ def network(name, channels):
 
 
 def verify_networks():
+    # Validate model interfaces before launching expensive training.
     print("\n=== NETWORK VERIFICATION ===")
 
     for name in ARCHITECTURES:
@@ -337,6 +343,7 @@ def verify_networks():
 
 
 def fingerprint(cohort, folds, targets, eligible):
+    # Bind experiment identity to implementation and cohort inputs.
     digest = sha256()
 
     for path in (
@@ -364,6 +371,7 @@ def fingerprint(cohort, folds, targets, eligible):
 
 
 def prepare_waveforms(cohort, output):
+    # Reuse waveform caches only after validating recording identities.
     cache = output / "waveforms.npy"
     ids_path = output / "waveform_ids.npy"
 
@@ -475,6 +483,7 @@ def prepare_waveforms(cohort, output):
 
 
 def masked_loss(logits, y, valid):
+    # Exclude ineligible diagnostic labels from the multilabel loss.
     terms = nn.functional.binary_cross_entropy_with_logits(
         logits, y, reduction="none"
     )
@@ -483,8 +492,10 @@ def masked_loss(logits, y, valid):
 
 
 def loaders(x, y, valid, folds, seed):
+    # Reserve fold 8 for stopping and fold 9 for validation.
     result = []
 
+    # Shuffle development batches while preserving evaluation order.
     for mask, shuffle in (
         (folds <= 7, True),
         (folds == 8, False),
@@ -511,6 +522,7 @@ def loaders(x, y, valid, folds, seed):
 
 @torch.inference_mode()
 def evaluate(model, loader):
+    # Disable training behavior when evaluating diagnostic predictions.
     model.eval()
 
     numerator = 0.0
@@ -541,6 +553,7 @@ def evaluate(model, loader):
 
 
 def train_one(name, x, y, valid, folds, seed, checkpoint):
+    # Use matched cohort partitions and reproducible initialization.
     seed_all(seed)
 
     training, stopping, validation = loaders(
@@ -671,6 +684,7 @@ def train_one(name, x, y, valid, folds, seed, checkpoint):
 
 
 def metrics(y, valid, p):
+    # Evaluate each diagnosis using its own eligibility mask.
     rows = []
 
     for c, label in enumerate(CLASSES):
@@ -694,6 +708,7 @@ def metrics(y, valid, p):
 
 
 def load_reference(cohort, folds, y, valid):
+    # Align comparator predictions with the identical validation cohort.
     validation = folds == 9
 
     ids = cohort.ecg_id.to_numpy()[validation]
@@ -748,6 +763,7 @@ def load_reference(cohort, folds, y, valid):
 
 
 def bootstrap(patients, y, valid, predictions, output):
+    # Reuse precomputed ranking plans during paired patient resampling.
     names = list(predictions)
 
     plans = {
@@ -877,9 +893,11 @@ def bootstrap(patients, y, valid, predictions, output):
 
 
 def main():
+    # Evaluate waveform architectures under the established matched-cohort protocol.
     print("=== M6 MATCHED WAVEFORM BENCHMARK ===")
     print(f"Device: {DEVICE}")
 
+    # Limit CPU thread contention during model benchmarking.
     torch.set_num_threads(2)
 
     cohort, folds = ml.load_cohort()

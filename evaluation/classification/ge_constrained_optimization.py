@@ -1,3 +1,5 @@
+"""Optimize classification decisions under GE comparison constraints."""
+
 from pathlib import Path
 from time import perf_counter
 

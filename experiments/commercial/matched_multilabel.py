@@ -1,3 +1,5 @@
+"""Benchmark matched commercial and TCG multilabel classifiers."""
+
 from pathlib import Path
 from time import perf_counter
 import fcntl

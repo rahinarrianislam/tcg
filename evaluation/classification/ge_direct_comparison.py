@@ -1,3 +1,5 @@
+"""Compare TCG classifications against native GE interpretations."""
+
 from pathlib import Path
 from time import perf_counter
 from datetime import datetime
@@ -86,6 +88,7 @@ def require(condition, message):
 
 
 def parse_report(value):
+    # Preserve missing interpretations separately from parsed diagnostic statements.
     if pd.isna(value) or not str(value).strip():
         return []
 
@@ -122,6 +125,7 @@ def parse_report(value):
 
 
 def load_predictions():
+    # Recover saved model predictions for matched-recording comparisons.
     reference = None
     predictions = {}
 
@@ -231,6 +235,7 @@ def load_predictions():
 
 
 def load_ge(ids, patients):
+    # Align native GE interpretations with ECG and patient identifiers.
     metadata = pd.read_csv(
         METADATA,
         index_col="ecg_id",
@@ -328,6 +333,7 @@ def load_ge(ids, patients):
 
 
 def metrics(y, pred):
+    # Derive binary classification metrics from a fixed confusion matrix ordering.
     tn, fp, fn, tp = confusion_matrix(
         y,
         pred,
@@ -387,6 +393,7 @@ def metrics(y, pred):
 
 
 def calculate(counts):
+    # Compute metrics from aggregated counts for repeated statistical calculations.
     tp = counts[..., 0]
     fp = counts[..., 1]
     fn = counts[..., 2]
@@ -433,6 +440,7 @@ def calculate(counts):
 
 
 def bootstrap(y, patients, predictions, rule):
+    # Keep model comparisons paired through patient-level resampling.
     names = list(predictions)
 
     pred = np.stack(

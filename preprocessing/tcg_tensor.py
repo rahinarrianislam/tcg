@@ -1,3 +1,5 @@
+"""Construct TCG tensors from individual ECG beats."""
+
 from importlib import import_module
 from math import gcd
 from pathlib import Path

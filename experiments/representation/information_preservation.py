@@ -1,3 +1,5 @@
+"""Evaluate diagnostic information preservation under TCG reconstruction."""
+
 from pathlib import Path
 from time import perf_counter
 import hashlib
@@ -53,6 +55,7 @@ def require(condition, message):
 
 
 def digest(path):
+    # Hash input files to support reproducible experiment identities.
     h = hashlib.sha256()
 
     with Path(path).open("rb") as f:
@@ -63,6 +66,7 @@ def digest(path):
 
 
 def atomic_npz(path, **arrays):
+    # Save prediction archives without exposing partially written files.
     temporary = path.with_suffix(".tmp")
 
     with temporary.open("wb") as f:
@@ -82,6 +86,7 @@ def get_key(z, options):
 
 
 def load_data():
+    # Align waveform representations with the established diagnostic targets.
     cohort, folds = ml.load_cohort()
 
     targets, eligible = ml.load_targets(
@@ -185,6 +190,7 @@ def reconstruction_summary(
     residual,
     output,
 ):
+    # Summarize reconstruction fidelity on validation recordings.
     mask = folds == 9
     rows = []
 
@@ -233,10 +239,12 @@ def reconstruction_summary(
 
 
 def feature_sets(measured, reconstructed, residual):
+    # Separate retained signal information from reconstruction residual information.
     n = len(measured)
 
     a = measured.reshape(n, -1)
     b = reconstructed.reshape(n, -1)
+    # Preserve residual waveform information for the independent control.
     c = residual.reshape(n, -1)
 
     yield "A_measured", a
@@ -259,6 +267,7 @@ def standardize(x, training):
     mean = x[training].mean(axis=0)
     std = x[training].std(axis=0)
 
+    # Remove constant or nearly constant development features.
     keep = std > 1e-10
 
     require(keep.any(), "No usable features.")
@@ -278,6 +287,7 @@ def fit_candidate(
     validation,
     regularization,
 ):
+    # Evaluate the specified regularization candidate using fixed data partitions.
     model = LogisticRegression(
         C=regularization,
         solver="lbfgs",
@@ -318,6 +328,7 @@ def fit_candidate(
 
 
 def ranking_plan(y, p, mask):
+    # Group score ties before repeated weighted ranking calculations.
     idx = np.flatnonzero(mask)
 
     idx = idx[
@@ -333,6 +344,7 @@ def ranking_plan(y, p, mask):
 
 
 def weighted_metrics(weights, plan):
+    # Evaluate ranking statistics using resampling weights.
     idx, starts, positive = plan
 
     w = weights[:, idx]
@@ -386,6 +398,7 @@ def bootstrap(
     overall,
     output,
 ):
+    # Compare representations through paired patient-level resampling.
     print("\n=== PATIENT BOOTSTRAP ===")
 
     group, unique = pd.factorize(patients)
@@ -534,6 +547,7 @@ def bootstrap(
 
 
 def run():
+    # Evaluate whether reconstruction retains discriminative diagnostic information.
     start = perf_counter()
 
     print("=== M2 DIAGNOSTIC INFORMATION PRESERVATION ===")
@@ -851,6 +865,7 @@ def run():
 
 
 def main():
+    # Prevent multiple training processes from modifying the same outputs.
     ROOT.mkdir(parents=True, exist_ok=True)
 
     with (ROOT / ".training.lock").open("a") as lock:

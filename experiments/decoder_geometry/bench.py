@@ -7,6 +7,7 @@ from sklearn.metrics import roc_auc_score,average_precision_score
 import hashlib,sys,os
 
 def metrics(y,e,p,w):
+    # Group tied prediction scores when computing weighted ranking metrics.
     results=[]
     for j in range(5):
         order=np.argsort(-p[:,j])
@@ -24,6 +25,7 @@ def metrics(y,e,p,w):
     return np.mean(results,0)
 
 def compare(y,e,pid,p,out,n):
+    # Verify custom weighted metrics against standard metric implementations.
     _,ix=np.unique(pid,return_inverse=True)
     b=[]
     for v in p:
@@ -49,6 +51,7 @@ def compare(y,e,pid,p,out,n):
     print(table.to_string(index=False))
 
 def probe(a,models,encode,out):
+    # Investigate prediction sensitivity to individual waveform-group interventions.
     def preds(u):
         x,b=encode(u,True)
         return np.array([expit(run(P,x,b)[0]) for P in models])
@@ -83,6 +86,7 @@ def probe(a,models,encode,out):
     print(table.to_string(index=False))
 
 def main():
+    # Load the established cohort and verify diagnostic class ordering.
     from experiments.commercial.train_multilabel_tcg import load_cohort,load_targets,CLASSES
     from preprocessing.fit import model_12cdf
     cohort,f=load_cohort()

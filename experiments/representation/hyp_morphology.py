@@ -1,3 +1,5 @@
+"""Evaluate morphological features for hypertrophy detection."""
+
 from pathlib import Path
 from time import perf_counter
 import hashlib
@@ -114,6 +116,7 @@ def morphology(x):
 
 
 def feature_sets(hybrid, measured, reconstructed, residual):
+    # Compare measured, reconstructed and residual morphological information.
     measured_features, mc, names, cross_names = morphology(
         measured
     )
@@ -172,6 +175,7 @@ def feature_sets(hybrid, measured, reconstructed, residual):
 
 
 def bootstrap(patients, y, predictions, overall, output):
+    # Preserve patient clusters when estimating differences between HYP classifiers.
     group, unique = pd.factorize(patients)
 
     n = len(unique)
@@ -281,6 +285,7 @@ def bootstrap(patients, y, predictions, overall, output):
 
 
 def run():
+    # Evaluate hypertrophy-focused feature sets without using fold 10.
     start = perf_counter()
 
     print("=== H2 HYP MORPHOLOGY ENGINEERING ===")
@@ -483,6 +488,7 @@ def run():
 
 
 def main():
+    # Prevent simultaneous executions from overwriting HYP experiment outputs.
     ROOT.mkdir(parents=True, exist_ok=True)
 
     with (ROOT / ".lock").open("a") as lock:

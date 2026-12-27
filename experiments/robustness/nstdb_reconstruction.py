@@ -1,3 +1,5 @@
+"""Benchmark ECG reconstruction under standardized NSTDB noise."""
+
 
 from pathlib import Path
 from importlib import import_module
@@ -86,6 +88,7 @@ def require(condition, message):
 
 
 def digest(path):
+    # Hash input recordings and annotations for reproducible noise comparisons.
     h = hashlib.sha256()
 
     with Path(path).open("rb") as file:
@@ -96,6 +99,7 @@ def digest(path):
 
 
 def get_bounds():
+    # Recover the original nonlinear fitting constraints.
     tree = ast.parse(Path(model.__file__).read_text())
 
     functions = [
@@ -131,6 +135,7 @@ def get_bounds():
 
 
 def configuration():
+    # Include clean and noisy reference files in the experiment configuration.
     paths = []
 
     for record in RECORDS:
@@ -169,6 +174,7 @@ def configuration():
 
 
 def bandpass(x):
+    # Suppress line-frequency interference and restrict signal bandwidth.
     b, a = iirnotch(50.0, 30.0, FS)
     y = filtfilt(b, a, x)
 
@@ -183,6 +189,7 @@ def bandpass(x):
 
 
 def wavelet_denoise(x):
+    # Decompose the waveform using multiscale detail coefficients.
     coefficients = pywt.wavedec(
         x,
         "db6",
@@ -190,6 +197,7 @@ def wavelet_denoise(x):
         level=5,
     )
 
+    # Access the finest-scale wavelet detail coefficients.
     detail = coefficients[-1]
 
     sigma = (
@@ -217,6 +225,7 @@ def wavelet_denoise(x):
 
 
 def select_beats(annotation, length):
+    # Use eligible annotation symbols and protect signal boundaries.
     samples = np.asarray(annotation.sample)
     symbols = np.asarray(annotation.symbol)
 
@@ -294,10 +303,12 @@ def rms(x):
 
 
 def metrics(prediction, reference, observed):
+    # Measure reconstruction error relative to both clean and noisy references.
     error = prediction - reference
     original = observed - reference
 
     mse = np.mean(error ** 2)
+    # Establish the unprocessed noise-error reference.
     initial_mse = np.mean(original ** 2)
     variance = np.var(reference)
 
@@ -331,6 +342,7 @@ def metrics(prediction, reference, observed):
 
 
 def reconstruct(beat, lower, upper):
+    # Apply the original ten-CDF fitting procedure to the observed beat.
     result = model.fit_10cdf_beat(beat)
 
     prediction = np.asarray(
@@ -383,6 +395,7 @@ def evaluate(
     lower,
     upper,
 ):
+    # Compare reconstruction methods using aligned reference and corrupted beats.
     lead = clean_record.sig_name[channel]
 
     clean = clean_record.p_signal[:, channel]
@@ -522,6 +535,7 @@ def evaluate(
 
 
 def save_checkpoint(path, table, waveforms, parameters):
+    # Preserve waveforms and fitting parameters for resumable evaluation.
     temporary = path.with_suffix(".tmp.npz")
 
     np.savez_compressed(
@@ -556,6 +570,7 @@ def save_checkpoint(path, table, waveforms, parameters):
 
 
 def load_checkpoint(path):
+    # Validate saved waveform dimensions before reusing completed evaluations.
     with np.load(path, allow_pickle=False) as z:
         table = pd.DataFrame(
             json.loads(z["table_json"].item())
@@ -575,6 +590,7 @@ def load_checkpoint(path):
 
 
 def summarize(data, output):
+    # Require unique matched beat-method comparisons before aggregation.
     keys = ["record", "lead", "snr_db", "sample"]
 
     require(
@@ -774,6 +790,7 @@ def summarize(data, output):
 
 
 def main():
+    # Verify sampling frequency and beat-window conventions against the original fitter.
     require(fit.FS == FS, "Fitter sampling mismatch")
     require(fit.PRE == PRE, "Fitter PRE mismatch")
     require(fit.POST == POST, "Fitter POST mismatch")

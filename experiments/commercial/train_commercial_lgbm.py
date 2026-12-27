@@ -1,3 +1,5 @@
+"""Train LightGBM classifiers using commercial ECG features."""
+
 from pathlib import Path
 from experiments.commercial.feature_audit import classify_column
 import numpy as np
@@ -34,6 +36,7 @@ def is_target_3lead(col):
 
 
 def compute_metrics(y_true, proba):
+    # Evaluate multiclass ranking and discrete diagnostic decisions separately.
     y_pred = np.argmax(proba, axis=1)
     y_bin = label_binarize(y_true, classes=list(range(len(CLASSES))))
     return {
@@ -46,6 +49,7 @@ def compute_metrics(y_true, proba):
 
 
 def run_config(name, mode, df, cohort):
+    # Require one-to-one ECG alignment before selecting commercial features.
     merged = cohort[["ecg_id", "patient_id", "split", "label"]].merge(
         df, on="ecg_id", how="inner", validate="one_to_one"
     )
@@ -125,6 +129,7 @@ def run_config(name, mode, df, cohort):
 
 
 def main():
+    # Compare three-lead and complete commercial feature configurations.
     PROBS_DIR.mkdir(parents=True, exist_ok=True)
     cohort = pd.read_csv(MATCHED).sort_values("ecg_id").reset_index(drop=True)
     all_rows = []

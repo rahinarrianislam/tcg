@@ -1,3 +1,5 @@
+"""Analyze saturation of fitted TCG parameter bounds."""
+
 import ast
 import hashlib
 from datetime import datetime
@@ -43,6 +45,7 @@ def require(condition, message):
 
 
 def read_bounds():
+    # Recover the actual fitting bounds from the original implementation.
     source = FITTER.read_text()
     tree = ast.parse(source)
 
@@ -88,6 +91,7 @@ def read_bounds():
     require(np.all(upper > lower), "Invalid parameter bounds")
 
     def unpack(values):
+        # Convert solver parameter ordering into component-major tensor ordering.
         waves = values[:30].reshape(5, 6)
 
         result = np.empty((10, 3))
@@ -105,6 +109,7 @@ def read_bounds():
 
 
 def load_cohort():
+    # Restrict the audit to the designated training and validation recordings.
     cohort = pd.read_csv(MANIFEST)
 
     cohort = cohort.loc[
@@ -156,6 +161,7 @@ def load_cohort():
 
 
 def load_tensor(ecg_id):
+    # Validate archive identity, axis ordering and sampling metadata.
     path = Path(f"tcg_tensor_{ecg_id}.npz")
 
     with np.load(path, allow_pickle=False) as z:
@@ -198,6 +204,7 @@ def load_tensor(ecg_id):
 
 
 def main():
+    # Measure parameter saturation relative to the original fitting constraints.
     OUTPUT.mkdir(parents=True, exist_ok=False)
 
     lower, upper, fingerprint = read_bounds()

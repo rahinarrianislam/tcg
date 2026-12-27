@@ -1,3 +1,5 @@
+"""Evaluate TCG-conditioned neural ECG reconstruction."""
+
 from pathlib import Path
 from time import perf_counter
 import copy

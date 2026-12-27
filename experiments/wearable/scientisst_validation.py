@@ -1,3 +1,5 @@
+"""Evaluate TCG using ScientISST wearable recordings."""
+
 from pathlib import Path
 from hashlib import sha256
 from time import perf_counter

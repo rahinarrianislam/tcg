@@ -1,3 +1,5 @@
+"""Audit commercial ECG feature availability and integrity."""
+
 from pathlib import Path
 import pandas as pd
 
@@ -16,6 +18,7 @@ TARGET_LEADS = {"II", "V1", "V5"}
 
 
 def classify_column(col):
+    # Distinguish global features from lead-specific feature families.
     tokens = set(col.upper().split("_"))
     leads = tokens & ALL_LEADS
 
@@ -29,6 +32,7 @@ def classify_column(col):
 
 
 def main():
+    # Restrict the audit to recordings shared by the matched benchmark.
     matched_ids = set(pd.read_csv(MATCHED, usecols=["ecg_id"])["ecg_id"])
     rows = []
 

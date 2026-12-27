@@ -1,3 +1,5 @@
+"""Evaluate classification thresholds across matched ECG models."""
+
 from pathlib import Path
 from time import monotonic
 from hashlib import sha256
@@ -49,12 +51,14 @@ def require(condition, message):
 
 
 def save_csv(frame, path):
+    # Prevent incomplete result tables through atomic replacement.
     temporary = path.with_suffix(".tmp")
     frame.to_csv(temporary, index=False)
     os.replace(temporary, path)
 
 
 def configuration(cohort, folds, targets, eligible):
+    # Record the threshold-selection protocol and experiment settings.
     return {
         "models": MODELS,
         "classes": CLASSES,
@@ -94,6 +98,7 @@ def configuration(cohort, folds, targets, eligible):
 
 
 def load_validation(cohort, folds, targets, eligible):
+    # Keep final validation predictions separate from threshold optimization.
     validation = folds == 9
 
     ids = cohort.ecg_id.to_numpy()[validation]
@@ -173,6 +178,7 @@ def load_tcg_oof(
     eligible,
     reference,
 ):
+    # Recover development predictions produced outside their training folds.
     ids = cohort.ecg_id.to_numpy()
     patients = cohort.patient_id.to_numpy()
 
@@ -298,6 +304,7 @@ def load_tcg_oof(
 
 
 def commercial_features(cohort):
+    # Use the feature definitions established by the matched benchmark.
     details = pd.read_csv(
         M1 / "feature_details.csv"
     ).set_index("model")
@@ -380,6 +387,7 @@ def commercial_oof(
     output,
     progress,
 ):
+    # Generate commercial-feature predictions for out-of-fold threshold selection.
     ids = cohort.ecg_id.to_numpy()
     patients = cohort.patient_id.to_numpy()
 
@@ -425,6 +433,7 @@ def commercial_oof(
 
 
 def score_counts(counts):
+    # Derive F1 and related measures from aggregated diagnostic counts.
     tp = counts[..., 0]
     called = counts[..., 1]
     positive = counts[..., 2]
@@ -473,6 +482,7 @@ def bootstrap(
     overall,
     per_class,
 ):
+    # Preserve patient clustering and matched predictions during inference.
     metrics = (
         "macro_F1",
         "macro_recall",
@@ -655,6 +665,7 @@ def bootstrap(
 
 
 def run():
+    # Compare decision rules while excluding the reserved tenth fold.
     started = monotonic()
 
     print("=== M3 MATCHED THRESHOLD BENCHMARK ===")
@@ -771,6 +782,7 @@ def run():
     calls = {}
 
     def evaluate_model(name, oof):
+        # Select thresholds using development predictions before validation.
         thresholds, selected = r.optimize_thresholds(
             targets[development],
             eligible[development],
@@ -1001,6 +1013,7 @@ def run():
 
 
 def main():
+    # Prevent concurrent processes from writing to the same experiment.
     ROOT.mkdir(parents=True, exist_ok=True)
 
     with (ROOT / ".training.lock").open("a") as lock:

@@ -1,3 +1,5 @@
+"""Investigate associations between reconstruction fidelity and HYP detection."""
+
 
 from pathlib import Path
 from datetime import datetime

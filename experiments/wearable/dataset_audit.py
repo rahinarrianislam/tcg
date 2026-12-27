@@ -1,3 +1,5 @@
+"""Audit wearable ECG dataset structure and integrity."""
+
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +34,7 @@ LABELS = [
 
 
 def split_of(patient):
+    # Assign recordings according to predefined patient-level partitions.
     if patient in TRAIN:
         return "train"
     if patient in VALIDATION:
@@ -42,6 +45,7 @@ def split_of(patient):
 
 
 def main():
+    # Inventory wearable recordings and detect duplicate file identities.
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
     files = sorted(DATA.rglob("TRM*.csv"))

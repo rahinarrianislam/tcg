@@ -1,3 +1,5 @@
+"""Evaluate waveform attribution using Shapley values."""
+
 from itertools import combinations
 from math import factorial
 from pathlib import Path
@@ -47,6 +49,7 @@ def require(condition, message):
 
 
 def load_predictions():
+    # Align predictions from every waveform-group coalition.
     reference = None
     predictions = []
 
@@ -139,12 +142,14 @@ def load_predictions():
 
 
 def shapley_matrix():
+    # Construct exact marginal-contribution weights for three waveform groups.
     matrix = np.zeros((3, 8))
 
     for i in range(3):
         bit = 1 << i
 
         for mask in range(8):
+            # Consider coalitions that do not already contain the target waveform.
             if mask & bit:
                 continue
 
@@ -173,12 +178,14 @@ def shapley_matrix():
 
 
 def interaction_matrix():
+    # Construct pairwise interaction terms across waveform coalitions.
     rows = []
     names = []
 
     for i, j in combinations(range(3), 2):
         a = 1 << i
         b = 1 << j
+        # Identify the remaining waveform group for the interaction calculation.
         other = 7 ^ (a | b)
 
         row = np.zeros(8)
@@ -196,6 +203,7 @@ def interaction_matrix():
 
 
 def ranking_plans(y, valid, predictions):
+    # Precompute eligible score orderings for efficient repeated evaluation.
     plans = []
 
     for p in predictions:
@@ -226,6 +234,7 @@ def ranking_plans(y, valid, predictions):
 
 
 def calculate(weights, plans):
+    # Aggregate weighted positive and negative counts at score boundaries.
     result = np.empty((40, 2))
 
     for i, (order, starts, positive) in enumerate(plans):
@@ -277,6 +286,7 @@ def calculate(weights, plans):
 
 
 def verify(y, valid, predictions, base):
+    # Check optimized ranking calculations against standard reference metrics.
     for m, p in enumerate(predictions):
         for c in range(5):
             mask = valid[:, c]
@@ -301,6 +311,7 @@ def verify(y, valid, predictions, base):
 
 
 def decompose(matrix, values):
+    # Apply coalition coefficients to class-specific performance measurements.
     return np.einsum(
         "gm,...mck->...gck",
         matrix,
@@ -309,6 +320,7 @@ def decompose(matrix, values):
 
 
 def summarize(point, draws, names, family):
+    # Estimate uncertainty for waveform contributions and interactions.
     rows = []
 
     for g, name in enumerate(names):
@@ -354,6 +366,7 @@ def summarize(point, draws, names, family):
 
 
 def main():
+    # Recover matched predictions before decomposing diagnostic performance.
     start = perf_counter()
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
