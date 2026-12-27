@@ -1,0 +1,9 @@
+{
+  "captured_at_utc": "2026-12-27T20:54:33.688096+00:00",
+  "python_version": "3.13.8 (v3.13.8:a15ae614deb, Oct  7 2025, 08:28:01) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "requirements_sha256": "f0019437ccf8756eda70fdb9869ef40426f28cebd0f59feb7933b3a9afd76596",
+  "pip_check_exit_code": 0,
+  "environment_reinstallation_verified": false
+}
