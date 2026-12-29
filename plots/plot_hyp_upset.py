@@ -12,8 +12,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(
-    "results/hyp_complementarity/"
-    "20261224_002620_569246"
+    'results/hypertrophy_complementarity'
 )
 
 OUT = Path("plots")

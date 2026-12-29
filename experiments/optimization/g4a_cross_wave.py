@@ -90,6 +90,7 @@ def compare(x):
         (g.T-m[...,None])/s[...,None]
     )
 
+    # Use the complementary CDF for both T-wave components
     f[:,4] = 1-f[:,4]
 
     basis = (
@@ -107,6 +108,7 @@ def compare(x):
         where=norm>1e-10,
     )
 
+    # Check both amplitude bounds for each direction of the shared shift
     up = (
         (step>0)
         & (w.max(axis=2)+step<=HIGH)
@@ -145,11 +147,13 @@ def compare(x):
 
         a,b = rms(plus),rms(minus)
 
+        # Require the combined change to stay within 2 µV RMS
         hit = (
             (same & (a<=2))
             | (opposite & (b<=2))
         )
 
+        # Also cap the peak absolute change at 10 µV
         strict = (
             (
                 same
@@ -164,6 +168,7 @@ def compare(x):
             )
         )
 
+        # Exclude infeasible sign combinations from the minimum
         best = np.minimum(
             np.where(same,a,np.inf),
             np.where(opposite,b,np.inf),
@@ -318,12 +323,7 @@ if __name__=="__main__":
 
         ids=select()
 
-        out=(
-            Path("results/g4a_cross_wave_v1")
-            /datetime.now().strftime(
-                "%Y%m%d_%H%M%S_%f"
-            )
-        )
+        out = Path("results/cross_wave_geometry")
 
         record=run(
             root=Path.cwd(),

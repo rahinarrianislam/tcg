@@ -11,8 +11,8 @@ from experiments.representation.compression_statistics import (
     ranking_plan, weighted_scores,
 )
 
-SOURCE = Path("results/u2_variable_lead_ssl_v1/930a7328b95496120a8d")
-ORIGINAL = Path("results/ssl_morphology_v1/d87089eb724fc6f9569a/C_ssl_ensemble.npz")
+SOURCE = Path('results/variable_lead_transformer')
+ORIGINAL = Path('results/self_supervised_learning/C_ssl_ensemble.npz')
 ROOT = Path("results/u2_statistics_v1")
 
 MODELS = ("frozen", "full_control", "variable")
@@ -74,6 +74,7 @@ def main():
             if "seed_probabilities" in z.files:
                 sp = z["seed_probabilities"]
 
+                # Locate the seed axis in either supported archive layout
                 if sp.shape == (5, 6, 2146, 5):
                     mean = sp.mean(axis=0)
                 elif sp.shape == (6, 5, 2146, 5):
@@ -99,6 +100,7 @@ def main():
 
     keys = list(predictions)
 
+    # Cache score ordering once per model, lead set and class
     plans = {
         k: [
             ranking_plan(y[:, j], p[:, j], e[:, j])
@@ -121,6 +123,7 @@ def main():
 
         return np.stack(values, axis=1)
 
+    # Unit weights recover the original ECG-level estimates
     point = calculate(np.ones((1, len(ids))))[0]
 
     # Verify optimized ranking metrics independently.
@@ -175,6 +178,7 @@ def main():
             size=n,
         )
 
+        # Apply each patient's draw count to all their ECGs
         s = calculate(w[:, inverse].astype(float))
         chunks.append(s[:, left] - s[:, right])
 
@@ -193,6 +197,7 @@ def main():
         where=sd > 0,
     )
 
+    # Take the maximum over model comparisons, classes and metrics per draw
     critical = np.quantile(
         np.abs(z).reshape(DRAWS, -1).max(axis=1),
         .95,
@@ -242,7 +247,9 @@ def main():
         for j, cls in enumerate((*CLASSES, "MACRO"))
     ])
 
-    out = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/variable_lead_statistics")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
     out.mkdir(parents=True)
 
     scores.to_csv(out / "absolute_metrics.csv", index=False)

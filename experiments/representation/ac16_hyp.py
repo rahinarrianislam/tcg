@@ -23,11 +23,11 @@ from experiments.commercial import train_multilabel_tcg as ml
 
 
 BASE = Path(
-    "results/ac15_hierarchical_v1/514dfbf2741ce8cd41a8"
+    'results/physiological_transformer'
 )
 
 COMMERCIAL = Path(
-    "results/matched_multilabel_v1/5447dcf584a2d1c821ac"
+    'results/matched_diagnostic_benchmark'
 )
 
 OUT = Path("results/ac16_hyp_v1")

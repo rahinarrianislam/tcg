@@ -18,11 +18,11 @@ from experiments.commercial import representation_multilabel as r
 ROOT = Path("results/matched_thresholds_v1")
 
 M1 = Path(
-    "results/matched_multilabel_v1/5447dcf584a2d1c821ac"
+    'results/matched_diagnostic_benchmark'
 )
 
 REP = Path(
-    "results/representation_multilabel_v1/44094890d0e4c99dae60"
+    'results/representation_multilabel'
 )
 
 CLASSES = tuple(m.CLASSES)
@@ -741,7 +741,8 @@ def run():
         json.dumps(config, sort_keys=True).encode()
     ).hexdigest()[:20]
 
-    output = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('matched_thresholds', fingerprint)
     output.mkdir(parents=True, exist_ok=True)
 
     print(f"\nOutput: {output}")

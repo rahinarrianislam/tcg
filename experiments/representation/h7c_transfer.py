@@ -510,12 +510,9 @@ if __name__ == "__main__":
         worker(Path(sys.argv[1]))
 
     else:
-        out = (
-            Path("results/h7c_transfer_v1")
-            / datetime.now().strftime(
-                "%Y%m%d_%H%M%S_%f"
-            )
-        )
+        out = Path("results/hypertrophy_transfer")
+        if out.exists() or out.is_symlink():
+            raise FileExistsError(f"Results already exist: {out}")
 
         files = [
             a.A,

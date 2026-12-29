@@ -11,7 +11,7 @@ import pandas as pd
 ROOT = Path("results/ua1_timing_v1")
 TENSORS = Path("results/hyp_twelve_lead_v1/tensors")
 AC15 = Path("results/ac15_hierarchical_v1")
-SSL = Path("results/ssl_morphology_v1/d87089eb724fc6f9569a/C_ssl_ensemble.npz")
+SSL = Path('results/self_supervised_learning/C_ssl_ensemble.npz')
 META = Path("ptb-xl/1.0.3/ptbxl_database.csv")
 
 SEEDS = (42, 43, 44, 45, 46)
@@ -256,7 +256,9 @@ def main():
     for a in (ids, offsets, folds, qrs_all, sampling_hz):
         digest.update(np.ascontiguousarray(a).tobytes())
 
-    out = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/physiological_timing")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
     out.mkdir(parents=True)
 
     np.savez_compressed(

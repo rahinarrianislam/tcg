@@ -11,8 +11,7 @@ from experiments.optimization import g4a_cross_wave as p
 from reproducibility.provenance import run
 
 PILOT = Path(
-    "results/g4a_cross_wave_v1/"
-    "20261227_163521_724800/counts.npz"
+    'results/cross_wave_geometry/counts.npz'
 )
 
 ROOT = Path("results/g4b_cross_wave_confirmation_v1")
@@ -93,6 +92,7 @@ def select():
 
 def wilson(k,n):
 
+    # Use the two-sided 95% Wilson interval for patient proportions
     z = 1.959963984540054
     q = k/n
 
@@ -135,6 +135,7 @@ def summarize(counts,out):
 
     table.insert(0,"pair",PAIRS)
 
+    # Count each patient once per pair regardless of the number of hits
     k = (c[:,:,3]>0).sum(axis=0)
 
     lo,hi = wilson(k,n)
@@ -181,6 +182,7 @@ def summarize(counts,out):
             size=(min(64,DRAWS-start),n),
         )
 
+        # Pool counts before computing rates over feasible and total attempts
         totals = q[ix].sum(axis=1)
 
         draws.append(np.divide(
@@ -316,9 +318,7 @@ if __name__=="__main__":
 
         ids,_ = select()
 
-        out = ROOT/datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/cross_wave_confirmation")
 
         record = run(
             root=Path.cwd(),

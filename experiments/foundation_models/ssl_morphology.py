@@ -82,6 +82,7 @@ def batches(indices, shuffle, rng):
 def make_mask(n, rng):
     """Mask complete morphological groups or independent lead regions."""
 
+    # [batch_size x n_leads x n_features]
     mask = np.zeros((n, 12, 40), dtype=bool)
 
     for i in range(n):
@@ -122,10 +123,12 @@ class MaskedMorphology(nn.Module):
             "H_physiological"
         )
 
+        # Learnable replacement for masked morphological features
         self.mask_value = nn.Parameter(
             torch.zeros(40)
         )
 
+        # Decode contextual lead embeddings into morphology
         self.decoder = nn.Sequential(
             nn.Linear(ac.WIDTH, 2 * ac.WIDTH),
             nn.GELU(),
@@ -140,11 +143,13 @@ class MaskedMorphology(nn.Module):
         def capture(module, args, output):
             captured.append(output)
 
+        # Capture contextualized lead representations
         handle = self.encoder.norm.register_forward_hook(
             capture
         )
 
         try:
+            # Replace hidden features consistently across heartbeats
             masked = torch.where(
                 mask[:, None, :, :],
                 self.mask_value,
@@ -154,6 +159,7 @@ class MaskedMorphology(nn.Module):
             self.encoder(masked, valid)
 
         finally:
+            # Remove the extraction hook after the forward pass
             handle.remove()
 
         if len(captured) != 1:
@@ -161,6 +167,7 @@ class MaskedMorphology(nn.Module):
                 "Unexpected AC15 normalization interface."
             )
 
+        # [batch_size x n_leads x n_features]
         return self.decoder(captured[0])
 
 
@@ -196,12 +203,14 @@ def morphology_epoch(
 
             prediction = model(data, valid, mask)
 
+            # Elementwise robust morphology reconstruction loss
             errors = nn.functional.smooth_l1_loss(
                 prediction,
                 target,
                 reduction="none",
             )
 
+            # Restrict reconstruction supervision to hidden features
             numerator = (errors * mask).sum()
             denominator = mask.sum()
 
@@ -216,6 +225,7 @@ def morphology_epoch(
                 optimizer.zero_grad(set_to_none=True)
                 loss.backward()
 
+                # Clip the global gradient norm to 1.0 before the optimizer step
                 nn.utils.clip_grad_norm_(
                     model.parameters(), 1.0
                 )
@@ -280,6 +290,7 @@ def supervised_epoch(
                 optimizer.zero_grad(set_to_none=True)
                 loss.backward()
 
+                # Clip the global gradient norm to 1.0 before the optimizer step
                 nn.utils.clip_grad_norm_(
                     model.parameters(), 1.0
                 )
@@ -336,6 +347,7 @@ def weighted_metrics(y, mask, p, weights):
         prob = p[keep, k]
         actual = y[keep, k]
 
+        # Sort diagnostic scores for weighted ranking metrics
         order = np.argsort(
             -prob, kind="stable"
         )
@@ -354,6 +366,7 @@ def weighted_metrics(y, mask, p, weights):
             ) + 1,
         ]
 
+        # Aggregate weighted positive and negative observations by score
         pos = np.add.reduceat(
             w * actual, starts, axis=1
         )
@@ -362,6 +375,7 @@ def weighted_metrics(y, mask, p, weights):
             w * (1 - actual), starts, axis=1
         )
 
+        # Cumulative weighted diagnostic counts
         cp = np.cumsum(pos, axis=1)
         cn = np.cumsum(neg, axis=1)
 
@@ -374,6 +388,7 @@ def weighted_metrics(y, mask, p, weights):
             )
         ).sum(axis=1) / (P * N)
 
+        # Weighted precision at distinct score thresholds
         precision = np.divide(
             cp, cp + cn,
             out=np.zeros_like(cp),
@@ -552,8 +567,8 @@ def main():
         f"{stat.st_size}:{stat.st_mtime_ns}".encode()
     )
 
-    out = ROOT / digest.hexdigest()[:20]
-    out.mkdir(exist_ok=True)
+    out = Path("results/self_supervised_learning")
+    out.mkdir(parents=True, exist_ok=False)
 
     print("=== SSL1 MORPHOLOGICAL PRETRAINING ===")
     print("Device:", DEVICE)

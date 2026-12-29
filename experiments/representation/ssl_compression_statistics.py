@@ -11,7 +11,7 @@ from experiments.representation.compression_statistics import (
     ranking_plan, weighted_scores,
 )
 
-SOURCE = Path("results/ssl_compression_transfer_v1/b4ca32948e32e4edaebe")
+SOURCE = Path('results/ssl_compression_transfer')
 ROOT = Path("results/ssl_compression_statistics_v1")
 
 NAMES = ("raw", "uniform_8", "joint_8", "uniform_10", "joint_10")
@@ -328,7 +328,9 @@ def attribution(out, ids, patients, e, sample):
 
 
 def main():
-    out = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/ssl_compression_statistics")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
     out.mkdir(parents=True)
 
     attribution(out, *diagnostic(out))

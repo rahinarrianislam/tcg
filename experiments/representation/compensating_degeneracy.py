@@ -512,9 +512,9 @@ def main():
     except BlockingIOError:
         raise RuntimeError("G2 is already running.")
 
-    output = BASE / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    output = Path("results/compensating_degeneracy")
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"Results already exist: {output}")
 
     output.mkdir()
 

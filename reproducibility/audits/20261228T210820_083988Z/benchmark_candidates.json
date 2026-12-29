@@ -1,0 +1,4696 @@
+[
+  {
+    "path": "experiments/analytical/analytical_replication.py",
+    "references": [
+      {
+        "line": 132,
+        "source": "data = data[data.strat_fold < 10].copy()"
+      },
+      {
+        "line": 145,
+        "source": "data.groupby(\"patient_id\").strat_fold.nunique().max() == 1,"
+      },
+      {
+        "line": 146,
+        "source": "\"Patient leakage between folds.\","
+      },
+      {
+        "line": 154,
+        "source": "folds = data.strat_fold.to_numpy()"
+      },
+      {
+        "line": 156,
+        "source": "train = folds < 8"
+      },
+      {
+        "line": 157,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 158,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 210,
+        "source": "print(\"Fold 10 excluded.\")"
+      },
+      {
+        "line": 943,
+        "source": "\"training_folds\": list(range(1, 8)),"
+      },
+      {
+        "line": 944,
+        "source": "\"stopping_fold\": 8,"
+      },
+      {
+        "line": 945,
+        "source": "\"validation_fold\": 9,"
+      },
+      {
+        "line": 1129,
+        "source": "cohort.strat_fold.between(1, 7)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/analytical/tensor_transformer.py",
+    "references": [
+      {
+        "line": 157,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 160,
+        "source": "cohort, folds"
+      },
+      {
+        "line": 168,
+        "source": "train = folds <= 7"
+      },
+      {
+        "line": 169,
+        "source": "stop = folds == 8"
+      },
+      {
+        "line": 170,
+        "source": "val = folds == 9"
+      },
+      {
+        "line": 185,
+        "source": "print(\"Fold 10 excluded.\")"
+      },
+      {
+        "line": 193,
+        "source": "for arr in (ids, patients, folds, y, eligible):"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/beatswap.py",
+    "references": [
+      {
+        "line": 41,
+        "source": "assert meta.loc[dev.loc[train, \"ecg_id\"], \"strat_fold\"].between(1, 8).all()"
+      },
+      {
+        "line": 42,
+        "source": "assert meta.loc[val_ids, \"strat_fold\"].eq(9).all()"
+      },
+      {
+        "line": 43,
+        "source": "assert test_meta.strat_fold.eq(10).all()"
+      },
+      {
+        "line": 54,
+        "source": "# replay fixed epochs, verify both seeds on Fold 9 before input comparison"
+      },
+      {
+        "line": 87,
+        "source": "print(f\"Fold 9 {name} verified: {correct}/2146\", flush=True)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/beatview.py",
+    "references": [
+      {
+        "line": 60,
+        "source": "assert meta.loc[train, \"strat_fold\"].between(1, 8).all()"
+      },
+      {
+        "line": 61,
+        "source": "assert meta.loc[~train, \"strat_fold\"].eq(9).all()"
+      },
+      {
+        "line": 121,
+        "source": "print(f\"Fold 9 comparison | Adam lr={LR} | seeds 0 & 1\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/beatview_40.py",
+    "references": [
+      {
+        "line": 61,
+        "source": "assert meta.loc[train, \"strat_fold\"].between(1, 8).all()"
+      },
+      {
+        "line": 62,
+        "source": "assert meta.loc[~train, \"strat_fold\"].eq(9).all()"
+      },
+      {
+        "line": 124,
+        "source": "print(f\"Fold 9 comparison | Adam lr={LR} | seeds 0 & 1\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/benchmarks/matched_waveform.py",
+    "references": [
+      {
+        "line": 345,
+        "source": "def fingerprint(cohort, folds, targets, eligible):"
+      },
+      {
+        "line": 360,
+        "source": "folds,"
+      },
+      {
+        "line": 494,
+        "source": "def loaders(x, y, valid, folds, seed):"
+      },
+      {
+        "line": 495,
+        "source": "# Reserve fold 8 for stopping and fold 9 for validation."
+      },
+      {
+        "line": 500,
+        "source": "(folds <= 7, True),"
+      },
+      {
+        "line": 501,
+        "source": "(folds == 8, False),"
+      },
+      {
+        "line": 502,
+        "source": "(folds == 9, False),"
+      },
+      {
+        "line": 555,
+        "source": "def train_one(name, x, y, valid, folds, seed, checkpoint):"
+      },
+      {
+        "line": 556,
+        "source": "# Use matched cohort partitions and reproducible initialization."
+      },
+      {
+        "line": 560,
+        "source": "x, y, valid, folds, seed"
+      },
+      {
+        "line": 710,
+        "source": "def load_reference(cohort, folds, y, valid):"
+      },
+      {
+        "line": 712,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 903,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 904,
+        "source": "targets, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 906,
+        "source": "require((folds <= 7).sum() == 14953, \"Training count\")"
+      },
+      {
+        "line": 907,
+        "source": "require((folds == 8).sum() == 2129, \"Stopping count\")"
+      },
+      {
+        "line": 908,
+        "source": "require((folds == 9).sum() == 2146, \"Validation count\")"
+      },
+      {
+        "line": 913,
+        "source": "cohort, folds, targets, eligible"
+      },
+      {
+        "line": 925,
+        "source": "cohort, folds, targets, eligible"
+      },
+      {
+        "line": 955,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 974,
+        "source": "training = x[folds <= 7]"
+      },
+      {
+        "line": 1041,
+        "source": "folds,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/commercial_bootstrap_eval.py",
+    "references": [
+      {
+        "line": 110,
+        "source": "print(\"=== FOLD 10 PATIENT-BOOTSTRAP 95% CIs ===\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/diagnostic_label_audit.py",
+    "references": [
+      {
+        "line": 108,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 124,
+        "source": "meta.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 125,
+        "source": "cohort.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 222,
+        "source": "print(\"\\n=== FOLD 9 AMBIGUITY BY ASSIGNED CLASS ===\")"
+      },
+      {
+        "line": 255,
+        "source": "if not validation.strat_fold.eq(9).all():"
+      },
+      {
+        "line": 256,
+        "source": "raise ValueError(\"Unexpected evaluation fold.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/grouped_t_features.py",
+    "references": [
+      {
+        "line": 149,
+        "source": "folds = meta.strat_fold.to_numpy()"
+      },
+      {
+        "line": 150,
+        "source": "training = (folds >= 1) & (folds <= 7)"
+      },
+      {
+        "line": 151,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 152,
+        "source": "validation = folds == 9"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m3_paired.py",
+    "references": [
+      {
+        "line": 302,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 306,
+        "source": "folds,"
+      },
+      {
+        "line": 311,
+        "source": "m = np.asarray(folds) == 9"
+      },
+      {
+        "line": 342,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m4_native_ge.py",
+    "references": [
+      {
+        "line": 24,
+        "source": "AUDIT = Path(\"ge_mapping_audit/fold9_ge_mapping.csv\")"
+      },
+      {
+        "line": 161,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 162,
+        "source": "y, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 166,
+        "source": "validation = np.asarray(folds) == 9"
+      },
+      {
+        "line": 190,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      },
+      {
+        "line": 526,
+        "source": "print(\"Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m5_ssl_comparison.py",
+    "references": [
+      {
+        "line": 95,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 96,
+        "source": "y, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 100,
+        "source": "validation = np.asarray(folds) == 9"
+      },
+      {
+        "line": 131,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m6_native_ssl.py",
+    "references": [
+      {
+        "line": 127,
+        "source": "\"strat_fold\",\"positive_hyp_codes\""
+      },
+      {
+        "line": 139,
+        "source": "assert labels.strat_fold.eq(9).all()"
+      },
+      {
+        "line": 594,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m7_operating_points.py",
+    "references": [
+      {
+        "line": 195,
+        "source": "def crossfit(scores, y, ge, idx, patient_fold):"
+      },
+      {
+        "line": 201,
+        "source": "for fold in range(5):"
+      },
+      {
+        "line": 202,
+        "source": "test = patient_fold[idx] == fold"
+      },
+      {
+        "line": 266,
+        "source": "fold_by_patient = np.empty("
+      },
+      {
+        "line": 269,
+        "source": "fold_by_patient[rng.permutation(len(patients))] = ("
+      },
+      {
+        "line": 272,
+        "source": "patient_fold = fold_by_patient[patient_index]"
+      },
+      {
+        "line": 316,
+        "source": "s, y, ge, idx, patient_fold"
+      },
+      {
+        "line": 341,
+        "source": "for fold, cuts in enumerate(thresholds):"
+      },
+      {
+        "line": 346,
+        "source": "\"calibration_fold_held_out\": fold,"
+      },
+      {
+        "line": 489,
+        "source": "\"held_out_fold\": patient_fold,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m8a_auc_decomposition.py",
+    "references": [
+      {
+        "line": 127,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 140,
+        "source": "assert (database.strat_fold == 9).all()"
+      },
+      {
+        "line": 141,
+        "source": "assert (audit.strat_fold == 9).all()"
+      },
+      {
+        "line": 187,
+        "source": "partitions = {"
+      },
+      {
+        "line": 212,
+        "source": "partitions[\"LVH_partition\"] = np.where("
+      },
+      {
+        "line": 238,
+        "source": "for partition, labels in partitions.items():"
+      },
+      {
+        "line": 253,
+        "source": "\"partition\": partition,"
+      },
+      {
+        "line": 337,
+        "source": "(table.partition == \"signature\") &"
+      },
+      {
+        "line": 360,
+        "source": "table.partition == \"LVH_partition\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m9_public_clinical.py",
+    "references": [
+      {
+        "line": 108,
+        "source": "usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\", \"filename_hr\"],"
+      },
+      {
+        "line": 116,
+        "source": "assert (df.strat_fold == 9).all()"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m9b_public_benchmark.py",
+    "references": [
+      {
+        "line": 256,
+        "source": "usecols=[\"ecg_id\", \"scp_codes\", \"strat_fold\"],"
+      },
+      {
+        "line": 259,
+        "source": "assert (db.strat_fold == 9).all()"
+      },
+      {
+        "line": 628,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/m9c_development_features.py",
+    "references": [
+      {
+        "line": 1,
+        "source": "\"\"\"Extract frozen public-model scores on development folds.\"\"\""
+      },
+      {
+        "line": 31,
+        "source": "\"strat_fold\", \"split\","
+      },
+      {
+        "line": 46,
+        "source": "\"strat_fold\", \"filename_hr\","
+      },
+      {
+        "line": 57,
+        "source": "df.strat_fold, matched.strat_fold"
+      },
+      {
+        "line": 60,
+        "source": "assert df.groupby(\"patient_id\").strat_fold.nunique().max() == 1"
+      },
+      {
+        "line": 62,
+        "source": "train = df.strat_fold <= 7"
+      },
+      {
+        "line": 63,
+        "source": "stopping = df.strat_fold == 8"
+      },
+      {
+        "line": 72,
+        "source": "df.loc[df.strat_fold == 9, \"patient_id\"]"
+      },
+      {
+        "line": 76,
+        "source": "print(\"PASS | Patient-separated folds\")"
+      },
+      {
+        "line": 77,
+        "source": "print(\"PASS | Fold 9/10 excluded from extraction\")"
+      },
+      {
+        "line": 90,
+        "source": "for fold in range(1, 9):"
+      },
+      {
+        "line": 91,
+        "source": "subset = df[df.strat_fold == fold].copy()"
+      },
+      {
+        "line": 94,
+        "source": "f\"=== {model} | FOLD {fold} | \""
+      },
+      {
+        "line": 111,
+        "source": "out / f\"fold{fold}\","
+      },
+      {
+        "line": 122,
+        "source": "folds = []"
+      },
+      {
+        "line": 125,
+        "source": "for fold in range(1, 9):"
+      },
+      {
+        "line": 127,
+        "source": "out / f\"fold{fold}/predictions.npz\","
+      },
+      {
+        "line": 142,
+        "source": "folds.append(np.full("
+      },
+      {
+        "line": 143,
+        "source": "len(z[\"ecg_id\"]), fold"
+      },
+      {
+        "line": 149,
+        "source": "folds = np.concatenate(folds)"
+      },
+      {
+        "line": 162,
+        "source": "folds[order], df.strat_fold"
+      },
+      {
+        "line": 175,
+        "source": "strat_fold=folds[order],"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/matched_comparison.py",
+    "references": [
+      {
+        "line": 47,
+        "source": "folds = meta.strat_fold.to_numpy()"
+      },
+      {
+        "line": 49,
+        "source": "training = (folds >= 1) & (folds <= 7)"
+      },
+      {
+        "line": 50,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 51,
+        "source": "validation = folds == 9"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/matched_multilabel.py",
+    "references": [
+      {
+        "line": 113,
+        "source": "def configuration(cohort, folds, targets, eligible):"
+      },
+      {
+        "line": 134,
+        "source": "\"folds\": digest_array(folds),"
+      },
+      {
+        "line": 151,
+        "source": "def verify_cohort(cohort, folds, targets, eligible):"
+      },
+      {
+        "line": 157,
+        "source": "require(np.isin(folds, np.arange(1, 10)).all(), \"Invalid folds.\")"
+      },
+      {
+        "line": 174,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 176,
+        "source": "require(validation.sum() == 2146, \"Unexpected Fold 9 size.\")"
+      },
+      {
+        "line": 180,
+        "source": "\"Unexpected Fold 9 patient count.\","
+      },
+      {
+        "line": 186,
+        "source": "(\"development\", folds <= 7),"
+      },
+      {
+        "line": 187,
+        "source": "(\"stopping\", folds == 8),"
+      },
+      {
+        "line": 198,
+        "source": "folds,"
+      },
+      {
+        "line": 262,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 354,
+        "source": "folder,"
+      },
+      {
+        "line": 359,
+        "source": "folds,"
+      },
+      {
+        "line": 367,
+        "source": "training = (folds <= 7) & eligible[:, c]"
+      },
+      {
+        "line": 368,
+        "source": "stopping = (folds == 8) & eligible[:, c]"
+      },
+      {
+        "line": 369,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 374,
+        "source": "path = folder / f\"{label}_seed{seed}.npz\""
+      },
+      {
+        "line": 375,
+        "source": "model_path = folder / f\"{label}_seed{seed}.txt\""
+      },
+      {
+        "line": 694,
+        "source": "print(\"Fold 10 excluded.\")"
+      },
+      {
+        "line": 696,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 700,
+        "source": "folds,"
+      },
+      {
+        "line": 705,
+        "source": "folds,"
+      },
+      {
+        "line": 712,
+        "source": "folds,"
+      },
+      {
+        "line": 741,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 766,
+        "source": "folder = output / \"checkpoints\" / name"
+      },
+      {
+        "line": 767,
+        "source": "folder.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "line": 786,
+        "source": "folder,"
+      },
+      {
+        "line": 791,
+        "source": "folds,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/matched_thresholds.py",
+    "references": [
+      {
+        "line": 33,
+        "source": "FOLDS = tuple(range(1, 8))"
+      },
+      {
+        "line": 44,
+        "source": "* len(FOLDS)"
+      },
+      {
+        "line": 60,
+        "source": "def configuration(cohort, folds, targets, eligible):"
+      },
+      {
+        "line": 66,
+        "source": "\"folds\": FOLDS,"
+      },
+      {
+        "line": 75,
+        "source": "\"fold_hash\": m.digest_array(folds),"
+      },
+      {
+        "line": 100,
+        "source": "def load_validation(cohort, folds, targets, eligible):"
+      },
+      {
+        "line": 102,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 176,
+        "source": "folds,"
+      },
+      {
+        "line": 181,
+        "source": "# Recover development predictions produced outside their training folds."
+      },
+      {
+        "line": 186,
+        "source": "(len(SEEDS), len(folds), len(CLASSES)),"
+      },
+      {
+        "line": 190,
+        "source": "folder = REP / \"checkpoints\" / view / STRATEGY"
+      },
+      {
+        "line": 192,
+        "source": "for held in (*FOLDS, 9):"
+      },
+      {
+        "line": 193,
+        "source": "mask = folds == held"
+      },
+      {
+        "line": 198,
+        "source": "folder"
+      },
+      {
+        "line": 199,
+        "source": "/ f\"{label}_fold{held}_seed{seed}.npz\""
+      },
+      {
+        "line": 243,
+        "source": "(folds <= 7)"
+      },
+      {
+        "line": 244,
+        "source": "& (folds != held)"
+      },
+      {
+        "line": 249,
+        "source": "(folds == 8)"
+      },
+      {
+        "line": 271,
+        "source": "# Verify historical Fold 9 predictions against M1."
+      },
+      {
+        "line": 272,
+        "source": "observed = scores[:, folds == 9, :]"
+      },
+      {
+        "line": 292,
+        "source": "oof = scores[:, folds <= 7, :].mean(axis=0)"
+      },
+      {
+        "line": 343,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 384,
+        "source": "folds,"
+      },
+      {
+        "line": 390,
+        "source": "# Generate commercial-feature predictions for out-of-fold threshold selection."
+      },
+      {
+        "line": 395,
+        "source": "(len(SEEDS), len(folds), len(CLASSES)),"
+      },
+      {
+        "line": 399,
+        "source": "for held in FOLDS:"
+      },
+      {
+        "line": 400,
+        "source": "evaluation = folds == held"
+      },
+      {
+        "line": 408,
+        "source": "folds=folds,"
+      },
+      {
+        "line": 420,
+        "source": "oof = scores[:, folds <= 7, :].mean(axis=0)"
+      },
+      {
+        "line": 668,
+        "source": "# Compare decision rules while excluding the reserved tenth fold."
+      },
+      {
+        "line": 675,
+        "source": "print(\"Fold 10 excluded.\")"
+      },
+      {
+        "line": 704,
+        "source": "cohort, folds = m.ml.load_cohort()"
+      },
+      {
+        "line": 708,
+        "source": "folds,"
+      },
+      {
+        "line": 713,
+        "source": "folds,"
+      },
+      {
+        "line": 720,
+        "source": "folds,"
+      },
+      {
+        "line": 736,
+        "source": "config[\"fold_hash\"] == previous[\"folds\"],"
+      },
+      {
+        "line": 737,
+        "source": "\"M1 fold mismatch.\","
+      },
+      {
+        "line": 757,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 758,
+        "source": "development = folds <= 7"
+      },
+      {
+        "line": 766,
+        "source": "folds,"
+      },
+      {
+        "line": 802,
+        "source": "folds=folds[development],"
+      },
+      {
+        "line": 861,
+        "source": "folds,"
+      },
+      {
+        "line": 880,
+        "source": "folds,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/multilabel_evaluation.py",
+    "references": [
+      {
+        "line": 66,
+        "source": "if not audit.strat_fold.eq(9).all():"
+      },
+      {
+        "line": 67,
+        "source": "raise ValueError(\"Unexpected evaluation fold.\")"
+      },
+      {
+        "line": 553,
+        "source": "f\"Fold 9: {len(y):,} ECGs | \""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/representation_multilabel.py",
+    "references": [
+      {
+        "line": 53,
+        "source": "HELD_FOLDS = (1, 2, 3, 4, 5, 6, 7, 9)"
+      },
+      {
+        "line": 58,
+        "source": "* len(HELD_FOLDS)"
+      },
+      {
+        "line": 95,
+        "source": "def fingerprint(cohort, folds, y, targets, eligible, data):"
+      },
+      {
+        "line": 101,
+        "source": "folds,"
+      },
+      {
+        "line": 244,
+        "source": "folds,"
+      },
+      {
+        "line": 255,
+        "source": "folder = run / \"checkpoints\" / view / strategy"
+      },
+      {
+        "line": 256,
+        "source": "folder.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "line": 258,
+        "source": "path = folder / f\"{label}_fold{held}_seed{seed}.npz\""
+      },
+      {
+        "line": 262,
+        "source": "# exclude the held fold from every training operation"
+      },
+      {
+        "line": 263,
+        "source": "training = (folds <= 7) & (folds != held) & usable"
+      },
+      {
+        "line": 264,
+        "source": "stopping = (folds == 8) & usable"
+      },
+      {
+        "line": 265,
+        "source": "evaluation = folds == held"
+      },
+      {
+        "line": 272,
+        "source": "# Check the saved fold and target identity before reusing predictions."
+      },
+      {
+        "line": 296,
+        "source": "require(z[\"held\"].item() == held, \"Fold mismatch.\")"
+      },
+      {
+        "line": 382,
+        "source": "f\"fold {held} | seed {seed} | \""
+      },
+      {
+        "line": 397,
+        "source": "folds,"
+      },
+      {
+        "line": 403,
+        "source": "# Missing entries remain visible until every held fold has been populated."
+      },
+      {
+        "line": 412,
+        "source": "for held in HELD_FOLDS:"
+      },
+      {
+        "line": 413,
+        "source": "evaluation = folds == held"
+      },
+      {
+        "line": 421,
+        "source": "folds=folds,"
+      },
+      {
+        "line": 449,
+        "source": "folds=folds,"
+      },
+      {
+        "line": 461,
+        "source": "development = folds <= 7"
+      },
+      {
+        "line": 462,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 466,
+        "source": "\"Incomplete out-of-fold predictions.\","
+      },
+      {
+        "line": 475,
+        "source": "np.isnan(scores[:, folds == 8]).all(),"
+      },
+      {
+        "line": 675,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 679,
+        "source": "folds,"
+      },
+      {
+        "line": 700,
+        "source": "development = folds <= 7"
+      },
+      {
+        "line": 701,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 702,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 731,
+        "source": "folds,"
+      },
+      {
+        "line": 749,
+        "source": "\"held_folds\": HELD_FOLDS,"
+      },
+      {
+        "line": 750,
+        "source": "\"training_folds\": list(range(1, 8)),"
+      },
+      {
+        "line": 751,
+        "source": "\"stopping_fold\": 8,"
+      },
+      {
+        "line": 752,
+        "source": "\"validation_fold\": 9,"
+      },
+      {
+        "line": 768,
+        "source": "ml.describe_targets(folds, targets, eligible),"
+      },
+      {
+        "line": 802,
+        "source": "folds,"
+      },
+      {
+        "line": 832,
+        "source": "folder = run / \"predictions\""
+      },
+      {
+        "line": 833,
+        "source": "folder.mkdir(exist_ok=True)"
+      },
+      {
+        "line": 836,
+        "source": "folder / f\"{view}_{strategy}.npz\","
+      },
+      {
+        "line": 850,
+        "source": "folder / f\"{view}_{strategy}_oof.npz\","
+      },
+      {
+        "line": 856,
+        "source": "fold=folds[development],"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/representation_statistics.py",
+    "references": [
+      {
+        "line": 47,
+        "source": "FOLDS = (1, 2, 3, 4, 5, 6, 7, 9)"
+      },
+      {
+        "line": 130,
+        "source": "require(tuple(config[\"held_folds\"]) == FOLDS, \"Fold mismatch.\")"
+      },
+      {
+        "line": 138,
+        "source": "config[\"training_folds\"] == list(range(1, 8)),"
+      },
+      {
+        "line": 139,
+        "source": "\"Unexpected training folds.\","
+      },
+      {
+        "line": 142,
+        "source": "require(config[\"stopping_fold\"] == 8, \"Stopping fold mismatch.\")"
+      },
+      {
+        "line": 143,
+        "source": "require(config[\"validation_fold\"] == 9, \"Validation fold mismatch.\")"
+      },
+      {
+        "line": 229,
+        "source": "set(np.unique(d[\"fold\"])) == set(range(1, 8)),"
+      },
+      {
+        "line": 230,
+        "source": "\"Unexpected out-of-fold partitions.\","
+      },
+      {
+        "line": 235,
+        "source": "\"fold\": d[\"fold\"],"
+      },
+      {
+        "line": 239,
+        "source": "frame.groupby(\"patient\").fold.nunique().max() == 1,"
+      },
+      {
+        "line": 240,
+        "source": "\"Patient shared across development folds.\","
+      },
+      {
+        "line": 255,
+        "source": "fields.append(\"fold\")"
+      },
+      {
+        "line": 315,
+        "source": "folder = run / \"checkpoints\" / view / strategy"
+      },
+      {
+        "line": 323,
+        "source": "for held in FOLDS:"
+      },
+      {
+        "line": 329,
+        "source": "mask = source[\"fold\"] == held"
+      },
+      {
+        "line": 340,
+        "source": "path = folder / ("
+      },
+      {
+        "line": 341,
+        "source": "f\"{label}_fold{held}_seed{seed}.npz\""
+      },
+      {
+        "line": 1273,
+        "source": "\"thresholds\": \"locked out-of-fold thresholds\","
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/tcg_weighting.py",
+    "references": [
+      {
+        "line": 63,
+        "source": "usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\"],"
+      },
+      {
+        "line": 79,
+        "source": "folds = meta.strat_fold.to_numpy()"
+      },
+      {
+        "line": 81,
+        "source": "if not np.isin(folds, np.arange(1, 10)).all():"
+      },
+      {
+        "line": 82,
+        "source": "raise ValueError(\"Unexpected fold.\")"
+      },
+      {
+        "line": 84,
+        "source": "if (folds == 9).sum() != 2146:"
+      },
+      {
+        "line": 87,
+        "source": "# prevent patient overlap between all folds"
+      },
+      {
+        "line": 88,
+        "source": "if meta.groupby(\"patient_id\").strat_fold.nunique().max() != 1:"
+      },
+      {
+        "line": 89,
+        "source": "raise ValueError(\"Patient overlap between folds.\")"
+      },
+      {
+        "line": 93,
+        "source": "np.where(folds == 9, \"validation\", \"train\"),"
+      },
+      {
+        "line": 102,
+        "source": "np.bincount(y[folds == 9], minlength=N_CLASSES),"
+      },
+      {
+        "line": 106,
+        "source": "if meta.loc[folds == 9, \"patient_id\"].nunique() != 1917:"
+      },
+      {
+        "line": 109,
+        "source": "return cohort, folds, y"
+      },
+      {
+        "line": 112,
+        "source": "def fingerprint(x, cohort, folds, y):"
+      },
+      {
+        "line": 120,
+        "source": "folds,"
+      },
+      {
+        "line": 186,
+        "source": "raise ValueError(\"Training partition missing a class.\")"
+      },
+      {
+        "line": 239,
+        "source": "folds,"
+      },
+      {
+        "line": 245,
+        "source": "folder = run / f\"alpha_{alpha:.2f}\""
+      },
+      {
+        "line": 246,
+        "source": "folder.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "line": 248,
+        "source": "path = folder / f\"fold{held}_seed{seed}.npz\""
+      },
+      {
+        "line": 250,
+        "source": "training = (folds <= 7) & (folds != held)"
+      },
+      {
+        "line": 251,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 252,
+        "source": "evaluation = folds == held"
+      },
+      {
+        "line": 266,
+        "source": "np.testing.assert_equal(z[\"fold\"].item(), held)"
+      },
+      {
+        "line": 274,
+        "source": "f\"fold {held} | seed {seed}\","
+      },
+      {
+        "line": 284,
+        "source": "f\"fold {held} | seed {seed}\","
+      },
+      {
+        "line": 314,
+        "source": "fold=held,"
+      },
+      {
+        "line": 322,
+        "source": "completed = len(list(run.glob(\"alpha_*/fold*_seed*.npz\")))"
+      },
+      {
+        "line": 326,
+        "source": "f\"alpha {alpha:.2f} | fold {held} | seed {seed} | \""
+      },
+      {
+        "line": 334,
+        "source": "def verify_baseline(x, y, cohort, folds, run):"
+      },
+      {
+        "line": 335,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 342,
+        "source": "x, y, cohort, folds, 0.0, seed, 9, run"
+      },
+      {
+        "line": 407,
+        "source": "def generate_oof(x, y, cohort, folds, alpha, run):"
+      },
+      {
+        "line": 413,
+        "source": "# Reserve fold 8 for stopping and fold 9 for validation."
+      },
+      {
+        "line": 422,
+        "source": "folds,"
+      },
+      {
+        "line": 431,
+        "source": "scores[folds == held] = np.mean("
+      },
+      {
+        "line": 436,
+        "source": "scores = scores[folds <= 7]"
+      },
+      {
+        "line": 438,
+        "source": "validate_probabilities(scores, (folds <= 7).sum())"
+      },
+      {
+        "line": 449,
+        "source": "raise ValueError(\"Evaluation partition missing a class.\")"
+      },
+      {
+        "line": 772,
+        "source": "cohort, folds, y = load_cohort()"
+      },
+      {
+        "line": 775,
+        "source": "print(f\"Training ECGs: {(folds <= 7).sum():,}\")"
+      },
+      {
+        "line": 776,
+        "source": "print(f\"Stopping ECGs: {(folds == 8).sum():,}\")"
+      },
+      {
+        "line": 777,
+        "source": "print(f\"Validation ECGs: {(folds == 9).sum():,}\")"
+      },
+      {
+        "line": 797,
+        "source": "signature = fingerprint(x, cohort, folds, y)"
+      },
+      {
+        "line": 822,
+        "source": "x, y, cohort, folds, run"
+      },
+      {
+        "line": 825,
+        "source": "training = folds <= 7"
+      },
+      {
+        "line": 826,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 835,
+        "source": "f\"\\n=== OUT-OF-FOLD ALPHA {alpha:.2f} ===\","
+      },
+      {
+        "line": 840,
+        "source": "x, y, cohort, folds, alpha, run"
+      },
+      {
+        "line": 848,
+        "source": "fold=folds[training],"
+      },
+      {
+        "line": 880,
+        "source": "# select rules using only out-of-fold predictions from folds 1\u20137"
+      },
+      {
+        "line": 886,
+        "source": "print(\"\\n=== LOCKED OUT-OF-FOLD RULES ===\")"
+      },
+      {
+        "line": 904,
+        "source": "folds,"
+      },
+      {
+        "line": 994,
+        "source": "print(\"\\n=== FOLD 9 OPTIMIZATION RESULTS ===\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/train_commercial_lgbm.py",
+    "references": [
+      {
+        "line": 156,
+        "source": "print(\"\\n=== COMMERCIAL LGBM BENCHMARK (TEST / FOLD 10) ===\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/train_multilabel_tcg.py",
+    "references": [
+      {
+        "line": 87,
+        "source": "usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\"],"
+      },
+      {
+        "line": 101,
+        "source": "metadata.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 102,
+        "source": "cohort.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 108,
+        "source": "folds = metadata.strat_fold.to_numpy()"
+      },
+      {
+        "line": 110,
+        "source": "if not np.isin(folds, np.arange(1, 10)).all():"
+      },
+      {
+        "line": 111,
+        "source": "raise ValueError(\"Unexpected fold.\")"
+      },
+      {
+        "line": 115,
+        "source": "np.where(folds == 9, \"validation\", \"train\"),"
+      },
+      {
+        "line": 118,
+        "source": "# prevent patient overlap between folds"
+      },
+      {
+        "line": 119,
+        "source": "if metadata.groupby(\"patient_id\").strat_fold.nunique().max() != 1:"
+      },
+      {
+        "line": 120,
+        "source": "raise ValueError(\"Patient overlap between folds.\")"
+      },
+      {
+        "line": 122,
+        "source": "if (folds == 9).sum() != 2146:"
+      },
+      {
+        "line": 125,
+        "source": "if metadata.loc[folds == 9, \"patient_id\"].nunique() != 1917:"
+      },
+      {
+        "line": 128,
+        "source": "return cohort, folds"
+      },
+      {
+        "line": 131,
+        "source": "def load_targets(cohort, folds):"
+      },
+      {
+        "line": 153,
+        "source": "audit.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 154,
+        "source": "folds,"
+      },
+      {
+        "line": 181,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 196,
+        "source": "def describe_targets(folds, targets, eligible):"
+      },
+      {
+        "line": 198,
+        "source": "\"training\": folds <= 7,"
+      },
+      {
+        "line": 199,
+        "source": "\"stopping\": folds == 8,"
+      },
+      {
+        "line": 200,
+        "source": "\"validation\": folds == 9,"
+      },
+      {
+        "line": 230,
+        "source": "def fingerprint(x, cohort, folds, targets, eligible):"
+      },
+      {
+        "line": 238,
+        "source": "folds,"
+      },
+      {
+        "line": 350,
+        "source": "folds,"
+      },
+      {
+        "line": 357,
+        "source": "training = (folds <= 7) & eligible[:, c]"
+      },
+      {
+        "line": 358,
+        "source": "stopping = (folds == 8) & eligible[:, c]"
+      },
+      {
+        "line": 361,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 369,
+        "source": "# A complete checkpoint pairs the fitted model with its held-out predictions."
+      },
+      {
+        "line": 473,
+        "source": "def load_baseline(cohort, folds):"
+      },
+      {
+        "line": 474,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 663,
+        "source": "cohort, folds = load_cohort()"
+      },
+      {
+        "line": 667,
+        "source": "folds,"
+      },
+      {
+        "line": 671,
+        "source": "folds,"
+      },
+      {
+        "line": 679,
+        "source": "baseline = load_baseline(cohort, folds)"
+      },
+      {
+        "line": 681,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 700,
+        "source": "folds,"
+      },
+      {
+        "line": 723,
+        "source": "\"training_folds\": list(range(1, 8)),"
+      },
+      {
+        "line": 724,
+        "source": "\"stopping_fold\": 8,"
+      },
+      {
+        "line": 725,
+        "source": "\"validation_fold\": 9,"
+      },
+      {
+        "line": 778,
+        "source": "folds,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/commercial/waveform_ablation.py",
+    "references": [
+      {
+        "line": 222,
+        "source": "folds = meta.strat_fold.to_numpy()"
+      },
+      {
+        "line": 223,
+        "source": "training = (folds >= 1) & (folds <= 7)"
+      },
+      {
+        "line": 224,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 225,
+        "source": "validation = folds == 9"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/decoder_geometry/invariant_inference.py",
+    "references": [
+      {
+        "line": 251,
+        "source": "cohort, folds = load_cohort()"
+      },
+      {
+        "line": 252,
+        "source": "targets, eligible = load_targets(cohort, folds)"
+      },
+      {
+        "line": 254,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 261,
+        "source": "require((folds <= 9).all(), \"Unexpected test fold\")"
+      },
+      {
+        "line": 324,
+        "source": "encode = prepare(features, folds <= 7)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/encoderonly.py",
+    "references": [
+      {
+        "line": 60,
+        "source": "assert meta.loc[train, \"strat_fold\"].between(1, 8).all()"
+      },
+      {
+        "line": 61,
+        "source": "assert meta.loc[~train, \"strat_fold\"].eq(9).all()"
+      },
+      {
+        "line": 127,
+        "source": "print(f\"Fold 9 comparison | Adam lr={LR} | seeds 0 & 1\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/explainability/attribution_faithfulness.py",
+    "references": [
+      {
+        "line": 317,
+        "source": "print(\"PASS | Feature partition\")"
+      },
+      {
+        "line": 320,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 321,
+        "source": "targets, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 323,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 327,
+        "source": "dev = folds <= 7"
+      },
+      {
+        "line": 328,
+        "source": "val = folds == 9"
+      },
+      {
+        "line": 333,
+        "source": "assert np.all((folds >= 1) & (folds <= 9))"
+      },
+      {
+        "line": 337,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      },
+      {
+        "line": 525,
+        "source": "print(\"Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/explainability/ludb_e2a_quantiles.py",
+    "references": [
+      {
+        "line": 65,
+        "source": "\"Incomplete subject partition\""
+      },
+      {
+        "line": 492,
+        "source": "print(\"\\n=== HELD-OUT BOUNDARY AND INTERVAL RESULTS ===\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/explainability/ludb_e2c_followup.py",
+    "references": [
+      {
+        "line": 49,
+        "source": "for folder in (RUN, E2A, E2C):"
+      },
+      {
+        "line": 51,
+        "source": "(folder / \"DONE.txt\").exists(),"
+      },
+      {
+        "line": 52,
+        "source": "f\"Incomplete source: {folder}\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/explainability/x2_ssl_faithfulness.py",
+    "references": [
+      {
+        "line": 93,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 97,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 112,
+        "source": "# Original attribution donors include Fold 8."
+      },
+      {
+        "line": 114,
+        "source": "folds[original_positions],"
+      },
+      {
+        "line": 116,
+        "source": ").all(), \"Original attribution donors outside folds 1\u2003\ufffd8\""
+      },
+      {
+        "line": 134,
+        "source": "# New deletion donors remain strictly within folds 1\u2003\ufffd7."
+      },
+      {
+        "line": 136,
+        "source": "(folds >= 1)"
+      },
+      {
+        "line": 137,
+        "source": "& (folds <= 7)"
+      },
+      {
+        "line": 182,
+        "source": "folds[selected], np.arange(1, 8)"
+      },
+      {
+        "line": 183,
+        "source": ").all(), \"Deletion donors outside folds 1\u2003\ufffd7\""
+      },
+      {
+        "line": 487,
+        "source": "\"original_attribution_donor_folds\": list(range(1, 9)),"
+      },
+      {
+        "line": 488,
+        "source": "\"deletion_donor_folds\": list(range(1, 8)),"
+      },
+      {
+        "line": 489,
+        "source": "\"evaluation_fold\": 9,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/explainability/x3_combined.py",
+    "references": [
+      {
+        "line": 493,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 498,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 499,
+        "source": "dev = np.flatnonzero((folds >= 1) & (folds <= 7))"
+      },
+      {
+        "line": 500,
+        "source": "val = np.flatnonzero(folds == 9)"
+      },
+      {
+        "line": 504,
+        "source": "assert np.max(folds) == 9"
+      },
+      {
+        "line": 543,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      },
+      {
+        "line": 594,
+        "source": "threshold = np.partition(distance, 1)[1]"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/explainability/x3_extended.py",
+    "references": [
+      {
+        "line": 69,
+        "source": "cohort, folds = x.ml.load_cohort()"
+      },
+      {
+        "line": 74,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 77,
+        "source": "(folds >= 1) & (folds <= 7)"
+      },
+      {
+        "line": 80,
+        "source": "val = np.flatnonzero(folds == 9)"
+      },
+      {
+        "line": 84,
+        "source": "assert folds.max() == 9"
+      },
+      {
+        "line": 104,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/explainability/x4_shapley.py",
+    "references": [
+      {
+        "line": 106,
+        "source": "# Use training-fold donors, excluding evaluation patients."
+      },
+      {
+        "line": 112,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 126,
+        "source": "(meta.strat_fold.to_numpy() <= 7)"
+      },
+      {
+        "line": 242,
+        "source": "folder = output / \"checkpoints\""
+      },
+      {
+        "line": 243,
+        "source": "folder.mkdir(exist_ok=True)"
+      },
+      {
+        "line": 248,
+        "source": "path = folder / f\"seed{seed}_{eid}.npz\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/external_validation/georgia_acquisition.py",
+    "references": [
+      {
+        "line": 96,
+        "source": "if (line.lstrip().startswith(\"#\") and line.partition(\":\")[0].lstrip()[1:].strip().casefold() == \"dx\" and bool(line.partition(\":\")[2].strip()))"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/external_validation/georgia_evaluation.py",
+    "references": [
+      {
+        "line": 302,
+        "source": "print(\"=== PTB-XL FOLD 9 ===\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/external_validation/georgia_extraction.py",
+    "references": [
+      {
+        "line": 75,
+        "source": "names = [str(v).casefold() for v in header[\"sig_name\"]]"
+      },
+      {
+        "line": 76,
+        "source": "order = [names.index(v.casefold()) for v in LEADS]"
+      },
+      {
+        "line": 79,
+        "source": "str(header[\"units\"][j]).casefold() == \"mv\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/external_validation/georgia_frozen_inference.py",
+    "references": [
+      {
+        "line": 69,
+        "source": "\"\"\"Reproduce all fold-nine probabilities without inspecting labels.\"\"\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/external_validation/georgia_readiness.py",
+    "references": [
+      {
+        "line": 93,
+        "source": "if (line.lstrip().startswith(\"#\") and line.partition(\":\")[0].lstrip()[1:].strip().casefold() == \"dx\" and bool(line.partition(\":\")[2].strip()))"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/filtration/zf2_features.py",
+    "references": [
+      {
+        "line": 20,
+        "source": "cohort, folds = mm.ml.load_cohort()"
+      },
+      {
+        "line": 21,
+        "source": "targets, eligible = mm.ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 23,
+        "source": "mm.verify_cohort(cohort, folds, targets, eligible)"
+      },
+      {
+        "line": 403,
+        "source": "folds=folds,"
+      },
+      {
+        "line": 412,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 443,
+        "source": "print(\"Fold 10 untouched.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/filtration/zf2_statistics.py",
+    "references": [
+      {
+        "line": 1,
+        "source": "\"\"\"Fit filtration reference distributions on development folds only.\"\"\""
+      },
+      {
+        "line": 10,
+        "source": "# Load patient identities and predefined PTB-XL folds."
+      },
+      {
+        "line": 22,
+        "source": "if int(db.loc[ecg_id, \"strat_fold\"]) > 7:"
+      },
+      {
+        "line": 60,
+        "source": "\"reference_folds\": np.arange(1, 8),"
+      },
+      {
+        "line": 100,
+        "source": "print(\"Folds:\", sorted(db.loc[ids, \"strat_fold\"].unique()))"
+      },
+      {
+        "line": 101,
+        "source": "print(\"PASS: stopping, validation and test folds excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/filtration/zf2_train.py",
+    "references": [
+      {
+        "line": 41,
+        "source": "folds = z[\"folds\"]"
+      },
+      {
+        "line": 51,
+        "source": "assert not (folds == 10).any()"
+      },
+      {
+        "line": 53,
+        "source": "development = folds <= 7"
+      },
+      {
+        "line": 54,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 55,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 61,
+        "source": "cohort, original_folds = mm.ml.load_cohort()"
+      },
+      {
+        "line": 63,
+        "source": "cohort, original_folds"
+      },
+      {
+        "line": 67,
+        "source": "cohort, original_folds,"
+      },
+      {
+        "line": 72,
+        "source": "np.testing.assert_array_equal(folds, original_folds)"
+      },
+      {
+        "line": 129,
+        "source": "\"development_folds\": list(range(1, 8)),"
+      },
+      {
+        "line": 130,
+        "source": "\"stopping_fold\": 8,"
+      },
+      {
+        "line": 131,
+        "source": "\"validation_fold\": 9,"
+      },
+      {
+        "line": 196,
+        "source": "folder = CHECKPOINTS / name"
+      },
+      {
+        "line": 197,
+        "source": "folder.mkdir(exist_ok=True)"
+      },
+      {
+        "line": 214,
+        "source": "path = folder / f\"{label}_seed{seed}.npz\""
+      },
+      {
+        "line": 215,
+        "source": "model_path = folder / f\"{label}_seed{seed}.txt\""
+      },
+      {
+        "line": 493,
+        "source": "print(\"Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/filtration/zf3_bootstrap.py",
+    "references": [
+      {
+        "line": 112,
+        "source": "folds = z[\"folds\"]"
+      },
+      {
+        "line": 132,
+        "source": "z[\"reference_folds\"],"
+      },
+      {
+        "line": 148,
+        "source": "np.isin(folds, np.arange(1, 10)).all(),"
+      },
+      {
+        "line": 149,
+        "source": "\"Unexpected fold or test contamination.\","
+      },
+      {
+        "line": 152,
+        "source": "development = folds <= 7"
+      },
+      {
+        "line": 153,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 154,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 170,
+        "source": "patient_folds = pd.DataFrame({"
+      },
+      {
+        "line": 172,
+        "source": "\"fold\": folds,"
+      },
+      {
+        "line": 176,
+        "source": "patient_folds.groupby(\"patient\").fold.nunique().max()"
+      },
+      {
+        "line": 334,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/filtration/zf4_pathology.py",
+    "references": [
+      {
+        "line": 85,
+        "source": "folds = z[\"folds\"]"
+      },
+      {
+        "line": 112,
+        "source": "np.isin(folds, np.arange(1, 10)).all(),"
+      },
+      {
+        "line": 113,
+        "source": "\"Unexpected folds.\","
+      },
+      {
+        "line": 153,
+        "source": "patient_folds = pd.DataFrame({"
+      },
+      {
+        "line": 155,
+        "source": "\"fold\": folds,"
+      },
+      {
+        "line": 159,
+        "source": "patient_folds.groupby(\"patient\").fold.nunique().max()"
+      },
+      {
+        "line": 164,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 245,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      },
+      {
+        "line": 688,
+        "source": "\"cohort\": \"fold 9\","
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/filtration/zscore_filtration.py",
+    "references": [
+      {
+        "line": 81,
+        "source": "\"fold\": int(db.loc[ecg_id, \"strat_fold\"]),"
+      },
+      {
+        "line": 142,
+        "source": "# Fold 10 remains locked during development."
+      },
+      {
+        "line": 143,
+        "source": "if record[\"fold\"] == 10:"
+      },
+      {
+        "line": 148,
+        "source": "if record[\"fold\"] <= 8:"
+      },
+      {
+        "line": 225,
+        "source": "\"fold\": record[\"fold\"],"
+      },
+      {
+        "line": 228,
+        "source": "if record[\"fold\"] <= 8"
+      },
+      {
+        "line": 325,
+        "source": "if record[\"fold\"] == 9:"
+      },
+      {
+        "line": 496,
+        "source": "\"training_folds\": list(range(1, 9)),"
+      },
+      {
+        "line": 497,
+        "source": "\"validation_fold\": 9,"
+      },
+      {
+        "line": 498,
+        "source": "\"locked_test_fold\": 10,"
+      },
+      {
+        "line": 514,
+        "source": "print(\"No test-fold performance evaluated.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/fold10comparison.py",
+    "references": [
+      {
+        "line": 1,
+        "source": "\"\"\"Compare paired beat CNNs on PTB-XL fold 10.\"\"\""
+      },
+      {
+        "line": 41,
+        "source": "assert meta.loc[dev.loc[train, \"ecg_id\"], \"strat_fold\"].between(1, 8).all()"
+      },
+      {
+        "line": 42,
+        "source": "assert meta.loc[val_ids, \"strat_fold\"].eq(9).all()"
+      },
+      {
+        "line": 43,
+        "source": "assert test_meta.strat_fold.eq(10).all()"
+      },
+      {
+        "line": 83,
+        "source": "print(f\"Fold 9 {name} verified: {correct}/2146\", flush=True)"
+      },
+      {
+        "line": 112,
+        "source": "out = Path(\"ge_mapping_audit/fold10_weighted_paired_beats.csv\")"
+      },
+      {
+        "line": 123,
+        "source": "print(f\"\\nFold 10: {len(result)} ECGs, {result.patient_id.nunique()} patients\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/foundation_models/ssl_morphology.py",
+    "references": [
+      {
+        "line": 567,
+        "source": "cohort, folds = x.ml.load_cohort()"
+      },
+      {
+        "line": 570,
+        "source": "cohort, folds"
+      },
+      {
+        "line": 586,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 588,
+        "source": "train = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 589,
+        "source": "stop = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 590,
+        "source": "val = np.flatnonzero(folds == 9)"
+      },
+      {
+        "line": 596,
+        "source": "assert folds.min() == 1"
+      },
+      {
+        "line": 597,
+        "source": "assert folds.max() == 9"
+      },
+      {
+        "line": 645,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/a5_initializer.py",
+    "references": [
+      {
+        "line": 131,
+        "source": "folds = {"
+      },
+      {
+        "line": 140,
+        "source": "for j, (split, allowed) in enumerate(folds.items()):"
+      },
+      {
+        "line": 142,
+        "source": "available.strat_fold.isin(allowed)"
+      },
+      {
+        "line": 163,
+        "source": "[\"ecg_id\", \"patient_id\", \"strat_fold\", \"split\"]"
+      },
+      {
+        "line": 207,
+        "source": "name.strip().casefold()"
+      },
+      {
+        "line": 217,
+        "source": "names.index(lead.casefold())"
+      },
+      {
+        "line": 513,
+        "source": "folder = output / \"checkpoints\""
+      },
+      {
+        "line": 514,
+        "source": "folder.mkdir(exist_ok=True)"
+      },
+      {
+        "line": 525,
+        "source": "path = folder / f\"{eid}.csv\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/d1_inverse.py",
+    "references": [
+      {
+        "line": 334,
+        "source": "# Only fold 8 determines early stopping."
+      },
+      {
+        "line": 626,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/extraction_compression.py",
+    "references": [
+      {
+        "line": 335,
+        "source": "cohort.strat_fold.between(1, 7)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/full_extraction_timing.py",
+    "references": [
+      {
+        "line": 261,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 262,
+        "source": "development = cohort.loc[np.asarray(folds) <= 7]"
+      },
+      {
+        "line": 311,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/g3_moment_degeneracy.py",
+    "references": [
+      {
+        "line": 448,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 449,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 452,
+        "source": "np.isin(folds, range(1, 8))"
+      },
+      {
+        "line": 460,
+        "source": "& set(cohort.loc[folds > 7, \"patient_id\"])"
+      },
+      {
+        "line": 467,
+        "source": "print(\"PASS | Folds 8, 9 and 10 excluded\")"
+      },
+      {
+        "line": 662,
+        "source": "print(\"Folds 8, 9 and 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/g4a_cross_wave.py",
+    "references": [
+      {
+        "line": 29,
+        "source": "cols = [\"ecg_id\",\"patient_id\",\"strat_fold\"]"
+      },
+      {
+        "line": 55,
+        "source": ".strat_fold.nunique().max()==1"
+      },
+      {
+        "line": 58,
+        "source": "dev = a[a.strat_fold.between(1,7)]"
+      },
+      {
+        "line": 237,
+        "source": "print(\"Development folds: 1-7\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/g4b_cross_wave_confirmation.py",
+    "references": [
+      {
+        "line": 58,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 72,
+        "source": "meta.strat_fold.between(1,7)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/g4c_confirmation.py",
+    "references": [
+      {
+        "line": 55,
+        "source": "usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\", \"split\"],"
+      },
+      {
+        "line": 67,
+        "source": "meta.strat_fold.between(1, 7)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/g4d_observable_geometry.py",
+    "references": [
+      {
+        "line": 48,
+        "source": "usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\", \"split\"],"
+      },
+      {
+        "line": 61,
+        "source": "meta.strat_fold.between(1, 7)"
+      },
+      {
+        "line": 328,
+        "source": "print(\"=== G4-D HELD-OUT RECONSTRUCTION ===\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/g4e_observable_confirmation.py",
+    "references": [
+      {
+        "line": 40,
+        "source": "usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\", \"split\"],"
+      },
+      {
+        "line": 54,
+        "source": "meta.strat_fold.between(1, 7)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/g4f2_confirmation.py",
+    "references": [
+      {
+        "line": 34,
+        "source": "def fold9():"
+      },
+      {
+        "line": 38,
+        "source": "(m.split == \"validation\") & (m.strat_fold == 9)"
+      },
+      {
+        "line": 69,
+        "source": "a.DB, usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\"]"
+      },
+      {
+        "line": 76,
+        "source": "assert db.loc[ids, \"strat_fold\"].eq(9).all()"
+      },
+      {
+        "line": 124,
+        "source": "def report(out, ids, patients, y, eligible, pred, fold):"
+      },
+      {
+        "line": 144,
+        "source": "table.to_csv(out/f\"fold{fold}_scores.csv\", index=False)"
+      },
+      {
+        "line": 147,
+        "source": "out/f\"fold{fold}_predictions.npz\","
+      },
+      {
+        "line": 160,
+        "source": "print(f\"=== FOLD {fold} | MACRO AND HYP ===\")"
+      },
+      {
+        "line": 183,
+        "source": "ids, patients, folds, y, eligible = f.cohort()"
+      },
+      {
+        "line": 189,
+        "source": "(\"folds\", folds),"
+      },
+      {
+        "line": 200,
+        "source": "tr = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 201,
+        "source": "va = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 270,
+        "source": "target/\"fold8_probabilities.npy\","
+      },
+      {
+        "line": 344,
+        "source": "\"Fold 9 prepared\", k, \"/\", len(ids),"
+      },
+      {
+        "line": 428,
+        "source": "table.to_csv(out/\"fold9_paired_statistics.csv\", index=False)"
+      },
+      {
+        "line": 434,
+        "source": "print(\"=== FOLD 9 | LOCKED REGIONAL-64 MINUS AC15 ===\")"
+      },
+      {
+        "line": 447,
+        "source": "ids, patients, y, eligible = fold9()"
+      },
+      {
+        "line": 450,
+        "source": "trained/\"fold8_predictions.npz\","
+      },
+      {
+        "line": 542,
+        "source": "ids, *_ = fold9()"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/g4f_diagnostic_screen.py",
+    "references": [
+      {
+        "line": 71,
+        "source": "m.strat_fold.between(1, 8)"
+      },
+      {
+        "line": 75,
+        "source": "a.DB, usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\"]"
+      },
+      {
+        "line": 79,
+        "source": "assert db.groupby(\"patient_id\").strat_fold.nunique().max() == 1"
+      },
+      {
+        "line": 82,
+        "source": "m[[\"patient_id\", \"strat_fold\"]],"
+      },
+      {
+        "line": 83,
+        "source": "db.loc[m.ecg_id, [\"patient_id\", \"strat_fold\"]],"
+      },
+      {
+        "line": 86,
+        "source": "assert (m.strat_fold <= 7).sum() == 14953"
+      },
+      {
+        "line": 87,
+        "source": "assert (m.strat_fold == 8).sum() == 2129"
+      },
+      {
+        "line": 90,
+        "source": "set(m.loc[m.strat_fold <= 7, \"patient_id\"])"
+      },
+      {
+        "line": 91,
+        "source": "& set(m.loc[m.strat_fold == 8, \"patient_id\"])"
+      },
+      {
+        "line": 101,
+        "source": "for k in (\"patient_id\", \"strat_fold\", \"label\"):"
+      },
+      {
+        "line": 127,
+        "source": "m.strat_fold.to_numpy(dtype=int),"
+      },
+      {
+        "line": 134,
+        "source": "ids, patients, folds, y, eligible = cohort()"
+      },
+      {
+        "line": 214,
+        "source": "folds=folds,"
+      },
+      {
+        "line": 222,
+        "source": "\"no fold 9/10 model inputs\""
+      },
+      {
+        "line": 622,
+        "source": "print(\"=== FOLD 8 | PAIRED PATIENT INTERVALS VS MATCHED AC15 ===\")"
+      },
+      {
+        "line": 639,
+        "source": "ids, patients, folds, y, eligible = cohort()"
+      },
+      {
+        "line": 645,
+        "source": "(\"folds\", folds),"
+      },
+      {
+        "line": 659,
+        "source": "train_idx = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 660,
+        "source": "test_idx = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 701,
+        "source": "frame.to_csv(out/\"fold8_scores.csv\", index=False)"
+      },
+      {
+        "line": 713,
+        "source": "print(\"=== FOLD 8 | DIAGNOSTIC SCREEN ===\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/optimization/varpro_leads.py",
+    "references": [
+      {
+        "line": 44,
+        "source": "# Partition the original parameter vector into linear and nonlinear terms."
+      },
+      {
+        "line": 301,
+        "source": "names = [name.strip().casefold() for name in header[\"sig_name\"]]"
+      },
+      {
+        "line": 307,
+        "source": "missing = [lead for lead in LEADS if lead.casefold() not in lookup]"
+      },
+      {
+        "line": 312,
+        "source": "columns = [lookup[lead.casefold()] for lead in LEADS]"
+      },
+      {
+        "line": 369,
+        "source": "& cohort[\"strat_fold\"].between(1, 7)"
+      },
+      {
+        "line": 441,
+        "source": "assert sample[\"strat_fold\"].between(1, 7).all()"
+      },
+      {
+        "line": 472,
+        "source": "\"development_folds\": list(range(1, 8)),"
+      },
+      {
+        "line": 488,
+        "source": "print(\"Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/paired_cache.py",
+    "references": [
+      {
+        "line": 70,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 88,
+        "source": "records.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 89,
+        "source": "rows.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 93,
+        "source": "folds = records.strat_fold.to_numpy()"
+      },
+      {
+        "line": 99,
+        "source": "np.isin(folds[train], np.arange(1, 9)).all(),"
+      },
+      {
+        "line": 100,
+        "source": "\"Invalid training partition.\","
+      },
+      {
+        "line": 104,
+        "source": "(folds[~train] == 9).all(),"
+      },
+      {
+        "line": 105,
+        "source": "\"Invalid validation partition.\","
+      },
+      {
+        "line": 114,
+        "source": "\"Patient leakage between partitions.\","
+      },
+      {
+        "line": 124,
+        "source": "\"strat_fold\": rows.strat_fold.to_numpy(),"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ac13_invariant_transformer.py",
+    "references": [
+      {
+        "line": 345,
+        "source": "str(v).casefold() for v in archive[\"leads\"]"
+      },
+      {
+        "line": 352,
+        "source": "leads.index(lead.casefold())"
+      },
+      {
+        "line": 449,
+        "source": "# Estimate preprocessing statistics exclusively on folds 1\u20137."
+      },
+      {
+        "line": 699,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 700,
+        "source": "targets, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 705,
+        "source": "development = folds <= 7"
+      },
+      {
+        "line": 706,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 707,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 731,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      },
+      {
+        "line": 745,
+        "source": "for array in (ids, patients, folds, targets, eligible):"
+      },
+      {
+        "line": 1069,
+        "source": "\"Fold 10 excluded.\\n\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ac14_geometry.py",
+    "references": [
+      {
+        "line": 181,
+        "source": "str(v).casefold()"
+      },
+      {
+        "line": 186,
+        "source": "names.index(lead.casefold())"
+      },
+      {
+        "line": 658,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 659,
+        "source": "targets, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 664,
+        "source": "development = folds <= 7"
+      },
+      {
+        "line": 665,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 666,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 690,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      },
+      {
+        "line": 706,
+        "source": "ids, patients, folds, targets, eligible,"
+      },
+      {
+        "line": 1089,
+        "source": "\"Fold 10 excluded.\\n\""
+      },
+      {
+        "line": 1095,
+        "source": "print(\"Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ac14b_control.py",
+    "references": [
+      {
+        "line": 38,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 39,
+        "source": "targets, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 44,
+        "source": "dev = folds <= 7"
+      },
+      {
+        "line": 45,
+        "source": "val = folds == 9"
+      },
+      {
+        "line": 104,
+        "source": "np.flatnonzero(folds == 8),"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ac15_hierarchical.py",
+    "references": [
+      {
+        "line": 822,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 823,
+        "source": "targets, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 828,
+        "source": "development = folds <= 7"
+      },
+      {
+        "line": 829,
+        "source": "stopping = folds == 8"
+      },
+      {
+        "line": 830,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 853,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      },
+      {
+        "line": 869,
+        "source": "ids, patients, folds, targets, eligible"
+      },
+      {
+        "line": 1197,
+        "source": "print(\"Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ac16_geometry.py",
+    "references": [
+      {
+        "line": 207,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 208,
+        "source": "cohort = cohort[np.isin(folds, np.arange(1, 8))].copy()"
+      },
+      {
+        "line": 213,
+        "source": "usecols=[\"ecg_id\", \"filename_hr\", \"strat_fold\"],"
+      },
+      {
+        "line": 217,
+        "source": "assert metadata.loc[cohort.ecg_id, \"strat_fold\"].between(1, 7).all()"
+      },
+      {
+        "line": 224,
+        "source": "print(\"Folds 8\u201310 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ac16_hyp.py",
+    "references": [
+      {
+        "line": 66,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 67,
+        "source": "targets, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 72,
+        "source": "assert folds.max() == 9"
+      },
+      {
+        "line": 73,
+        "source": "assert folds.min() == 1"
+      },
+      {
+        "line": 124,
+        "source": "(\"development\", folds <= 7),"
+      },
+      {
+        "line": 125,
+        "source": "(\"stopping\", folds == 8),"
+      },
+      {
+        "line": 126,
+        "source": "(\"validation\", folds == 9),"
+      },
+      {
+        "line": 135,
+        "source": "x, offsets, ids, patients, folds,"
+      },
+      {
+        "line": 223,
+        "source": "name, seed, x, offsets, folds,"
+      },
+      {
+        "line": 236,
+        "source": "train_idx = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 237,
+        "source": "stop_idx = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 432,
+        "source": "x, offsets, ids, patients, folds,"
+      },
+      {
+        "line": 436,
+        "source": "val = np.flatnonzero(folds == 9)"
+      },
+      {
+        "line": 437,
+        "source": "stop = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 484,
+        "source": "name, seed, x, offsets, folds,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ac16_invariance.py",
+    "references": [
+      {
+        "line": 168,
+        "source": "folder = Path(\"results/hyp_twelve_lead_v1/tensors\")"
+      },
+      {
+        "line": 169,
+        "source": "require(folder.exists(), f\"Missing tensor directory: {folder}\")"
+      },
+      {
+        "line": 174,
+        "source": "for path in folder.rglob(\"*.npz\"):"
+      },
+      {
+        "line": 569,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 571,
+        "source": "development = cohort[np.isin(folds, range(1, 8))].copy()"
+      },
+      {
+        "line": 593,
+        "source": "metadata.loc[sample.ecg_id, \"strat_fold\"].between(1, 7).all(),"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/adaptive_tensor_compression.py",
+    "references": [
+      {
+        "line": 408,
+        "source": "development.strat_fold.between(1, 7)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/boundary_saturation.py",
+    "references": [
+      {
+        "line": 135,
+        "source": "cohort.strat_fold.between(1, 9).all(),"
+      },
+      {
+        "line": 136,
+        "source": "\"Unexpected fold\","
+      },
+      {
+        "line": 145,
+        "source": "cohort.groupby(\"patient_id\").strat_fold.nunique().max() == 1,"
+      },
+      {
+        "line": 146,
+        "source": "\"Patient crosses folds\","
+      },
+      {
+        "line": 150,
+        "source": "cohort.strat_fold.eq(9),"
+      },
+      {
+        "line": 309,
+        "source": "\"fold\": row.strat_fold,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/compensating_degeneracy.py",
+    "references": [
+      {
+        "line": 62,
+        "source": "# Sample unique patients exclusively from development folds."
+      },
+      {
+        "line": 63,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 65,
+        "source": "development = cohort.loc[folds <= 7].copy()"
+      },
+      {
+        "line": 96,
+        "source": "if selected.strat_fold.max() > 7:"
+      },
+      {
+        "line": 150,
+        "source": "str(v).casefold() for v in z[\"leads\"]"
+      },
+      {
+        "line": 153,
+        "source": "order = [names.index(v.casefold()) for v in LEADS]"
+      },
+      {
+        "line": 544,
+        "source": "print(\"Development folds 1\u20137 only.\")"
+      },
+      {
+        "line": 584,
+        "source": "print(\"Validation and test folds excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/h6_hyp.py",
+    "references": [
+      {
+        "line": 3,
+        "source": "Fit morphology heads on folds 1-7, blend with the five-seed"
+      },
+      {
+        "line": 4,
+        "source": "base and set one global cutoff per arm and view on fold 8."
+      },
+      {
+        "line": 5,
+        "source": "Evaluate once on fold 9, which has been used previously."
+      },
+      {
+        "line": 53,
+        "source": "\"20261227_180344_889596/fold8_predictions.npz\""
+      },
+      {
+        "line": 290,
+        "source": "\"\"\"Train morphology heads, then calibrate on fold 8.\"\"\""
+      },
+      {
+        "line": 874,
+        "source": "print(\"FROZEN | fold 8\", seed)"
+      },
+      {
+        "line": 885,
+        "source": "ids, pid, y, e, folds = ("
+      },
+      {
+        "line": 891,
+        "source": "\"folds\","
+      },
+      {
+        "line": 900,
+        "source": "tr, cal = folds <= 7, folds == 8"
+      },
+      {
+        "line": 904,
+        "source": "and np.isin(folds, range(1, 9)).all(),"
+      },
+      {
+        "line": 930,
+        "source": "trained/\"fold8_predictions.npz\""
+      },
+      {
+        "line": 949,
+        "source": "\"Fold 9 size\","
+      },
+      {
+        "line": 978,
+        "source": "# Freeze all fitted heads and thresholds before scoring fold 9."
+      },
+      {
+        "line": 1037,
+        "source": "\"Fold 9 labels\","
+      },
+      {
+        "line": 1045,
+        "source": "\"Fold 9 ensemble\","
+      },
+      {
+        "line": 1052,
+        "source": "source/\"validation/fold9_predictions.npz\""
+      },
+      {
+        "line": 1240,
+        "source": "s/\"validation/fold9_predictions.npz\""
+      },
+      {
+        "line": 1244,
+        "source": "/ \"fold8_predictions.npz\""
+      },
+      {
+        "line": 1247,
+        "source": "s/\"validation/fold9_paired_statistics.csv\""
+      },
+      {
+        "line": 1312,
+        "source": "trained/\"fold8_predictions.npz\","
+      },
+      {
+        "line": 1313,
+        "source": "source/\"validation/fold9_predictions.npz\","
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/h6e_misses.py",
+    "references": [
+      {
+        "line": 54,
+        "source": "# Restrict analysis to the established fold 9 cohort."
+      },
+      {
+        "line": 61,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 72,
+        "source": "assert a.strat_fold.eq(9).all()"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/h6f_subtype_benchmark.py",
+    "references": [
+      {
+        "line": 133,
+        "source": "\"strat_fold\", \"positive_hyp_codes\","
+      },
+      {
+        "line": 145,
+        "source": "assert audit.strat_fold.eq(9).all()"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/h7a_probe.py",
+    "references": [
+      {
+        "line": 34,
+        "source": "\"train/fold8_predictions.npz\""
+      },
+      {
+        "line": 207,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 220,
+        "source": "assert a.strat_fold.iloc[tr].between(1, 7).all()"
+      },
+      {
+        "line": 221,
+        "source": "assert a.strat_fold.iloc[va].eq(8).all()"
+      },
+      {
+        "line": 246,
+        "source": "(\"fold8\", test),"
+      },
+      {
+        "line": 293,
+        "source": "print(\"PASS | Development and fold 8 alignment\")"
+      },
+      {
+        "line": 354,
+        "source": "out/\"fold8.npz\","
+      },
+      {
+        "line": 375,
+        "source": "print(\"\\n=== H7-A | FIVE-SEED FOLD 8 ===\")"
+      },
+      {
+        "line": 384,
+        "source": "print(\"PASS | No fold 9/10 or Georgia evaluation\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/h7b_shared_budget.py",
+    "references": [
+      {
+        "line": 16,
+        "source": "from sklearn.model_selection import StratifiedGroupKFold"
+      },
+      {
+        "line": 25,
+        "source": "\"20261227_195923_486915/fold8.npz\""
+      },
+      {
+        "line": 320,
+        "source": "splitter = StratifiedGroupKFold("
+      },
+      {
+        "line": 440,
+        "source": "print(\"PASS | No fold 9/10 or Georgia evaluation\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/h7c_transfer.py",
+    "references": [
+      {
+        "line": 1,
+        "source": "\"\"\"H7-C. Transfer locked fold 8 thresholds to fold 9.\"\"\""
+      },
+      {
+        "line": 32,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 62,
+        "source": "return target, d.strat_fold.to_numpy()"
+      },
+      {
+        "line": 214,
+        "source": "t, fold = labels(ids, pid, y, e)"
+      },
+      {
+        "line": 216,
+        "source": "assert np.all(fold[tr] <= 7)"
+      },
+      {
+        "line": 217,
+        "source": "assert np.all(fold[va] == 8)"
+      },
+      {
+        "line": 343,
+        "source": "\"PASS | Fold 8 specialist reproduction\","
+      },
+      {
+        "line": 354,
+        "source": "# Open fold 9 only after specialist verification."
+      },
+      {
+        "line": 394,
+        "source": "t9, fold = labels("
+      },
+      {
+        "line": 398,
+        "source": "assert np.all(fold == 9)"
+      },
+      {
+        "line": 460,
+        "source": "\"PASS | Fold 9 frozen reproduction\","
+      },
+      {
+        "line": 492,
+        "source": "print(\"=== H7-C | LOCKED FOLD 9 TRANSFER ===\")"
+      },
+      {
+        "line": 504,
+        "source": "print(\"PASS | No fold 10 or external evaluation\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/h8a_residual_readout.py",
+    "references": [
+      {
+        "line": 110,
+        "source": "# Selection and thresholds are fixed before scoring fold 9."
+      },
+      {
+        "line": 123,
+        "source": "t,fold = c.labels(ids,pid,y,e)"
+      },
+      {
+        "line": 124,
+        "source": "assert np.all(fold==9)"
+      },
+      {
+        "line": 165,
+        "source": "print(\"PASS | Fold 9 frozen reproduction\",seed)"
+      },
+      {
+        "line": 185,
+        "source": "print(\"=== H8-A | LOCKED FOLD 9 TRANSFER ===\",selected)"
+      },
+      {
+        "line": 194,
+        "source": "t,fold = c.labels(ids,pid,y,e)"
+      },
+      {
+        "line": 200,
+        "source": "assert np.all(fold[train]<=7)"
+      },
+      {
+        "line": 201,
+        "source": "assert np.all(fold[dev]==8)"
+      },
+      {
+        "line": 304,
+        "source": "out/\"fold8.npz\","
+      },
+      {
+        "line": 312,
+        "source": "print(\"=== H8-A | FOLD 8 RANKING ===\")"
+      },
+      {
+        "line": 338,
+        "source": "print(\"=== H8-A | FOLD 8 SHARED FP BUDGET ===\")"
+      },
+      {
+        "line": 372,
+        "source": "print(\"PASS | No fold 10 or external evaluation\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/h8b_attention.py",
+    "references": [
+      {
+        "line": 319,
+        "source": "t,fold = c.labels(ids,pid,y,e)"
+      },
+      {
+        "line": 322,
+        "source": "assert np.all(fold==9)"
+      },
+      {
+        "line": 391,
+        "source": "print(\"PASS | Fold 9 frozen reproduction\",seed)"
+      },
+      {
+        "line": 415,
+        "source": "print(\"=== H8-B | LOCKED FOLD 9 TRANSFER ===\",selected)"
+      },
+      {
+        "line": 425,
+        "source": "t,fold = c.labels(ids,pid,y,e)"
+      },
+      {
+        "line": 430,
+        "source": "assert np.all(fold[train]<=7)"
+      },
+      {
+        "line": 431,
+        "source": "assert np.all(fold[dev]==8)"
+      },
+      {
+        "line": 444,
+        "source": "with np.load(SOURCE/\"fold8.npz\",allow_pickle=False) as r:"
+      },
+      {
+        "line": 566,
+        "source": "out/\"fold8.npz\","
+      },
+      {
+        "line": 606,
+        "source": "print(\"=== H8-B | FOLD 8 SHARED FP BUDGET ===\")"
+      },
+      {
+        "line": 638,
+        "source": "print(\"PASS | No fold 10 or external scoring\")"
+      },
+      {
+        "line": 663,
+        "source": "SOURCE/\"fold8.npz\","
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/hyp_lead_comparison.py",
+    "references": [
+      {
+        "line": 352,
+        "source": "def configuration(cohort, folds, targets, eligible, metadata):"
+      },
+      {
+        "line": 382,
+        "source": "\"folds\": m.digest_array(folds),"
+      },
+      {
+        "line": 526,
+        "source": "def audit_quality(cohort, folds, targets, eligible, q, beats):"
+      },
+      {
+        "line": 537,
+        "source": "frame[\"fold\"] = np.repeat(folds, 12)"
+      },
+      {
+        "line": 554,
+        "source": "(\"development\", folds <= 7),"
+      },
+      {
+        "line": 555,
+        "source": "(\"stopping\", folds == 8),"
+      },
+      {
+        "line": 556,
+        "source": "(\"validation\", folds == 9),"
+      },
+      {
+        "line": 640,
+        "source": "def train_models(matrices, cohort, folds, targets, eligible):"
+      },
+      {
+        "line": 641,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 655,
+        "source": "folder = OUT / \"checkpoints\" / name"
+      },
+      {
+        "line": 656,
+        "source": "folder.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "line": 667,
+        "source": "folder, name, x, digest, cohort, folds,"
+      },
+      {
+        "line": 781,
+        "source": "def paired_bootstrap(cohort, folds, targets, eligible, predictions):"
+      },
+      {
+        "line": 782,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 995,
+        "source": "cohort, folds = m.ml.load_cohort()"
+      },
+      {
+        "line": 996,
+        "source": "targets, eligible = m.ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 999,
+        "source": "cohort, folds, targets, eligible"
+      },
+      {
+        "line": 1034,
+        "source": "cohort, folds, targets, eligible, metadata"
+      },
+      {
+        "line": 1058,
+        "source": "cohort, folds, targets, eligible, q, beats"
+      },
+      {
+        "line": 1070,
+        "source": "matrices, cohort, folds, targets, eligible"
+      },
+      {
+        "line": 1076,
+        "source": "cohort, folds, targets, eligible, predictions"
+      },
+      {
+        "line": 1086,
+        "source": "print(\"Original tensors unchanged. Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/hyp_morphology.py",
+    "references": [
+      {
+        "line": 288,
+        "source": "# Evaluate hypertrophy-focused feature sets without using fold 10."
+      },
+      {
+        "line": 294,
+        "source": "print(\"Fold 10 excluded.\")"
+      },
+      {
+        "line": 300,
+        "source": "folds,"
+      },
+      {
+        "line": 310,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 337,
+        "source": "\"folds\": m.digest_array(folds),"
+      },
+      {
+        "line": 382,
+        "source": "folder = output / \"checkpoints\" / name"
+      },
+      {
+        "line": 383,
+        "source": "folder.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "line": 390,
+        "source": "folder,"
+      },
+      {
+        "line": 395,
+        "source": "folds,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/hyp_reconstruction.py",
+    "references": [
+      {
+        "line": 66,
+        "source": "require(config[\"validation_fold\"] == 9, \"Wrong validation fold\")"
+      },
+      {
+        "line": 168,
+        "source": "require(quality.fold.eq(9).all(), \"Unexpected quality fold\")"
+      },
+      {
+        "line": 511,
+        "source": "\"validation_fold\": 9,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/hyp_tensor_voltage.py",
+    "references": [
+      {
+        "line": 586,
+        "source": "print(\"Fold 10 excluded.\")"
+      },
+      {
+        "line": 591,
+        "source": "cohort, folds = m.ml.load_cohort()"
+      },
+      {
+        "line": 595,
+        "source": "folds,"
+      },
+      {
+        "line": 600,
+        "source": "folds,"
+      },
+      {
+        "line": 610,
+        "source": "val = folds == 9"
+      },
+      {
+        "line": 658,
+        "source": "folds,"
+      },
+      {
+        "line": 800,
+        "source": "folder = out / name"
+      },
+      {
+        "line": 801,
+        "source": "folder.mkdir(exist_ok=True)"
+      },
+      {
+        "line": 810,
+        "source": "folder,"
+      },
+      {
+        "line": 815,
+        "source": "folds,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/hyp_twelve_lead.py",
+    "references": [
+      {
+        "line": 279,
+        "source": "cohort, folds = m.ml.load_cohort()"
+      },
+      {
+        "line": 280,
+        "source": "targets, eligible = m.ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 282,
+        "source": "m.verify_cohort(cohort, folds, targets, eligible)"
+      },
+      {
+        "line": 285,
+        "source": "assert np.all((folds >= 1) & (folds <= 9))"
+      },
+      {
+        "line": 317,
+        "source": "pilot[\"fold\"] = folds"
+      },
+      {
+        "line": 319,
+        "source": "pilot = pilot[pilot.fold.between(1, 7)]"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/information_preservation.py",
+    "references": [
+      {
+        "line": 90,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 94,
+        "source": "folds,"
+      },
+      {
+        "line": 148,
+        "source": "np.testing.assert_array_equal(train, folds <= 8)"
+      },
+      {
+        "line": 170,
+        "source": "print(f\"Development: {(folds <= 7).sum():,}\")"
+      },
+      {
+        "line": 171,
+        "source": "print(f\"Stopping: {(folds == 8).sum():,}\")"
+      },
+      {
+        "line": 172,
+        "source": "print(f\"Validation: {(folds == 9).sum():,}\")"
+      },
+      {
+        "line": 173,
+        "source": "print(\"Fold 10 excluded.\")"
+      },
+      {
+        "line": 177,
+        "source": "folds,"
+      },
+      {
+        "line": 188,
+        "source": "folds,"
+      },
+      {
+        "line": 194,
+        "source": "mask = folds == 9"
+      },
+      {
+        "line": 290,
+        "source": "# Evaluate the specified regularization candidate using fixed data partitions."
+      },
+      {
+        "line": 561,
+        "source": "folds,"
+      },
+      {
+        "line": 579,
+        "source": "\"fold_hash\": hashlib.sha256("
+      },
+      {
+        "line": 580,
+        "source": "np.ascontiguousarray(folds).tobytes()"
+      },
+      {
+        "line": 613,
+        "source": "folds,"
+      },
+      {
+        "line": 619,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 648,
+        "source": "training = (folds <= 7) & eligible[:, c]"
+      },
+      {
+        "line": 649,
+        "source": "stopping = (folds == 8) & eligible[:, c]"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/lead_geometry_classification.py",
+    "references": [
+      {
+        "line": 247,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 248,
+        "source": "targets, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 254,
+        "source": "assert np.isin(folds, np.arange(1, 10)).all()"
+      },
+      {
+        "line": 256,
+        "source": "validation = folds == 9"
+      },
+      {
+        "line": 265,
+        "source": "+ folds.tobytes()"
+      },
+      {
+        "line": 294,
+        "source": "print(\"Fold 10 excluded.\")"
+      },
+      {
+        "line": 303,
+        "source": "\"training_folds\": list(range(1, 8)),"
+      },
+      {
+        "line": 304,
+        "source": "\"stopping_fold\": 8,"
+      },
+      {
+        "line": 305,
+        "source": "\"validation_fold\": 9,"
+      },
+      {
+        "line": 375,
+        "source": "train = (folds <= 7) & eligible[:, c]"
+      },
+      {
+        "line": 376,
+        "source": "stopping = (folds == 8) & eligible[:, c]"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ssl2_beat_pretraining.py",
+    "references": [
+      {
+        "line": 542,
+        "source": "cohort,folds = ssl.x.ml.load_cohort()"
+      },
+      {
+        "line": 544,
+        "source": "y,e=ssl.x.ml.load_targets(cohort,folds)"
+      },
+      {
+        "line": 546,
+        "source": "folds=np.asarray(folds)"
+      },
+      {
+        "line": 553,
+        "source": "train=np.flatnonzero(folds<=7)"
+      },
+      {
+        "line": 554,
+        "source": "stop=np.flatnonzero(folds==8)"
+      },
+      {
+        "line": 555,
+        "source": "val=np.flatnonzero(folds==9)"
+      },
+      {
+        "line": 574,
+        "source": "assert np.isin(folds,np.arange(1,10)).all()"
+      },
+      {
+        "line": 695,
+        "source": "\"=== LINEAR PROBE | FOLD\","
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/tcg12_pilot.py",
+    "references": [
+      {
+        "line": 59,
+        "source": "# Restrict the extraction pilot to development folds."
+      },
+      {
+        "line": 63,
+        "source": "cohort.strat_fold.between(1, 7)"
+      },
+      {
+        "line": 82,
+        "source": "aligned.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 83,
+        "source": "cohort.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 119,
+        "source": "assert selected.strat_fold.max() <= 7"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/tensor_identifiability.py",
+    "references": [
+      {
+        "line": 173,
+        "source": "cohort.strat_fold.between(1, 7)"
+      },
+      {
+        "line": 213,
+        "source": "result.strat_fold.between(1, 7).all(),"
+      },
+      {
+        "line": 214,
+        "source": "\"Invalid development fold.\","
+      },
+      {
+        "line": 815,
+        "source": "metadata.loc[cohort.ecg_id, \"strat_fold\"].to_numpy(),"
+      },
+      {
+        "line": 816,
+        "source": "cohort.strat_fold.to_numpy(),"
+      },
+      {
+        "line": 877,
+        "source": "print(\"Development folds 1-7 only.\")"
+      },
+      {
+        "line": 968,
+        "source": "print(\"Validation and test folds excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/twelve_lead_quality.py",
+    "references": [
+      {
+        "line": 207,
+        "source": "cohort, folds = load_cohort()"
+      },
+      {
+        "line": 208,
+        "source": "targets, eligible = load_targets(cohort, folds)"
+      },
+      {
+        "line": 213,
+        "source": "require((folds <= 9).all(), \"Fold 10 detected\")"
+      },
+      {
+        "line": 322,
+        "source": "int(folds[i]),"
+      },
+      {
+        "line": 347,
+        "source": "\"fold\","
+      },
+      {
+        "line": 417,
+        "source": "records.fold.eq(9) & records.eligible_HYP"
+      },
+      {
+        "line": 460,
+        "source": "print(\"Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u1d_hyp_independence.py",
+    "references": [
+      {
+        "line": 160,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 161,
+        "source": "y, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 165,
+        "source": "validation = np.asarray(folds) == 9"
+      },
+      {
+        "line": 209,
+        "source": "print(\"Fold 10 excluded.\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u1f_robust_transformer.py",
+    "references": [
+      {
+        "line": 388,
+        "source": "cohort, folds = ssl.x.ml.load_cohort()"
+      },
+      {
+        "line": 389,
+        "source": "y, e = ssl.x.ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 391,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 398,
+        "source": "train_idx = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 399,
+        "source": "stop_idx = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 400,
+        "source": "val_idx = np.flatnonzero(folds == 9)"
+      },
+      {
+        "line": 403,
+        "source": "assert np.isin(folds, np.arange(1, 10)).all()"
+      },
+      {
+        "line": 428,
+        "source": "print(\"PASS | Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u3_confirmation.py",
+    "references": [
+      {
+        "line": 68,
+        "source": "def report(out, fold, ids, pid, y, e, pred):"
+      },
+      {
+        "line": 105,
+        "source": "out/f\"fold{fold}_scores.csv\", index=False"
+      },
+      {
+        "line": 109,
+        "source": "out/f\"fold{fold}_predictions.npz\","
+      },
+      {
+        "line": 122,
+        "source": "print(f\"=== FOLD {fold} | FIVE-SEED ENSEMBLES ===\")"
+      },
+      {
+        "line": 149,
+        "source": "SCREEN/\"fold8_predictions.npz\","
+      },
+      {
+        "line": 238,
+        "source": "\"no fold 9 model inputs\""
+      },
+      {
+        "line": 401,
+        "source": "out/\"fold9_paired_statistics.csv\","
+      },
+      {
+        "line": 410,
+        "source": "\"=== FOLD 9 | LOCKED SINGLE-LEAD AP CONTRASTS ===\""
+      },
+      {
+        "line": 418,
+        "source": "ids, pid, y, e = v.fold9()"
+      },
+      {
+        "line": 421,
+        "source": "trained/\"fold8_predictions.npz\","
+      },
+      {
+        "line": 508,
+        "source": "\"PASS | Fold 9 full-lead reproduction\","
+      },
+      {
+        "line": 523,
+        "source": "\"fold 10 and Georgia unopened\""
+      },
+      {
+        "line": 568,
+        "source": "SCREEN/\"fold8_predictions.npz\","
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u3_cross_lead_distillation.py",
+    "references": [
+      {
+        "line": 561,
+        "source": "# Teacher targets are generated exclusively for folds 1\u20137."
+      },
+      {
+        "line": 600,
+        "source": "out/\"fold8_predictions.npz\","
+      },
+      {
+        "line": 627,
+        "source": "out/\"fold8_scores.csv\", index=False"
+      },
+      {
+        "line": 630,
+        "source": "print(\"=== FOLD 8 | HYP AND MACRO ===\")"
+      },
+      {
+        "line": 644,
+        "source": "print(\"PASS | Fold 9/10 and Georgia not evaluated\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u4b_transformer_only.py",
+    "references": [
+      {
+        "line": 445,
+        "source": "cohort, folds = ml.load_cohort()"
+      },
+      {
+        "line": 446,
+        "source": "y, eligible = ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 448,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 452,
+        "source": "development = np.flatnonzero(folds <= 8)"
+      },
+      {
+        "line": 454,
+        "source": "train = np.flatnonzero(folds[development] <= 7)"
+      },
+      {
+        "line": 455,
+        "source": "stop = np.flatnonzero(folds[development] == 8)"
+      },
+      {
+        "line": 575,
+        "source": "out / \"fold8_scores.csv\", index=False"
+      },
+      {
+        "line": 588,
+        "source": "print(\"=== FOLD 8 | MACRO, CD AND HYP ===\")"
+      },
+      {
+        "line": 617,
+        "source": "print(\"PASS | Fold 9 and fold 10 not evaluated\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u4c_dual_confirmation.py",
+    "references": [
+      {
+        "line": 317,
+        "source": "cohort, folds = b.ml.load_cohort()"
+      },
+      {
+        "line": 320,
+        "source": "cohort, folds"
+      },
+      {
+        "line": 323,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 327,
+        "source": "development = np.flatnonzero(folds <= 8)"
+      },
+      {
+        "line": 330,
+        "source": "folds[development] <= 7"
+      },
+      {
+        "line": 334,
+        "source": "folds[development] == 8"
+      },
+      {
+        "line": 425,
+        "source": "out / \"fold8_scores.csv\", index=False"
+      },
+      {
+        "line": 482,
+        "source": "print(\"PASS | No fold-9 or fold-10 evaluation\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u4d_subtype_attention.py",
+    "references": [
+      {
+        "line": 608,
+        "source": "cohort, folds = b.ml.load_cohort()"
+      },
+      {
+        "line": 609,
+        "source": "y, eligible = b.ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 613,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 615,
+        "source": "dev = np.flatnonzero(folds <= 8)"
+      },
+      {
+        "line": 617,
+        "source": "train = np.flatnonzero(folds[dev] <= 7)"
+      },
+      {
+        "line": 618,
+        "source": "stop = np.flatnonzero(folds[dev] == 8)"
+      },
+      {
+        "line": 725,
+        "source": "out / \"fold8_scores.csv\", index=False"
+      },
+      {
+        "line": 773,
+        "source": "print(\"PASS | Fold 9 and fold 10 not evaluated\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u4e_ranking_attention.py",
+    "references": [
+      {
+        "line": 592,
+        "source": "cohort, folds = b.ml.load_cohort()"
+      },
+      {
+        "line": 595,
+        "source": "cohort, folds"
+      },
+      {
+        "line": 600,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 602,
+        "source": "dev = np.flatnonzero(folds <= 8)"
+      },
+      {
+        "line": 605,
+        "source": "folds[dev] <= 7"
+      },
+      {
+        "line": 609,
+        "source": "folds[dev] == 8"
+      },
+      {
+        "line": 739,
+        "source": "out / \"fold8_scores.csv\", index=False"
+      },
+      {
+        "line": 782,
+        "source": "print(\"PASS | No fold-9 or fold-10 evaluation\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/u5a_joint_transformer.py",
+    "references": [
+      {
+        "line": 563,
+        "source": "cohort, folds = b.ml.load_cohort()"
+      },
+      {
+        "line": 566,
+        "source": "cohort, folds"
+      },
+      {
+        "line": 571,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 573,
+        "source": "train = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 574,
+        "source": "stop = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 575,
+        "source": "dev = np.flatnonzero(folds <= 8)"
+      },
+      {
+        "line": 593,
+        "source": "folds[dev] <= 7"
+      },
+      {
+        "line": 597,
+        "source": "folds[dev] == 8"
+      },
+      {
+        "line": 687,
+        "source": "out / \"fold8_scores.csv\", index=False"
+      },
+      {
+        "line": 736,
+        "source": "print(\"PASS | No fold-9 or fold-10 evaluation\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ua1_timing.py",
+    "references": [
+      {
+        "line": 119,
+        "source": "usecols=[\"ecg_id\", \"patient_id\", \"strat_fold\"],"
+      },
+      {
+        "line": 126,
+        "source": "folds = meta.strat_fold.to_numpy()"
+      },
+      {
+        "line": 129,
+        "source": "assert np.isin(folds, np.arange(1, 10)).all()"
+      },
+      {
+        "line": 133,
+        "source": "int((folds <= 7).sum()),"
+      },
+      {
+        "line": 134,
+        "source": "int((folds == 8).sum()),"
+      },
+      {
+        "line": 135,
+        "source": "int((folds == 9).sum()),"
+      },
+      {
+        "line": 138,
+        "source": "assert meta.groupby(\"patient_id\").strat_fold.nunique().max() == 1"
+      },
+      {
+        "line": 141,
+        "source": "np.testing.assert_array_equal(ids[folds == 9], z[\"ecg_id\"])"
+      },
+      {
+        "line": 142,
+        "source": "np.testing.assert_array_equal(patients[folds == 9], z[\"patient_id\"])"
+      },
+      {
+        "line": 195,
+        "source": "beat_folds = np.repeat(folds, np.diff(offsets))"
+      },
+      {
+        "line": 196,
+        "source": "train = beat_folds <= 7"
+      },
+      {
+        "line": 232,
+        "source": "print(\"PASS | Normalization fitted exclusively on folds 1-7\")"
+      },
+      {
+        "line": 236,
+        "source": "(\"stop\", beat_folds == 8),"
+      },
+      {
+        "line": 237,
+        "source": "(\"validation\", beat_folds == 9),"
+      },
+      {
+        "line": 256,
+        "source": "for a in (ids, offsets, folds, qrs_all, sampling_hz):"
+      },
+      {
+        "line": 266,
+        "source": "folds=folds,"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ua1_timing_ssl.py",
+    "references": [
+      {
+        "line": 298,
+        "source": "cohort, folds = ssl.x.ml.load_cohort()"
+      },
+      {
+        "line": 299,
+        "source": "y, e = ssl.x.ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 304,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 308,
+        "source": "train = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 309,
+        "source": "stop = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 310,
+        "source": "val = np.flatnonzero(folds == 9)"
+      },
+      {
+        "line": 330,
+        "source": "(\"folds\", folds),"
+      },
+      {
+        "line": 351,
+        "source": "train_rows = np.repeat(folds <= 7, lengths)"
+      },
+      {
+        "line": 478,
+        "source": "print(\"=== FOLD\", 8 if args.stage == \"screen\" else 9, \"RESULTS ===\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ua2_confirmation_statistics.py",
+    "references": [
+      {
+        "line": 475,
+        "source": "\"evaluation_fold\": 9"
+      },
+      {
+        "line": 520,
+        "source": "print(\"Fold 10 excluded\")"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ua2_spatial_ssl.py",
+    "references": [
+      {
+        "line": 413,
+        "source": "cohort,folds=ssl.x.ml.load_cohort()"
+      },
+      {
+        "line": 415,
+        "source": "y,e=ssl.x.ml.load_targets(cohort,folds)"
+      },
+      {
+        "line": 420,
+        "source": "folds=np.asarray(folds)"
+      },
+      {
+        "line": 424,
+        "source": "train=np.flatnonzero(folds<=7)"
+      },
+      {
+        "line": 425,
+        "source": "stop=np.flatnonzero(folds==8)"
+      },
+      {
+        "line": 426,
+        "source": "val=np.flatnonzero(folds==9)"
+      },
+      {
+        "line": 432,
+        "source": "assert np.isin(folds,np.arange(1,10)).all()"
+      },
+      {
+        "line": 590,
+        "source": "\"=== FOLD\","
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/ua3_regional_residual.py",
+    "references": [
+      {
+        "line": 47,
+        "source": "ids, patients, folds, y, e, offsets = ("
+      },
+      {
+        "line": 49,
+        "source": "\"ecg_id\", \"patient_id\", \"folds\","
+      },
+      {
+        "line": 56,
+        "source": "train = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 57,
+        "source": "stop = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 60,
+        "source": "assert np.isin(folds, np.arange(1, 9)).all()"
+      },
+      {
+        "line": 735,
+        "source": "out/\"fold8_scores.csv\", index=False"
+      },
+      {
+        "line": 738,
+        "source": "print(\"=== FOLD 8 | MACRO AND HYP ===\")"
+      },
+      {
+        "line": 746,
+        "source": "print(\"=== PAIRED FOLD 8 INTERVALS ===\")"
+      },
+      {
+        "line": 754,
+        "source": "\"no fold 9/10 evaluation\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/representation/variable_lead_ssl.py",
+    "references": [
+      {
+        "line": 444,
+        "source": "cohort, folds = ssl.x.ml.load_cohort()"
+      },
+      {
+        "line": 445,
+        "source": "y, e = ssl.x.ml.load_targets(cohort, folds)"
+      },
+      {
+        "line": 447,
+        "source": "folds = np.asarray(folds)"
+      },
+      {
+        "line": 454,
+        "source": "train_idx = np.flatnonzero(folds <= 7)"
+      },
+      {
+        "line": 455,
+        "source": "stop_idx = np.flatnonzero(folds == 8)"
+      },
+      {
+        "line": 456,
+        "source": "val_idx = np.flatnonzero(folds == 9)"
+      },
+      {
+        "line": 458,
+        "source": "assert np.isin(folds, np.arange(1, 10)).all()"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/robustness/r1_diagnostic_reliability.py",
+    "references": [
+      {
+        "line": 395,
+        "source": "# Development-only cohort; exclude folds 9 and 10."
+      },
+      {
+        "line": 397,
+        "source": "metadata[metadata.strat_fold == 8]"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/tensor_pilot.py",
+    "references": [
+      {
+        "line": 11,
+        "source": "# Sample training folds 1-8"
+      },
+      {
+        "line": 12,
+        "source": "# Retain folds 9 & 10 for validation"
+      },
+      {
+        "line": 25,
+        "source": "records = records.loc[records[\"strat_fold\"].between(1, 8)].copy()"
+      },
+      {
+        "line": 47,
+        "source": "print(pilot[[\"patient_id\", \"label\", \"strat_fold\"]].to_string(), flush=True)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/unicardio/residual_reconstruction.py",
+    "references": [
+      {
+        "line": 128,
+        "source": "\"strat_fold\","
+      },
+      {
+        "line": 146,
+        "source": "folds = z[\"strat_fold\"]"
+      },
+      {
+        "line": 163,
+        "source": "require(np.isin(folds, np.arange(1, 10)).all(), \"Invalid folds\")"
+      },
+      {
+        "line": 179,
+        "source": "\"fold\": folds,"
+      },
+      {
+        "line": 185,
+        "source": "metadata.groupby(\"patient_id\").fold.nunique().max() == 1,"
+      },
+      {
+        "line": 186,
+        "source": "\"Patient crosses folds\","
+      },
+      {
+        "line": 200,
+        "source": "mask = metadata.fold.between(1, 7)"
+      },
+      {
+        "line": 203,
+        "source": "mask = metadata.fold.eq(8)"
+      },
+      {
+        "line": 206,
+        "source": "mask = metadata.fold.eq(9)"
+      },
+      {
+        "line": 293,
+        "source": "# Check for overlapping noise segments after combining the partitions."
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/unicardio/tensor_conditioning.py",
+    "references": [
+      {
+        "line": 813,
+        "source": "for folder in ("
+      },
+      {
+        "line": 819,
+        "source": "folder.mkdir(parents=True, exist_ok=True)"
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/wearable/dataset_audit.py",
+    "references": [
+      {
+        "line": 37,
+        "source": "# Assign recordings according to predefined patient-level partitions."
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/wearable/scientisst_alignment.py",
+    "references": [
+      {
+        "line": 264,
+        "source": "\"held_out\": len(test),"
+      },
+      {
+        "line": 274,
+        "source": "# Sample held-out windows uniformly across recording time."
+      },
+      {
+        "line": 401,
+        "source": "output / \"held_out_windows.csv\", index=False"
+      },
+      {
+        "line": 404,
+        "source": "print(\"\\n=== HELD-OUT ELECTRODE AGREEMENT ===\")"
+      },
+      {
+        "line": 410,
+        "source": "print(\"Held-out windows:\", len(data))"
+      },
+      {
+        "line": 464,
+        "source": "raise RuntimeError(\"No successful held-out TCG fits.\")"
+      },
+      {
+        "line": 496,
+        "source": "f\"Held-out windows: {len(data)}\\n\""
+      }
+    ],
+    "access_classification": "unresolved"
+  },
+  {
+    "path": "experiments/wearable/scientisst_emg.py",
+    "references": [
+      {
+        "line": 329,
+        "source": "OUT / \"held_out.csv\","
+      },
+      {
+        "line": 558,
+        "source": "\"Too few participants for held-out evaluation.\""
+      }
+    ],
+    "access_classification": "unresolved"
+  }
+]

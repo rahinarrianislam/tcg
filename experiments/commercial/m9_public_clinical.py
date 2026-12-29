@@ -22,8 +22,7 @@ DATA = ROOT / "ptb-xl/1.0.3"
 EXT = Path.home() / "tcg-external-models"
 
 REFERENCE = (
-    ROOT / "results/ssl_morphology_v1"
-    / "d87089eb724fc6f9569a/C_ssl_ensemble.npz"
+    ROOT / 'results/self_supervised_learning/C_ssl_ensemble.npz'
 )
 
 LEADS = ["I", "II", "III", "AVR", "AVL", "AVF",

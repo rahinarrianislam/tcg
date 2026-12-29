@@ -18,7 +18,7 @@ from experiments.commercial import m3_paired as m
 from experiments.commercial import train_multilabel_tcg as ml
 
 ROOT = Path("results/u1d_hyp_independence_v1")
-SSL = Path("results/ssl_morphology_v1/d87089eb724fc6f9569a")
+SSL = Path('results/self_supervised_learning')
 
 JOBS = [
     (SSL, "C_ssl"),
@@ -77,6 +77,7 @@ def ranking_plan(y, p, mask, inverse):
 
     idx = idx[np.argsort(-p[idx], kind="stable")]
 
+    # Group tied predictions before accumulating true and false positives
     starts = np.r_[
         0, np.flatnonzero(np.diff(p[idx])) + 1
     ]
@@ -94,6 +95,7 @@ def weighted_scores(plan, weights):
 
     idx, y, calls, starts = plan
 
+    # Map each patient's bootstrap weight to all their eligible ECGs
     w = weights[:, idx]
 
     positive = np.add.reduceat(
@@ -110,6 +112,7 @@ def weighted_scores(plan, weights):
     npos = tp[:, -1]
     nneg = fp[:, -1]
 
+    # AUROC requires both classes in every resample
     if np.any(npos <= 0) or np.any(nneg <= 0):
         raise RuntimeError("Single-class bootstrap sample.")
 
@@ -150,7 +153,9 @@ def main():
     lock = (ROOT / ".lock").open("a")
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
-    out = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/independent_hypertrophy_recognition")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
     out.mkdir()
 
     print("=== U1-D INDEPENDENT HYP RECOGNITION ===")
@@ -193,6 +198,7 @@ def main():
         "STTC_present": valid & sttc,
     }
 
+    # Require all five labels to be known before calling HYP isolated
     isolated = (
         eligible.all(axis=1)
         & hyp

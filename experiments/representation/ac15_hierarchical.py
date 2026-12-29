@@ -19,7 +19,7 @@ from experiments.commercial import train_multilabel_tcg as ml
 ROOT = Path("results/ac15_hierarchical_v1")
 
 CONTROL = Path(
-    "results/ac13_invariant_transformer_v1/e87ffeaebef1042db152"
+    'results/invariant_transformer'
 )
 
 VARIANTS = (
@@ -55,11 +55,13 @@ def encode_beats(x, baseline):
     d = a - b
     u, v = np.triu_indices(3)
 
+    # Exchange-invariant T-wave pair representation
     pair = np.concatenate(
         [a + b, d[..., u] * d[..., v]],
         axis=-1,
     )
 
+    # Combine waveform morphology and baseline voltage
     core = np.concatenate(
         [
             x[..., :8, :].reshape(*baseline.shape, 24),
@@ -72,9 +74,11 @@ def encode_beats(x, baseline):
     # Derive complementary morphology from reconstructed voltage.
     waveform = geo.decode(x)
 
+    # Fixed QRS and late-wave reconstruction windows
     qrs = waveform[..., 68:120]
     late = waveform[..., 130:260]
 
+    # Voltage extrema, peak-to-peak amplitude and RMS features
     physiology = np.stack(
         [
             qrs.max(axis=-1),
@@ -87,6 +91,7 @@ def encode_beats(x, baseline):
         axis=-1,
     )
 
+    # Append QRS and late-window measurements to each lead's beat features
     features = np.concatenate(
         [core, physiology], axis=-1
     )
@@ -350,15 +355,18 @@ class HierarchicalTransformer(nn.Module):
             )
 
     def forward(self, x, valid):
+        # [batch_size x n_beats x n_leads x n_features]
         batch, beats, leads, fields = x.shape
 
         if self.morphology:
+            # Separate the five morphological waveform groups
             groups = torch.split(
                 x[..., :33],
                 [6, 6, 6, 6, 9],
                 dim=-1,
             )
 
+            # Encode waveform groups independently
             h = torch.stack(
                 [
                     encoder(group)
@@ -369,12 +377,15 @@ class HierarchicalTransformer(nn.Module):
                 dim=-2,
             )
 
+            # [batch_size * n_beats * n_leads x n_groups x d_model]
             h = h.reshape(-1, 5, WIDTH)
 
+            # Contextualize waveform groups within each lead-beat
             h = self.wave_attention(
                 h + self.wave_embedding
             )
 
+            # Pool the five wave tokens within each beat and lead
             weights = torch.softmax(
                 self.wave_pool(h), dim=1
             )
@@ -385,6 +396,7 @@ class HierarchicalTransformer(nn.Module):
                 batch, beats, leads, WIDTH
             )
 
+            # Incorporate fitted baseline voltage
             h = h + self.baseline_encoder(
                 x[..., 33:34]
             )
@@ -392,6 +404,7 @@ class HierarchicalTransformer(nn.Module):
         else:
             h = self.beat_encoder(x[..., :34])
 
+        # Incorporate reconstructed physiological features
         if self.physiology:
             h = h + self.physiology_encoder(
                 x[..., 34:40]
@@ -402,18 +415,22 @@ class HierarchicalTransformer(nn.Module):
             0, 2, 1, 3
         ).reshape(batch * leads, beats, WIDTH)
 
+        # Broadcast heartbeat validity across leads
         mask = valid[:, None, :].expand(
             batch, leads, beats
         ).reshape(batch * leads, beats)
 
         if self.temporal:
+            # Temporal position embeddings
             h = h + self.position[:, :beats]
 
+            # Temporal attention over valid heartbeats
             h = self.temporal_attention(
                 h, src_key_padding_mask=~mask
             )
 
             scores = self.beat_pool(h).squeeze(-1)
+            # Exclude padded beats from temporal pooling
             scores = scores.masked_fill(~mask, -1e9)
 
             weights = torch.softmax(scores, dim=1)
@@ -429,19 +446,23 @@ class HierarchicalTransformer(nn.Module):
                 dim=1, keepdim=True
             ).clamp_min(1)
 
+        # [batch_size x n_leads x d_model]
         h = h.reshape(batch, leads, WIDTH)
         h = h + self.lead_embedding
 
+        # Spatial attention across ECG leads
         if self.spatial:
             h = self.lead_attention(h)
 
         h = self.norm(h)
 
         if self.diagnostic:
+            # Class-specific diagnostic query embeddings
             queries = self.queries.expand(
                 batch, -1, -1
             )
 
+            # Diagnostic cross-attention over lead representations
             attended, weights = self.query_attention(
                 queries,
                 h,
@@ -453,6 +474,7 @@ class HierarchicalTransformer(nn.Module):
                 attended + queries
             )
 
+            # Independent diagnostic readout heads
             logits = torch.cat(
                 [
                     head(attended[:, i])
@@ -464,17 +486,20 @@ class HierarchicalTransformer(nn.Module):
             )
 
         else:
+            # Share one lead weighting across all five diagnoses
             weights = torch.softmax(
                 self.lead_pool(h).squeeze(-1),
                 dim=1,
             )
 
+            # Shared lead representation for the non-query control
             pooled = (
                 h * weights.unsqueeze(-1)
             ).sum(dim=1)
 
             logits = self.classifier(pooled)
 
+            # Broadcast shared lead weights across diagnostic classes
             weights = weights[:, None, :].expand(
                 -1, 5, -1
             )
@@ -879,8 +904,8 @@ def main():
             f"{ecg_id}:{stat.st_size}:{stat.st_mtime_ns}".encode()
         )
 
-    output = ROOT / digest.hexdigest()[:20]
-    output.mkdir(exist_ok=True)
+    output = Path("results/physiological_transformer")
+    output.mkdir(parents=True, exist_ok=False)
 
     print("Output:", output)
 

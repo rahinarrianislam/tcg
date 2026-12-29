@@ -15,7 +15,7 @@ import torch
 from experiments.representation import raw_tensor_compression as r
 
 ROOT = Path("results/adaptive_tensor_compression_v1")
-C2 = Path("results/raw_tensor_compression_v1/20261227_015849_446887")
+C2 = Path('results/raw_tensor_compression')
 
 FIELDS = 31
 CALIBRATION = 256
@@ -363,7 +363,9 @@ def main():
     lock = (ROOT / ".lock").open("a")
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
-    out = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/adaptive_tensor_compression")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
     out.mkdir()
 
     print("=== C3 ADAPTIVE TCG COMPRESSION ===")

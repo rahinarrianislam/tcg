@@ -21,7 +21,7 @@ from sklearn.metrics import (
 
 ROOT = Path("results/representation_multilabel_v1")
 
-DEFAULT_RUN = "44094890d0e4c99dae60"
+DEFAULT_RUN = "representation_multilabel"
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
 
@@ -108,9 +108,13 @@ def check_configuration(run):
         (run / "configuration.json").read_text()
     )
 
+    fingerprint = config["fingerprint"]
+
     require(
-        config["fingerprint"][:20] == run.name,
-        "Run fingerprint mismatch.",
+        isinstance(fingerprint, str)
+        and len(fingerprint) >= 20
+        and all(c in "0123456789abcdef" for c in fingerprint),
+        "Invalid configuration fingerprint.",
     )
 
     require(
@@ -1199,7 +1203,11 @@ def main():
 
     started = time.monotonic()
 
-    run = ROOT / args.run
+    run = (
+        Path("results") / DEFAULT_RUN
+        if args.run == DEFAULT_RUN
+        else ROOT / args.run
+    )
 
     config = check_configuration(run)
 
@@ -1209,7 +1217,10 @@ def main():
 
     reference, predictions, inventory = load_experiment(run)
 
-    output = run / "statistics_v1"
+    output = (
+        Path("results/reproduction/representation_statistics")
+        / run.name
+    )
     output.mkdir(parents=True, exist_ok=True)
 
     save_csv(

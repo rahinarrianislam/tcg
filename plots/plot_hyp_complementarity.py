@@ -14,10 +14,10 @@ import pandas as pd
 ROOT = Path("results")
 OUT = Path("plots")
 
-COMP = ROOT / "hyp_complementarity/20261224_002620_569246"
-MORPH = ROOT / "hyp_morphology_v1/ca50373382089ead686b"
-VOLT = ROOT / "hyp_tensor_voltage_v1/7805ae7faf05071e1b15"
-RECON = ROOT / "hyp_reconstruction/20261223_222810_941594"
+COMP = ROOT / 'hypertrophy_complementarity'
+MORPH = ROOT / 'hypertrophy_morphology'
+VOLT = ROOT / 'hypertrophy_voltage'
+RECON = ROOT / 'hypertrophy_reconstruction'
 
 metrics = pd.read_csv(COMP / "hyp_metrics.csv")
 overlap = pd.read_csv(COMP / "error_overlap.csv")

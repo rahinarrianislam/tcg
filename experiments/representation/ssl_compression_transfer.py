@@ -19,12 +19,11 @@ AC15 = r.SOURCE
 C2 = c.C2
 
 C3 = Path(
-    "results/adaptive_tensor_compression_v1/"
-    "20261227_022453_777919"
+    'results/adaptive_tensor_compression'
 )
 
 SSL = Path(
-    "results/ssl_morphology_v1/d87089eb724fc6f9569a"
+    'results/self_supervised_learning'
 )
 
 ROOT = Path("results/ssl_compression_transfer_v1")
@@ -193,7 +192,8 @@ def main():
             (SSL / f"C_ssl_seed{seed}.pt").read_bytes()
         )
 
-    out = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('ssl_compression_transfer', digest.hexdigest()[:20])
     out.mkdir(exist_ok=True)
 
     print("=== SSL COMPRESSION TRANSFER ===")

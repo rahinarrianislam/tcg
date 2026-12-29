@@ -808,7 +808,8 @@ def main():
         json.dumps(config, sort_keys=True).encode()
     ).hexdigest()[:20]
 
-    output = OUTPUT_ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('noise_stress_reconstruction', fingerprint)
 
     checkpoints = output / "checkpoints"
     checkpoints.mkdir(parents=True, exist_ok=True)

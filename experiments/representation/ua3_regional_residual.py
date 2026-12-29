@@ -23,18 +23,15 @@ DEVICE = ssl.DEVICE
 ROOT = Path("results/ua3_regional_residual_v1")
 
 CACHE = Path(
-    "results/ac15_hierarchical_v1/"
-    "514dfbf2741ce8cd41a8/beat_features.npz"
+    'results/physiological_transformer/beat_features.npz'
 )
 
 G4 = Path(
-    "results/g4f_diagnostic_screen_v1/"
-    "20261227_171409_710097/features"
+    'results/diagnostic_geometry_screen/features'
 )
 
 CKPT = Path(
-    "results/ssl_morphology_v1/"
-    "d87089eb724fc6f9569a/C_ssl_seed42.pt"
+    'results/self_supervised_learning/C_ssl_seed42.pt'
 )
 
 BASES = g.e.SOURCE / "bases.npz"
@@ -598,9 +595,9 @@ def main():
     ) = cohort()
 
     if args.out is None:
-        out = ROOT / datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/regional_residuals")
+        if out.exists() or out.is_symlink():
+            raise FileExistsError(f"Results already exist: {out}")
 
         inputs = [
             CACHE, CKPT, BASES,

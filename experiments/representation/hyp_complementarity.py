@@ -19,14 +19,10 @@ from sklearn.metrics import (
 
 
 ROOT = Path(
-    "results/matched_multilabel_v1/"
-    "5447dcf584a2d1c821ac"
+    'results/matched_diagnostic_benchmark'
 )
 
-OUTPUT = (
-    Path("results/hyp_complementarity")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUTPUT = Path("results/hypertrophy_complementarity")
 
 MODELS = (
     "TCG_QRS_T",

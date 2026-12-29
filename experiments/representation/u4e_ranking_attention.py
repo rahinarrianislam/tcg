@@ -28,8 +28,7 @@ from reproducibility.provenance import run, inventory
 ROOT = Path("results/u4e_ranking_attention_v1")
 
 SOURCE = Path(
-    "results/u4d_subtype_attention_v1/"
-    "20261228_141714_807768"
+    'results/subtype_supervision'
 )
 
 MANIFEST = Path(
@@ -46,29 +45,13 @@ DEVICE = b.DEVICE
 
 
 def verify_source():
-    record = json.loads(MANIFEST.read_text())
+    from reproduce.historical_artifacts import verify_artifacts
 
-    assert record["status"] == "completed"
-
-    assert inventory(
-        [SOURCE], Path.cwd()
-    ) == record["outputs_after"]
-
-    source = Path(d.__file__).resolve().relative_to(
-        Path.cwd()
+    verify_artifacts(
+        MANIFEST,
+        SOURCE,
+        "docs/experiments/U4D.md",
     )
-
-    assert inventory(
-        [source], Path.cwd()
-    )[str(source)] == record["source_after"][str(source)]
-
-    protocol = "docs/experiments/U4D.md"
-
-    assert inventory(
-        [protocol], Path.cwd()
-    )[protocol] == record["inputs_before"][protocol]
-
-    print("PASS | U4-D source, protocol and results")
 
 
 def macro_rank(z, y, eligible):
@@ -77,11 +60,13 @@ def macro_rank(z, y, eligible):
     positive = (y == 1) & eligible
     negative = (y == 0) & eligible
 
+    # Pair eligible positives with negatives from the same class
     pairs = (
         positive[:, None, :]
         & negative[None, :, :]
     )
 
+    # Penalize pairs where the negative logit exceeds the positive logit
     differences = (
         z[None, :, :] - z[:, None, :]
     )
@@ -92,6 +77,7 @@ def macro_rank(z, y, eligible):
 
     count = pairs.sum(dim=(0, 1))
 
+    # Omit classes without a valid pair from the batch average
     active = count > 0
 
     return (
@@ -125,6 +111,7 @@ def targeted_rank(z, y, eligible, subgroup):
             1, math.ceil(0.10 * len(n))
         )
 
+        # Select the highest-scoring tenth of eligible negatives, rounded up
         hard = torch.topk(
             n, count, sorted=False
         ).values
@@ -135,6 +122,7 @@ def targeted_rank(z, y, eligible, subgroup):
             ).mean()
         )
 
+    # Keep the zero loss connected to the graph when no subgroup has a pair
     if not losses:
         return z.sum() * 0
 
@@ -263,6 +251,7 @@ def train_arm(
                 else z.sum() * 0
             )
 
+            # Give both ranking objectives equal weight in the targeted arm
             rank = (
                 0.5 * broad + 0.5 * tail
                 if name == "rank_targeted"
@@ -347,6 +336,7 @@ class WeightedBinary:
 
         score = scores[self.idx]
 
+        # Group tied scores so a threshold never splits a tie
         self.starts = np.r_[
             0,
             np.flatnonzero(
@@ -359,6 +349,7 @@ class WeightedBinary:
     def __call__(self, weights):
         w = weights[:, self.idx]
 
+        # Sum bootstrap weights within each score group
         pos = np.add.reduceat(
             w * self.actual,
             self.starts, axis=1,
@@ -375,6 +366,7 @@ class WeightedBinary:
         P = cp[:, -1]
         N = cn[:, -1]
 
+        # Count lower-scoring negatives and give half credit for ties
         auc = (
             pos * (
                 N[:, None] - cn + 0.5 * neg
@@ -387,8 +379,10 @@ class WeightedBinary:
             where=(cp + cn) > 0,
         )
 
+        # Weight precision by the recall gained at each threshold
         ap = (pos * precision).sum(axis=1) / P
 
+        # Maximize sensitivity subject to at least 98% specificity
         sensitivity = np.where(
             cn <= 0.02 * N[:, None] + 1e-10,
             cp / P[:, None],
@@ -515,6 +509,7 @@ def statistics(y, eligible, subgroup, patient, pred, out):
             n, np.full(n, 1 / n), size=size
         )[:, inverse].astype(float)
 
+        # Use the same patient multiplicities for every model
         draws.append(contrast(w))
 
     draws = np.concatenate(draws)
@@ -524,6 +519,7 @@ def statistics(y, eligible, subgroup, patient, pred, out):
     se = draws.std(axis=0, ddof=1)
     active = se > 1e-12
 
+    # Use the largest standardized deviation per draw for simultaneous intervals
     critical = (
         np.quantile(
             np.abs(
@@ -792,9 +788,9 @@ def main():
         worker(args.out)
         return
 
-    out = ROOT / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    out = Path("results/ranking_supervision")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
 
     result = run(
         Path.cwd(),

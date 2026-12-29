@@ -16,7 +16,7 @@ ROOT.mkdir(parents=True, exist_ok=True)
 lock = (ROOT / ".lock").open("a")
 fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
-OUT = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+OUT = Path("results/priority_statistics")
 OUT.mkdir()
 
 print("Output:", OUT)
@@ -269,16 +269,13 @@ def compression():
     print("\n=== C3-S COMPRESSION STATISTICS ===")
 
     root = (
-        R / "adaptive_tensor_compression_v1"
-        / "20261227_022453_777919"
+        R / 'adaptive_tensor_compression'
     )
 
     df = pd.read_csv(root / "waveforms.csv")
 
     ref = (
-        R / "raw_tensor_compression_v1"
-        / "20261227_015849_446887"
-        / "predictions_32bit.npz"
+        R / 'raw_tensor_compression/predictions_32bit.npz'
     )
 
     with np.load(ref, allow_pickle=False) as a:

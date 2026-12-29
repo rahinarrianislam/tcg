@@ -18,7 +18,7 @@ from scipy.signal import savgol_filter
 from experiments.unicardio import residual_reconstruction as u1
 
 
-U1 = Path("results/unicardio_u1/5c7f3178410fa903768f")
+U1 = Path('results/unicardio_residual_reconstruction')
 ROOT = Path("results/unicardio_u2")
 
 DEVICE = torch.device(
@@ -808,7 +808,8 @@ def run():
         json.dumps(config, sort_keys=True).encode()
     ).hexdigest()[:20]
 
-    output = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('unicardio_tensor_conditioning', fingerprint)
 
     for folder in (
         output,

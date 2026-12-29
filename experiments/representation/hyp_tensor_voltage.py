@@ -36,11 +36,11 @@ from preprocessing import fit
 ROOT = Path("results/hyp_tensor_voltage_v1")
 
 M1 = Path(
-    "results/matched_multilabel_v1/5447dcf584a2d1c821ac"
+    'results/matched_diagnostic_benchmark'
 )
 
 H2 = Path(
-    "results/hyp_morphology_v1/ca50373382089ead686b"
+    'results/hypertrophy_morphology'
 )
 
 SEEDS = (42, 43, 44, 45, 46)
@@ -733,7 +733,8 @@ def main():
         ).encode()
     ).hexdigest()[:20]
 
-    out = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    out = output_directory('hypertrophy_voltage', fingerprint)
 
     out.mkdir(exist_ok=True)
 

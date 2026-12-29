@@ -23,10 +23,7 @@ import pandas as pd
 
 ROOT = Path("results/zscore_diagnostic_v1")
 
-OUTPUT = (
-    Path("results/zscore_pathology_v1")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUTPUT = Path("results/zscore_pathology")
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
 

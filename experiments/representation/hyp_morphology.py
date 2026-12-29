@@ -353,7 +353,8 @@ def run():
         json.dumps(config, sort_keys=True).encode()
     ).hexdigest()[:20]
 
-    output = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('hypertrophy_morphology', fingerprint)
     output.mkdir(parents=True, exist_ok=True)
 
     print(f"Output: {output}")

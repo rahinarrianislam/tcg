@@ -9,8 +9,7 @@ from matplotlib.ticker import LogLocator, NullFormatter
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (
-    ROOT / "results/extraction_compression_v1"
-    / "624cdcd2e046e74e2799"
+    ROOT / 'results/extraction_efficiency'
 )
 OUT = ROOT / "plots/extraction_efficiency"
 

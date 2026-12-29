@@ -8,8 +8,7 @@ from matplotlib.colors import Normalize
 from matplotlib.ticker import FixedLocator, FixedFormatter
 
 root = Path(
-    "results/information_preservation_v1/"
-    "2d8c91ef16f627f85fb7"
+    'results/information_preservation'
 )
 
 # Load the precomputed validation-cohort wavelet power summaries.

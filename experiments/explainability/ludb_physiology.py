@@ -865,7 +865,8 @@ def main():
         ]:
             digest.update(item.read_bytes())
 
-    output = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    output = output_directory('physiological_validation', digest.hexdigest()[:20])
 
     checkpoints = output / "checkpoints"
     parameters = output / "parameters"

@@ -27,30 +27,23 @@ from reproducibility.provenance import run
 R = Path("results")
 
 DEV = R / (
-    "g4f_diagnostic_screen_v1/"
-    "20261227_171409_710097/features/cohort.npz"
+    'diagnostic_geometry_screen/features/cohort.npz'
 )
 
 CACHE = R / (
-    "ac15_hierarchical_v1/"
-    "514dfbf2741ce8cd41a8/beat_features.npz"
+    'physiological_transformer/beat_features.npz'
 )
 
 SSL = R / (
-    "ssl_morphology_v1/"
-    "d87089eb724fc6f9569a/C_ssl_ensemble.npz"
+    'self_supervised_learning/C_ssl_ensemble.npz'
 )
 
 ROOT = R / "h6_hyp_v1"
 
-ORIGINAL = R / (
-    "ua3_regional_residual_v1/"
-    "20261227_174510_957606/original_40.npy"
-)
+ORIGINAL = R / 'regional_residuals/original_40.npy'
 
 SCREEN = R / (
-    "u3_cross_lead_distillation_v1/"
-    "20261227_180344_889596/fold8_predictions.npz"
+    'cross_lead_distillation/fold8_predictions.npz'
 )
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
@@ -1248,9 +1241,9 @@ def main():
         ).is_file()
     ]
 
-    out = ROOT/datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    out = Path("results/hypertrophy_subtype_supervision")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
 
     command = [
         sys.executable,

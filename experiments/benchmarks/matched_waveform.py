@@ -30,8 +30,7 @@ from experiments.commercial import train_multilabel_tcg as ml
 DATA = Path("ptb-xl/1.0.3")
 
 REFERENCE = Path(
-    "results/matched_multilabel_v1/"
-    "5447dcf584a2d1c821ac"
+    'results/matched_diagnostic_benchmark'
 )
 
 ROOT = Path("results/matched_waveform_v1")
@@ -921,9 +920,10 @@ def main():
 
     start = perf_counter()
 
-    output = ROOT / fingerprint(
+    from experiments.output_directory import output_directory
+    output = output_directory('matched_waveform_benchmark', fingerprint(
         cohort, folds, targets, eligible
-    )
+    ))
 
     output.mkdir(parents=True, exist_ok=True)
 

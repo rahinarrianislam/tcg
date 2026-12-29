@@ -8,7 +8,7 @@ import neurokit2 as nk
 from experiments.explainability import ludb_physiology as old
 
 RUN = Path(
-    "results/ludb_physiology_v1/af1221c0d3999b0d5ca6"
+    'results/physiological_validation'
 )
 E2A = Path("results/ludb_e2a_quantiles_v1")
 OUT = Path("results/ludb_e2c_dwt_v1")

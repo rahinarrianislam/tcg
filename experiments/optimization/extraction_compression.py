@@ -905,7 +905,8 @@ def run():
         ).encode()
     ).hexdigest()[:20]
 
-    output = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('extraction_efficiency', fingerprint)
     output.mkdir(parents=True, exist_ok=True)
 
     print(f"\nOutput: {output}")

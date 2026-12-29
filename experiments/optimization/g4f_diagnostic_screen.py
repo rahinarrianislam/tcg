@@ -19,7 +19,7 @@ g, a = e.g, e.a
 
 ROOT = Path("results/g4f_diagnostic_screen_v1")
 CONFIRM = Path(
-    "results/g4e_observable_confirmation_v1/20261227_170553_633626"
+    'results/observable_confirmation'
 )
 AUDIT = Path(
     "results/diagnostic_label_audit/recording_label_audit.csv"
@@ -228,6 +228,7 @@ def batch(features, offsets, idx, dim, torch, device):
     lengths = offsets[idx+1]-offsets[idx]
     t = int(lengths.max())
 
+    # Pad beats to the batch maximum and features to a shared width
     x = np.zeros((len(idx), t, 12, 64), np.float32)
 
     for j, i in enumerate(idx):
@@ -235,6 +236,7 @@ def batch(features, offsets, idx, dim, torch, device):
             offsets[i]:offsets[i+1], :, :dim
         ]
 
+    # Mark real beats using each ECG's length
     valid = np.arange(t)[None, :] < lengths[:, None]
 
     return (
@@ -408,6 +410,7 @@ def train(
                 logits, labels, reduction="none"
             )
 
+            # Exclude ineligible diagnoses from the training loss
             num = (loss*mask).sum()
             count = mask.sum()
 
@@ -510,6 +513,7 @@ def rank_scores(y, eligible, p, weights):
         target, score = target[order], score[order]
         w = weights[:, keep][:, order]
 
+        # Group tied scores before accumulating weighted class counts
         starts = np.r_[
             0, np.flatnonzero(score[1:] != score[:-1])+1
         ]
@@ -732,10 +736,34 @@ def launch():
         default="all",
     )
     parser.add_argument("--cache", type=Path)
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=Path(
+            "results/reproduction/diagnostic_geometry_screen"
+        ),
+    )
 
     args = parser.parse_args()
 
-    out = ROOT/datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = args.out
+
+    if out.is_symlink():
+        raise ValueError(f"Historical output alias: {out}")
+
+    stages = {
+        "all": ("features", "screen"),
+        "prepare": ("features",),
+        "screen": ("screen",),
+    }
+
+    for stage in stages[args.stage]:
+        target = out / stage
+
+        if target.exists() or target.is_symlink():
+            raise FileExistsError(target)
+
+    out.mkdir(parents=True, exist_ok=True)
 
     common = [
         e.SOURCE/"bases.npz",

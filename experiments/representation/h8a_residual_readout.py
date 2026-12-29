@@ -21,10 +21,10 @@ ARMS = {
 }
 
 REG, SUB, OP = .01, .15, .10
-H7C = Path("results/h7c_transfer_v1/20261227_200949_575538")
+H7C = Path('results/hypertrophy_transfer')
 
 from experiments.representation.h8a_solver import basis as covariance_basis, fit as optimize_head
-REUSE = Path('results/h8a_residual_readout_v1/20261227_201916_878788/embeddings_42.npz')
+REUSE = Path('results/residual_readout_embeddings/embeddings_42.npz')
 
 
 def logit(p):
@@ -381,10 +381,9 @@ if __name__=="__main__":
         worker(Path(sys.argv[1]))
 
     else:
-        out = (
-            Path("results/h8a_residual_readout_v1")
-            /datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-        )
+        out = Path("results/residual_readout")
+        if out.exists() or out.is_symlink():
+            raise FileExistsError(f"Results already exist: {out}")
 
         inputs = [
             a.A,b.SOURCE,u.COHORT,u.SOURCE,

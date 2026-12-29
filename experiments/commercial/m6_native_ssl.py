@@ -20,11 +20,11 @@ from reproducibility.provenance import run
 
 R = Path("results")
 
-SSL = R/"ssl_morphology_v1/d87089eb724fc6f9569a/C_ssl_ensemble.npz"
+SSL = R/'self_supervised_learning/C_ssl_ensemble.npz'
 
-M4 = R/"m4_native_ge_v1/20261226_191717_746520"
+M4 = R/'native_ge_comparison'
 
-M5 = R/"m5_ssl_comparison_v1/20261227_023315_178402"
+M5 = R/'ssl_clinical_benchmark'
 
 LABELS = R/"diagnostic_label_audit/recording_label_audit.csv"
 
@@ -602,9 +602,7 @@ if __name__=="__main__":
 
     else:
 
-        out = R/"m6_native_ssl_v1"/datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/native_ssl_comparison")
 
         inputs = [
             SSL,m4.AUDIT,LABELS,DOC,

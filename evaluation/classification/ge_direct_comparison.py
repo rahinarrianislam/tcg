@@ -21,7 +21,7 @@ from sklearn.metrics import (
 
 
 M1 = Path(
-    "results/matched_multilabel_v1/5447dcf584a2d1c821ac"
+    'results/matched_diagnostic_benchmark'
 )
 
 GE_FILE = Path(
@@ -32,10 +32,7 @@ METADATA = Path(
     "ptb-xl/1.0.3/ptbxl_database.csv"
 )
 
-OUTPUT = (
-    Path("results/ge_direct_comparison_v1")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUTPUT = Path("results/reproduction/ge_direct_comparison")
 
 CLASSES = (
     "CD",
@@ -587,10 +584,7 @@ def bootstrap(y, patients, predictions, rule):
 def main():
     started = perf_counter()
 
-    OUTPUT.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
+    OUTPUT.mkdir(parents=True, exist_ok=False)
 
     print("=== M5A DIRECT GE 12SL COMPARISON ===")
 

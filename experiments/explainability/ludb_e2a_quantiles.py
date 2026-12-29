@@ -7,7 +7,7 @@ import pandas as pd
 from experiments.explainability import ludb_physiology as old
 
 RUN = Path(
-    "results/ludb_physiology_v1/af1221c0d3999b0d5ca6"
+    'results/physiological_validation'
 )
 OUT = Path("results/ludb_e2a_quantiles_v1")
 

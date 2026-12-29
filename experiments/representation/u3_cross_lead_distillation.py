@@ -22,8 +22,7 @@ g = ua3.g
 ROOT = Path("results/u3_cross_lead_distillation_v1")
 
 SOURCE = Path(
-    "results/ua3_regional_residual_v1/"
-    "20261227_174510_957606/original_40.npy"
+    'results/regional_residuals/original_40.npy'
 )
 
 COHORT = ua3.G4 / "cohort.npz"
@@ -57,6 +56,7 @@ class Adapter(nn.Module):
             nn.Linear(ac.WIDTH, ac.WIDTH),
         ).to(DEVICE)
 
+        # Start with a zero residual so the adapter initially preserves predictions
         nn.init.zeros_(self.adapter[-1].weight)
         nn.init.zeros_(self.adapter[-1].bias)
 
@@ -78,10 +78,12 @@ class Adapter(nn.Module):
             12, device=x.device, dtype=x.dtype
         )
 
+        # Identify each observed lead with its own one-hot vector
         identity = eye.index_select(
             0, k
         )[None, None].expand(b, t, l, 12)
 
+        # Broadcast the same lead availability mask to every beat and lead
         available = eye.index_select(
             0, k
         ).sum(0).view(
@@ -99,8 +101,10 @@ class Adapter(nn.Module):
             torch.where(mask, z, 0.)
         )
 
+        # Suppress adapter bias on padded beats
         delta = torch.where(mask, delta, 0.)
 
+        # Add the residual at the physiology encoder output for this forward pass
         hook = self.base.physiology_encoder.register_forward_hook(
             lambda m, a, h: h + delta
         )
@@ -218,6 +222,7 @@ def teacher_logits(model, x, offsets, train):
             x, offsets, idx
         )
 
+        # Store full-lead teacher logits at the original training indices
         target[idx] = model(
             z, valid, u2.ALL
         )[0].cpu().numpy()
@@ -284,6 +289,7 @@ def train_model(
             SEED+ep*1000
         )
 
+        # Sample lead sets independently of the batch shuffle
         lead_rng = np.random.default_rng(
             SEED+ep*2000
         )
@@ -315,6 +321,7 @@ def train_model(
                 z, v, PARTIAL[j]
             )
 
+            # Convert teacher logits to class probabilities at the distillation temperature
             soft = (
                 torch.from_numpy(teacher[idx])
                 .to(DEVICE)
@@ -330,6 +337,7 @@ def train_model(
                 ) * mask
             ).sum()/den
 
+            # Scale by temperature squared to compensate for smaller gradients
             kd = (
                 F.binary_cross_entropy_with_logits(
                     logits/TEMP, soft, reduction="none"
@@ -515,9 +523,9 @@ def main():
 
     if args.out is None:
 
-        out = ROOT/datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/cross_lead_distillation")
+        if out.exists() or out.is_symlink():
+            raise FileExistsError(f"Results already exist: {out}")
 
         status = run(
             Path.cwd(),

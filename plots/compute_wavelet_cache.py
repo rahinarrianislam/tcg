@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pywt
 
-root = Path("results/information_preservation_v1/2d8c91ef16f627f85fb7")
+root = Path('results/information_preservation')
 cache = root / "wavelet_preservation.npz"
 checkpoint = root / "wavelet_checkpoint.npz"
 

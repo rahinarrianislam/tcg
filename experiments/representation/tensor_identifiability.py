@@ -845,7 +845,8 @@ def main():
     for ecg_id in cohort.ecg_id.astype(int):
         digest.update(archives[ecg_id].read_bytes())
 
-    out = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('tensor_identifiability', digest.hexdigest()[:20])
     checkpoints = out / "checkpoints"
 
     checkpoints.mkdir(parents=True, exist_ok=True)

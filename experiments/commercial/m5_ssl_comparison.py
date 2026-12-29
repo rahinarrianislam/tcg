@@ -11,7 +11,7 @@ import pandas as pd
 from experiments.commercial import m3_paired as m
 from experiments.commercial import train_multilabel_tcg as ml
 
-SSL = Path("results/ssl_morphology_v1/d87089eb724fc6f9569a")
+SSL = Path('results/self_supervised_learning')
 ROOT = Path("results/m5_ssl_comparison_v1")
 
 JOBS = [
@@ -83,7 +83,7 @@ def main():
     lock = (ROOT / ".lock").open("a")
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
-    out = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/ssl_clinical_benchmark")
     out.mkdir()
 
     print("=== M5 SELF-SUPERVISED CLINICAL BENCHMARK ===")

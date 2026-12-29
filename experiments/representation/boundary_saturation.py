@@ -12,10 +12,7 @@ import pandas as pd
 MANIFEST = Path("results/commercial/matched_cohort.csv")
 FITTER = Path("preprocessing/10cdfmodel.py")
 
-OUTPUT = (
-    Path("results/boundary_saturation")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUTPUT = Path("results/boundary_saturation_analysis")
 
 LEADS = ("II", "V1", "V5")
 

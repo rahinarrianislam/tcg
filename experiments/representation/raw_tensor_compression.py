@@ -22,7 +22,7 @@ from experiments.explainability import x3_combined as x3
 
 
 SOURCE = Path(
-    "results/ac15_hierarchical_v1/514dfbf2741ce8cd41a8"
+    'results/physiological_transformer'
 )
 
 ROOT = Path("results/raw_tensor_compression_v1")
@@ -292,9 +292,9 @@ def main():
         fcntl.LOCK_EX | fcntl.LOCK_NB,
     )
 
-    out = ROOT / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    out = Path("results/raw_tensor_compression")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
 
     out.mkdir()
 

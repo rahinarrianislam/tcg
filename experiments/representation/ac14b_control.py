@@ -14,7 +14,7 @@ from experiments.commercial import train_multilabel_tcg as ml
 
 
 SOURCE = Path(
-    "results/ac14_geometry_v1/ef1b13546211451d9f05"
+    'results/lead_geometry_transformer'
 )
 
 OUT = Path("results/ac14b_control_v1")

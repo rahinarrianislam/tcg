@@ -1212,7 +1212,8 @@ def main():
 
     data = prepare_data()
 
-    output = ROOT / data["fingerprint"]
+    from experiments.output_directory import output_directory
+    output = output_directory('analytical_transformer', data["fingerprint"])
 
     for directory in (
         "checkpoints",

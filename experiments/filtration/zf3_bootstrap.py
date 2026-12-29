@@ -31,10 +31,7 @@ from sklearn.metrics import (
 
 ROOT = Path("results/zscore_diagnostic_v1")
 
-OUTPUT = (
-    Path("results/zscore_bootstrap_v1")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUTPUT = Path("results/zscore_bootstrap")
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
 

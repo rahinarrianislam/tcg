@@ -18,8 +18,7 @@ from reproducibility.provenance import run, inventory
 ROOT = Path("results/u4c_dual_confirmation_v1")
 
 SCREEN = Path(
-    "results/u4b_transformer_only_v1/"
-    "20261228_140120_374193"
+    'results/dual_transformer_screening'
 )
 
 SCREEN_MANIFEST = Path(
@@ -41,49 +40,17 @@ CLASSES = b.CLASSES
 
 
 def verify_screen():
-    record = json.loads(
-        SCREEN_MANIFEST.read_text()
-    )
+    from reproduce.historical_artifacts import verify_artifacts
 
-    assert record["status"] == "completed"
-    assert record["exit_code"] == 0
-
-    current = inventory(
-        [SCREEN], Path.cwd()
-    )
-
-    assert current == record["outputs_after"]
-
-    source = Path(b.__file__).resolve().relative_to(
-        Path.cwd()
-    )
-
-    current = inventory(
-        [source], Path.cwd()
-    )
-
-    assert current[str(source)] == (
-        record["source_after"][str(source)]
-    )
-
-    protocol = Path(
-        "docs/experiments/U4B-transformer-only.md"
-    )
-
-    current = inventory(
-        [protocol], Path.cwd()
-    )
-
-    assert current[str(protocol)] == (
-        record["inputs_before"][str(protocol)]
-    )
-
-    print(
-        "PASS | U4-B source, protocol and output hashes"
+    verify_artifacts(
+        SCREEN_MANIFEST,
+        SCREEN,
+        "docs/experiments/U4B-transformer-only.md",
     )
 
 
 def reuse_screen(ids, patients, y, eligible):
+    # Check row order, targets and class order before reusing seed 42
     with np.load(
         SCREEN / "predictions.npz",
         allow_pickle=False,
@@ -143,6 +110,7 @@ def train_seed(seed, ids, development,
             np.int64, copy=False
         )
 
+    # Extract SSL and AC15 embeddings for the same seed and ECG order
     model = b.u2.load_frozen(seed)
 
     s, base = b.embeddings(
@@ -168,6 +136,7 @@ def train_seed(seed, ids, development,
     if b.DEVICE.type == "mps":
         torch.mps.empty_cache()
 
+    # Average probabilities for equal fusion so each encoder has equal weight
     p_ssl = b.sigmoid(base[stop])
     p_ac15 = b.sigmoid(auxiliary[stop])
 
@@ -177,12 +146,14 @@ def train_seed(seed, ids, development,
         "equal_fusion": (p_ssl + p_ac15) / 2,
     }
 
+    # Feed SSL to both branches to control for the extra fusion parameters
     pred["self_fusion"], n1 = b.fit(
         "self_fusion", s, s, base,
         y, eligible, train, stop,
         destination,
     )
 
+    # Replace only the second input with AC15 and keep the SSL baseline
     pred["dual"], n2 = b.fit(
         "dual", s, a, base,
         y, eligible, train, stop,
@@ -220,6 +191,7 @@ def metric_frame(name, seed, y, eligible, p):
 
     brier = []
 
+    # Compute each Brier score on the ECGs eligible for that class
     for k in range(5):
         keep = eligible[:, k]
 
@@ -239,6 +211,7 @@ def balanced_mixtures(archive, y, eligible, out):
 
     rows = []
 
+    # Choose one encoder per seed for all 20 splits of two versus three
     for n_ssl in (2, 3):
         for selected in combinations(
             range(len(SEEDS)), n_ssl
@@ -324,6 +297,7 @@ def worker(out):
     ids = cohort.ecg_id.to_numpy()
     patient = cohort.patient_id.to_numpy()
 
+    # Index folds 1–7 and fold 8 relative to the development subset
     development = np.flatnonzero(folds <= 8)
 
     train = np.flatnonzero(
@@ -338,6 +312,7 @@ def worker(out):
         len(train), len(stop)
     ) == (14953, 2129)
 
+    # Keep all ECGs from each patient on the same side of the split
     assert not np.intersect1d(
         patient[development][train],
         patient[development][stop],
@@ -347,6 +322,7 @@ def worker(out):
 
     eligible = eligible[development].astype(bool)
 
+    # Use zero placeholders for masked labels and retain the eligibility mask
     y = np.where(
         eligible, y, 0
     ).astype(np.float32)
@@ -392,11 +368,13 @@ def worker(out):
                 pred[name],
             ))
 
+    # [n_seeds x n_recordings x n_classes] per model
     archive = {
         name: np.stack(values)
         for name, values in archive.items()
     }
 
+    # Average probabilities across seeds before scoring the ensemble
     ensemble = {
         name: values.mean(axis=0)
         for name, values in archive.items()
@@ -425,6 +403,7 @@ def worker(out):
         out / "fold8_scores.csv", index=False
     )
 
+    # Store the patient IDs needed to resample repeated ECGs together
     np.savez_compressed(
         out / "ensemble_predictions.npz",
         ecg_id=dev_ids,
@@ -469,6 +448,7 @@ def worker(out):
 
     print("Running 10,000 patient bootstrap draws")
 
+    # Use the same patient draws for all 12 paired contrasts
     b.DRAWS = 10000
 
     b.statistics(
@@ -492,9 +472,12 @@ def main():
         worker(args.out)
         return
 
-    out = ROOT / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    out = Path("results/dual_transformer")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(
+            f"Results already exist: {out}. "
+            "Use --out with a new descriptive path."
+        )
 
     inputs = [
         SCREEN,

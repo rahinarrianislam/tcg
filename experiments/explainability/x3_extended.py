@@ -17,7 +17,7 @@ from experiments.explainability import x3_combined as x
 
 
 SOURCE = Path(
-    "results/x3_combined_v1/d01ac9244dd1a7e43914"
+    'results/combined_attention_analysis'
 )
 
 BASE = Path("results/x3_extended_v1")
@@ -36,7 +36,7 @@ digest = hashlib.sha256(Path(__file__).read_bytes())
 digest.update(Path(x.__file__).read_bytes())
 digest.update(str(SOURCE).encode())
 
-OUT = BASE / digest.hexdigest()[:20]
+OUT = Path("results/reproduction/extended_explainability")
 CHECK = OUT / "checkpoints"
 
 
@@ -815,9 +815,11 @@ def localization():
 def main():
     started = time.perf_counter()
 
+    from experiments.output_directory import output_directory
+    output_directory("extended_explainability", digest.hexdigest()[:20])
     CHECK.mkdir(parents=True, exist_ok=True)
 
-    lock = (BASE / ".lock").open("a")
+    lock = (OUT / ".lock").open("a")
 
     fcntl.flock(
         lock.fileno(),

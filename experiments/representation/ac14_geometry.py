@@ -48,6 +48,7 @@ def perturb(x, rng, cap):
     # Perturb one waveform pair per lead-beat.
     i, j = np.indices(x.shape[:2])
 
+    # Sample one of the five waveform groups
     group = rng.integers(5, size=i.shape)
 
     a = x[i, j, 2 * group]
@@ -70,6 +71,7 @@ def perturb(x, rng, cap):
         )
     )
 
+    # Available amplitude displacement within fitted bounds
     upward = hi - np.maximum(
         a[..., 0], b[..., 0]
     )
@@ -95,6 +97,7 @@ def perturb(x, rng, cap):
         np.maximum(room, 0),
     )
 
+    # Select a feasible perturbation direction
     positive = np.where(
         np.minimum(upward, downward) >= magnitude,
         rng.random(group.shape) < 0.5,
@@ -107,9 +110,11 @@ def perturb(x, rng, cap):
 
     y = x.copy()
 
+    # Apply a shared amplitude displacement to the component pair
     y[i, j, 2 * group, 0] += delta
     y[i, j, 2 * group + 1, 0] += delta
 
+    # Predicted waveform RMS distortion in microvolts
     distortion = magnitude * sensitivity
 
     if distortion.max() > cap + 1e-7:
@@ -332,6 +337,7 @@ def standardize(clean, perturbed, development):
         axis=0, dtype=np.float64
     )
 
+    # Avoid division by near-zero feature variance
     scale = np.where(scale < 1e-8, 1.0, scale)
 
     def transform(x):
@@ -340,6 +346,7 @@ def standardize(clean, perturbed, development):
             -10, 10,
         ).astype(np.float32)
 
+    # Apply identical normalization to all perturbation budgets
     for k in range(len(CAPS)):
         perturbed[k] = transform(perturbed[k])
 
@@ -353,9 +360,11 @@ def consistency_loss(model, clean, modified, distances, geometry):
     p = model(clean)[0].sigmoid()
     q = model(modified)[0].sigmoid()
 
+    # Recording-level diagnostic probability discrepancy
     difference = (p - q).square().mean(dim=1)
 
     if geometry:
+        # Gaussian weighting by waveform distortion
         weights = torch.exp(
             -0.5 * (distances / TAU).square()
         )
@@ -365,6 +374,7 @@ def consistency_loss(model, clean, modified, distances, geometry):
         ).sum() / weights.sum().clamp_min(1e-8)
 
     else:
+        # Unweighted consistency control
         loss = difference.mean()
 
     model.train()
@@ -466,6 +476,7 @@ def train(
     for epoch in range(1, EPOCHS + 1):
         model.train()
 
+        # Shuffle the training cohort for each epoch
         permutation = order_rng.permutation(train_idx)
 
         total_bce = 0.0
@@ -716,7 +727,8 @@ def main():
             f"{ecg_id}:{stat.st_size}:{stat.st_mtime_ns}".encode()
         )
 
-    output = BASE / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    output = output_directory('lead_geometry_transformer', digest.hexdigest()[:20])
     output.mkdir(exist_ok=True)
 
     print("Output:", output)

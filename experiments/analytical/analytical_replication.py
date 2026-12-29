@@ -911,7 +911,8 @@ def main():
         + dataset["digest"].encode()
     ).hexdigest()[:20]
 
-    output = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('analytical_replication', fingerprint)
     checkpoints = output / "checkpoints"
 
     checkpoints.mkdir(

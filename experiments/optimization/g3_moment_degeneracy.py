@@ -76,6 +76,7 @@ def test(x, j):
     w = u.copy()
     rhs = 2 * u**3 + d * d * u / 2
 
+    # Use Newton updates to recover the transformed asymmetry
     for _ in range(12):
         residual = 2 * w**3 + a * a * w / 2 - rhs
         derivative = 6 * w * w + a * a / 2
@@ -102,6 +103,7 @@ def test(x, j):
         + shift * (w + u)
     )
 
+    # Recover the two component variances before converting to spreads
     positive_variance = b - a * w
     negative_variance = b + a * w
 
@@ -150,6 +152,7 @@ def test(x, j):
             f"Original {WAVES[j]} parameters outside bounds."
         )
 
+    # Require positive variances and feasible parameters for both transformations
     ok = (
         valid
         & (positive_variance > 0)
@@ -160,6 +163,7 @@ def test(x, j):
 
     def decode(q):
         P, N, M, A, S, B = q.T[:, :, None]
+        # Use the complementary Gaussian CDF for repolarization
         direction = -1 if j == 4 else 1
 
         return 1000 * (
@@ -503,7 +507,8 @@ def main():
             f"{i}:{stat.st_size}:{stat.st_mtime_ns}\n".encode()
         )
 
-    out = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('moment_degeneracy', digest.hexdigest()[:20])
     out.mkdir(parents=True, exist_ok=True)
 
     print("PASS | All development archives located")

@@ -39,12 +39,9 @@ from experiments.commercial.train_multilabel_tcg import (
 )
 
 
-SOURCE = Path("results/geometry_v1/b276069d8419961c1845")
+SOURCE = Path('results/decoder_geometry')
 
-OUTPUT = (
-    Path("results/invariant_inference_v1")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUTPUT = Path("results/invariant_inference")
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
 MODELS = ("control", "AC8", "AC9")

@@ -226,7 +226,7 @@ def main():
     lock = (ROOT / ".lock").open("a")
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
-    out = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/wearable_device_benchmark")
     out.mkdir()
 
     files = inventory()

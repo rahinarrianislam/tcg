@@ -21,7 +21,7 @@ from experiments.commercial.train_multilabel_tcg import (
 )
 
 ROOT = Path(
-    "results/geometry_v1/b276069d8419961c1845"
+    'results/decoder_geometry'
 )
 
 OUT = Path("results/ac11_exact_symmetry")

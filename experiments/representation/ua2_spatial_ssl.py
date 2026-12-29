@@ -406,7 +406,8 @@ def main():
             (u2.SOURCE/f"C_ssl_seed{seed}.pt").read_bytes()
         )
 
-    out=ROOT/digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('spatial_self_supervision', digest.hexdigest()[:20])
 
     out.mkdir(exist_ok=True)
 

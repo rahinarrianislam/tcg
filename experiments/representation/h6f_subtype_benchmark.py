@@ -26,20 +26,17 @@ AUDIT = (
 )
 
 H6 = (
-    R / "h6_hyp_v1"
-    / "20261227_194005_558047"
+    R / 'hypertrophy_subtype_supervision'
 )
 
 REFERENCE = H6 / "all12_predictions.npz"
 
 M = (
-    R / "matched_multilabel_v1"
-    / "5447dcf584a2d1c821ac"
+    R / 'matched_diagnostic_benchmark'
 )
 
 W = (
-    R / "matched_waveform_v1"
-    / "38480abf8eef3854dfbd"
+    R / 'matched_waveform_benchmark'
 )
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
@@ -362,9 +359,9 @@ def main():
         experiment(Path(sys.argv[1]))
         return
 
-    out = ROOT/datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    out = Path("results/hypertrophy_subtype_benchmark")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
 
     inputs = [
         AUDIT,

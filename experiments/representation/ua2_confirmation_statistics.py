@@ -15,8 +15,7 @@ SEED = 20261227
 BATCH = 64
 
 SOURCE = Path(
-    "results/ua2_spatial_ssl_v1/"
-    "fb730ca3481a6a5554ae"
+    'results/spatial_self_supervision'
 )
 
 OUT = Path("results/ua2_confirmation_statistics_v1")

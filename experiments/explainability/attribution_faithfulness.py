@@ -14,7 +14,7 @@ from experiments.commercial import train_multilabel_tcg as ml
 
 
 ROOT = Path("results/attribution_faithfulness_v1")
-SOURCE = Path("results/multilabel_tcg_v1/fde6526b2f1c287abd14")
+SOURCE = Path('results/multilabel_tcg')
 OUT = ROOT / "x2_reference_v1"
 
 LEADS = ("II", "V1", "V5")

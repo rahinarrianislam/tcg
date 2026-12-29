@@ -1,0 +1,21 @@
+{
+  "generated_at_utc": "20261228T210820_083988Z",
+  "git_revision": "dcb2e4e7c5a03f6e3ed59bf29239efa8fee0c86b",
+  "historical_modules": 130,
+  "current_modules": 168,
+  "inventory_status": {
+    "historical_hash_match": 130,
+    "new_since_manifest": 38
+  },
+  "syntax_status": {
+    "pass": 168
+  },
+  "missing_historical_modules": [],
+  "partition_reference_modules": 115,
+  "historical_completion_records": 74,
+  "provenance_status": {
+    "completed": 45,
+    "failed": 2
+  },
+  "scientific_validation": "not_assessed"
+}

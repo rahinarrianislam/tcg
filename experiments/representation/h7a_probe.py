@@ -29,9 +29,7 @@ A = R / (
 )
 
 REF = R / (
-    "u3_confirmation_v1/"
-    "20261227_192026_521245/"
-    "train/fold8_predictions.npz"
+    'cross_lead_confirmation/train/fold8_predictions.npz'
 )
 
 SEEDS = tuple(range(42, 47))
@@ -390,12 +388,9 @@ if __name__ == "__main__":
         worker(Path(sys.argv[1]))
 
     else:
-        out = (
-            R/"h7a_probe_v1"
-            / datetime.now().strftime(
-                "%Y%m%d_%H%M%S_%f"
-            )
-        )
+        out = Path("results/hypertrophy_representation_probe")
+        if out.exists() or out.is_symlink():
+            raise FileExistsError(f"Results already exist: {out}")
 
         inputs = [
             A,

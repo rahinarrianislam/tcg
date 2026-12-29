@@ -17,10 +17,7 @@ ROOT = (
     / "tcg-data/physionet/scientisst-move-biosignals"
 )
 
-OUT = (
-    Path("results/scientisst_emg_v2")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUT = Path("results/scientisst_emg")
 
 FS = 500
 WINDOW = 2500

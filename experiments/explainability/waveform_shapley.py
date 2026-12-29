@@ -15,8 +15,7 @@ from sklearn.metrics import (
 
 
 ROOT = Path(
-    "results/representation_multilabel_v1/"
-    "44094890d0e4c99dae60"
+    'results/representation_multilabel'
 )
 
 OUTPUT = Path("results/waveform_shapley_v1")

@@ -18,10 +18,10 @@ from sklearn.metrics import (
 C = "CD HYP MI NORM STTC".split()
 
 R = Path("results")
-M = R / "matched_multilabel_v1/5447dcf584a2d1c821ac"
-W = R / "matched_waveform_v1/38480abf8eef3854dfbd"
+M = R / 'matched_diagnostic_benchmark'
+W = R / 'matched_waveform_benchmark'
 H = R / "hyp_lead_comparison_v1"
-A = R / "ac15_hierarchical_v1/514dfbf2741ce8cd41a8"
+A = R / 'physiological_transformer'
 
 JOBS = [
     (H, "H_invariant_12"),
@@ -382,7 +382,8 @@ def main():
     for a in (ids, pid, y, mask, p):
         digest.update(a.tobytes())
 
-    out = R / "m3_paired" / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('paired_commercial_statistics', digest.hexdigest()[:20])
     out.mkdir(parents=True, exist_ok=True)
 
     print("Output:", out)

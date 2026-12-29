@@ -66,6 +66,7 @@ def prepare(ecg_id, metadata):
         axis=0,
     )
 
+    # Suppress 50 Hz interference before bandpass filtering
     b, a = iirnotch(50.0, 30.0, target)
     signal = filtfilt(b, a, signal, axis=0)
 
@@ -90,6 +91,7 @@ def prepare(ecg_id, metadata):
 
         peaks = np.asarray(peaks, dtype=int)
 
+        # Keep only peaks with a complete fitting window on both sides
         peaks = peaks[
             (peaks >= e.fit.PRE)
             & (peaks + e.fit.POST <= len(signal))
@@ -115,6 +117,7 @@ def attempt(beat, mode):
     try:
         _, result = e.timed_fit(beat, mode)
 
+        # Reject nonfinite outputs even when the solver reports convergence
         valid = (
             bool(result["converged"])
             and np.isfinite(result["params"]).all()
@@ -164,6 +167,7 @@ def extract(ecg_id, metadata, mode, directory):
                 fallback[k, j] = True
                 reasons[k, j] = reason
 
+                # Retry only the failed lead and beat with the baseline solver
                 result, second_reason = attempt(
                     beat, "base"
                 )
@@ -176,6 +180,7 @@ def extract(ecg_id, metadata, mode, directory):
 
             if result is not None:
                 parameters[k, j] = result["params"]
+                # Convert the fitted voltage error from mV to µV
                 rmse[k, j] = result["rmse_mV"] * 1000
                 converged[k, j] = True
 
@@ -246,7 +251,8 @@ def main():
         + Path(e.model.__file__).read_bytes()
     ).hexdigest()[:20]
 
-    output = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('full_extraction_timing', fingerprint)
     output.mkdir(exist_ok=True)
 
     print("=== A4 FULL EXTRACTION TIMING ===")

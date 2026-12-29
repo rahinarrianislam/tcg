@@ -14,13 +14,12 @@ from reproducibility.provenance import run
 g, a, e = f.g, f.a, f.e
 
 SCREEN = Path(
-    "results/g4f_diagnostic_screen_v1/20261227_171409_710097/screen"
+    'results/diagnostic_geometry_screen/screen'
 )
 CACHE = SCREEN.parent/"features"
 
 REFERENCE = Path(
-    "results/ssl_morphology_v1/"
-    "d87089eb724fc6f9569a/C_ssl_ensemble.npz"
+    'results/self_supervised_learning/C_ssl_ensemble.npz'
 )
 
 ROOT = Path("results/g4f2_regional_confirmation_v1")
@@ -124,6 +123,7 @@ def predict(
 def report(out, ids, patients, y, eligible, pred, fold):
     assert pred.shape == (2, 5, len(ids), 5)
 
+    # Average seed probabilities separately for each representation
     ensemble = pred.mean(axis=1)
     rows = []
 
@@ -360,6 +360,7 @@ def prepare9(out, ids):
 
 
 def statistics(y, eligible, patients, ensemble, out):
+    # Map repeated ECGs to a shared patient bootstrap weight
     _, inverse = np.unique(patients, return_inverse=True)
     n = inverse.max()+1
 
@@ -408,6 +409,7 @@ def statistics(y, eligible, patients, ensemble, out):
     se = draws.std(0, ddof=1)
     active = se > 1e-12
 
+    # Use the largest standardized deviation per draw for simultaneous intervals
     critical = np.quantile(
         abs(
             (draws[:, active]-point[active])/se[active]
@@ -502,11 +504,37 @@ def evaluate(trained, out):
 def launch():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trained", type=Path)
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=Path(
+            "results/reproduction/regional_geometry_confirmation"
+        ),
+    )
     args = parser.parse_args()
 
-    root = ROOT/datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
+    root = args.out
+
+    if root.is_symlink():
+        raise ValueError(f"Historical output alias: {root}")
+
+    stages = (
+        ("train", "validation")
+        if args.trained is None
+        else ("validation",)
     )
+
+    for stage in stages:
+        target = root / stage
+
+        if target.exists() or target.is_symlink():
+            raise FileExistsError(target)
+
+    if args.trained is not None:
+        if not args.trained.is_dir():
+            raise FileNotFoundError(args.trained)
+
+    root.mkdir(parents=True, exist_ok=True)
 
     trained = args.trained
 

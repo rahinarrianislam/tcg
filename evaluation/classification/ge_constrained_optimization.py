@@ -22,8 +22,7 @@ from experiments.commercial import train_multilabel_tcg as ml
 
 
 SOURCE = Path(
-    "results/representation_multilabel_v1/"
-    "44094890d0e4c99dae60/predictions"
+    'results/representation_multilabel/predictions'
 )
 
 GE_FILE = Path(
@@ -695,7 +694,8 @@ def run():
         ).encode()
     ).hexdigest()[:20]
 
-    output = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('ge_constrained_optimization', fingerprint)
     output.mkdir(parents=True, exist_ok=True)
 
     if (output / "DONE.txt").exists():

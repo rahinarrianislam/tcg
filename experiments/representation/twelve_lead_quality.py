@@ -17,10 +17,7 @@ from experiments.commercial.train_multilabel_tcg import (
 ROOT = Path("results/hyp_twelve_lead_v1")
 SOURCE = ROOT / "tensors"
 
-OUTPUT = (
-    Path("results/twelve_lead_quality_v1")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUTPUT = Path("results/twelve_lead_quality")
 
 LEADS = (
     "I", "II", "III", "aVR", "aVL", "aVF",

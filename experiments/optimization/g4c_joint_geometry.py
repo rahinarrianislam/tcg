@@ -12,8 +12,7 @@ from experiments.optimization import g4b_cross_wave_confirmation as b
 from reproducibility.provenance import run
 
 REFERENCE = Path(
-    "results/g4b_cross_wave_confirmation_v1/"
-    "20261227_163836_748626/counts.npz"
+    'results/cross_wave_confirmation/counts.npz'
 )
 ROOT = Path("results/g4c_joint_geometry_v1")
 N = 128
@@ -70,6 +69,7 @@ def geometry(x, j):
     mat = jacobian(x, j)*SCALE/np.sqrt(len(a.g.T))
     u, s, vh = np.linalg.svd(mat, full_matrices=False)
 
+    # Apply absolute and relative cutoffs before inverting singular values
     active = s > np.maximum(1e-8, 1e-6*s[:, :1])
     inv = np.divide(
         1., s, out=np.zeros_like(s), where=active
@@ -82,6 +82,7 @@ def optimal(left, right):
     u, si, v = left
     q, ti, w = right
 
+    # Find the most closely aligned directions in the two tangent spaces
     l, corr, rh = np.linalg.svd(
         u.transpose(0, 2, 1) @ q,
         full_matrices=False,
@@ -90,6 +91,7 @@ def optimal(left, right):
     di = 5*SCALE*np.einsum(
         "nji,nj->ni", v, si*l[:, :, 0]
     )
+    # Reverse the second direction so the waveform changes cancel locally
     dj = -5*SCALE*np.einsum(
         "nji,nj->ni", w, ti*rh[:, 0, :]
     )
@@ -109,6 +111,7 @@ def finite(x, j, direction):
     assert (x <= upper+1e-9).all()
 
     d = direction[:, None, :]
+    # Measure each coordinate's distance to the bound it approaches
     room = np.where(d > 0, upper-x, x-lower)
     limit = np.divide(
         room, abs(d),
@@ -128,6 +131,7 @@ def finite(x, j, direction):
     xx, dd, bb = x[ix], d[ix], base[ix]
 
     for _ in range(20):
+        # Bisect the step size to target a 5 µV RMS waveform change
         mid = (low+high)/2
         rms = a.rms(
             decode(xx+mid[:, None, None]*dd, j)-bb
@@ -395,9 +399,7 @@ if __name__ == "__main__":
         )
     else:
         ids, _ = select()
-        out = ROOT/datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/joint_geometry")
 
         record = run(
             root=Path.cwd(),

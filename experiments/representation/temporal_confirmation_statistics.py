@@ -13,11 +13,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 RUNS = {
     "UA1": (
-        Path("results/ua1_timing_ssl_v1/c420adfbe680cc9b4a5c"),
+        Path('results/timing_self_supervision'),
         ["frozen", "nominal", "real"]
     ),
     "SSL2": (
-        Path("results/ssl2_beat_pretraining_v1/55fe803beb7f31e86991"),
+        Path('results/beat_pretraining'),
         ["original_pretrained", "matched_mean", "masked_beat"]
     )
 }

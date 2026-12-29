@@ -476,7 +476,8 @@ def main():
             (root / f"{NAME}_seed{seed}.pt").read_bytes()
         )
 
-    out = BASE / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('combined_attention_analysis', digest.hexdigest()[:20])
     out.mkdir(exist_ok=True)
 
     checkpoints = out / "checkpoints"

@@ -536,7 +536,8 @@ def main():
             (u2.SOURCE/f"pretrained_{seed}.pt").read_bytes()
         )
 
-    out=ROOT/digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('beat_pretraining', digest.hexdigest()[:20])
     out.mkdir(exist_ok=True)
 
     cohort,folds = ssl.x.ml.load_cohort()

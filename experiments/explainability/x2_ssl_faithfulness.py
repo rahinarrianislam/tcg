@@ -15,8 +15,7 @@ N_DONORS = 3
 BATCH = 128
 
 SOURCE = Path(
-    "results/ssl_compression_transfer_v1/"
-    "b4ca32948e32e4edaebe"
+    'results/ssl_compression_transfer'
 )
 
 OUT = Path("results/x2_ssl_faithfulness_v1")

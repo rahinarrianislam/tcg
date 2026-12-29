@@ -13,7 +13,7 @@ from reproducibility.provenance import run
 a, b, c = d.a, d.b, d.c
 
 SOURCE = Path(
-    "results/g4c_confirmation_v1/20261227_164944_183399"
+    'results/joint_geometry_confirmation'
 )
 ROOT = Path("results/g4d_observable_geometry_v1")
 
@@ -150,6 +150,7 @@ def fit(ids):
         if i % 64 == 0:
             print("Basis fit", i, "/", len(ids), flush=True)
 
+    # Pool uncentered second moments across all twelve leads
     moment = second.sum(0)/(12*count)
     mean = total/count
 
@@ -169,6 +170,7 @@ def bases(moment):
         np.eye(L), axis=0, norm="ortho"
     ).T
 
+    # Keep each regional cosine basis confined to its own time window
     local = np.zeros((L, L))
 
     for lo, hi in REGIONS:
@@ -183,6 +185,7 @@ def bases(moment):
     order = np.argsort(-energy, kind="stable")
 
     values, vec = np.linalg.eigh(moment)
+    # Reverse the ascending eigenvalue order to retain high-energy modes first
     pca = vec[:, ::-1].copy()
 
     # Fix eigenvector signs and save the fitted bases.
@@ -199,6 +202,7 @@ def bases(moment):
         result[f"regional_{k}"] = local[:, np.sort(order[:k])]
         result[f"pca_{k}"] = pca[:, :k]
 
+    # Check that each truncated basis still has orthonormal columns
     for B in result.values():
         np.testing.assert_allclose(
             B.T @ B,
@@ -216,6 +220,7 @@ def stats(B, mean, cov):
         "ik,lij,jk->lk", B, cov, B
     )/L
 
+    # Guard against small negative projected variances from roundoff
     scale = np.sqrt(np.maximum(var, 0))
 
     return center, np.where(scale < 1e-7, 1., scale)
@@ -477,9 +482,7 @@ if __name__ == "__main__":
         train, test, w = select()
         ids = np.r_[train, test]
 
-        out = ROOT/datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/observable_geometry")
 
         record = run(
             root=Path.cwd(),

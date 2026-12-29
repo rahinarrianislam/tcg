@@ -46,6 +46,7 @@ class DualFusion(nn.Module):
     def __init__(self):
         super().__init__()
 
+        # Bidirectional cross-attention between encoder families
         self.ssl_to_aux = nn.MultiheadAttention(
             WIDTH, HEADS, dropout=0.1,
             batch_first=True,
@@ -59,6 +60,7 @@ class DualFusion(nn.Module):
         self.norm_ssl = nn.LayerNorm(WIDTH)
         self.norm_aux = nn.LayerNorm(WIDTH)
 
+        # Learnable queries for the five diagnostic superclasses
         self.queries = nn.Parameter(
             torch.randn(1, 5, WIDTH) * 0.02
         )
@@ -70,6 +72,7 @@ class DualFusion(nn.Module):
 
         self.norm = nn.LayerNorm(WIDTH)
 
+        # Independent diagnostic readout heads
         self.heads = nn.ModuleList([
             nn.Linear(WIDTH, 1)
             for _ in range(5)
@@ -81,20 +84,26 @@ class DualFusion(nn.Module):
             nn.init.zeros_(head.bias)
 
     def forward(self, s, a, base):
+        # Cross-attention from SSL to auxiliary lead embeddings
         ds, _ = self.ssl_to_aux(
             s, a, a, need_weights=False
         )
 
+        # Cross-attention from auxiliary to SSL lead embeddings
         da, _ = self.aux_to_ssl(
             a, s, s, need_weights=False
         )
 
+        # Residual updates and encoder-specific normalization
         s = self.norm_ssl(s + ds)
         a = self.norm_aux(a + da)
 
+        # [batch_size x 24 x d_model]
         tokens = torch.cat([s, a], dim=1)
+        # [batch_size x n_classes x d_model]
         queries = self.queries.expand(len(s), -1, -1)
 
+        # Class-specific attention over fused lead tokens
         h, _ = self.diagnostic_attention(
             queries, tokens, tokens,
             need_weights=False,
@@ -102,11 +111,13 @@ class DualFusion(nn.Module):
 
         h = self.norm(h + queries)
 
+        # Diagnostic logit corrections
         residual = torch.cat([
             head(h[:, k])
             for k, head in enumerate(self.heads)
         ], dim=1)
 
+        # Preserve the frozen SSL prediction as the residual baseline
         return base + residual
 
 
@@ -119,8 +130,10 @@ def smoke():
 
     prediction = model(s, a, base)
 
+    # Verify exact identity at zero-residual initialization
     assert torch.equal(prediction, base)
 
+    # Verify gradient propagation to diagnostic readout heads
     prediction.square().mean().backward()
 
     assert any(
@@ -142,6 +155,7 @@ def embeddings(model, features, offsets, indices, name):
     """Capture frozen post-spatial-attention lead embeddings."""
 
     model.eval()
+    # Freeze encoder parameters during embedding extraction
     model.requires_grad_(False)
 
     values = []
@@ -154,6 +168,7 @@ def embeddings(model, features, offsets, indices, name):
             output.detach().cpu().numpy()
         )
 
+    # Capture normalized post-spatial-attention lead embeddings
     handle = model.norm.register_forward_hook(hook)
 
     try:
@@ -172,10 +187,12 @@ def embeddings(model, features, offsets, indices, name):
 
             h = captured[0]
 
+            # [batch_size x n_leads x d_model]
             assert h.shape == (
                 len(subset), 12, WIDTH
             )
 
+            # Retain lead embeddings and corresponding base logits
             values.append(h)
             logits.append(z.cpu().numpy())
 
@@ -187,11 +204,13 @@ def embeddings(model, features, offsets, indices, name):
                 )
 
     finally:
+        # Remove the extraction hook even if inference fails
         handle.remove()
 
     h = np.concatenate(values)
     z = np.concatenate(logits)
 
+    # Reject nonfinite encoder representations and logits
     assert np.isfinite(h).all()
     assert np.isfinite(z).all()
 
@@ -218,6 +237,7 @@ def predict(model, s, a, base, indices):
             tensor(base[idx]),
         )
 
+        # Convert multilabel logits to diagnostic probabilities
         predictions.append(
             z.sigmoid().cpu().numpy()
         )
@@ -234,6 +254,7 @@ def fit(name, s, a, base, y, mask,
 
     model = DualFusion().to(DEVICE)
 
+    # Optimize the fusion module independently of frozen encoders
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=LR,
@@ -627,9 +648,9 @@ def main():
         worker(args.out)
         return
 
-    out = ROOT / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    out = Path("results/dual_transformer_screening")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
 
     inputs = [
         u2.CACHE,

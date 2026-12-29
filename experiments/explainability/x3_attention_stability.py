@@ -9,12 +9,9 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path('results/ac15_hierarchical_v1/514dfbf2741ce8cd41a8')
+ROOT = Path('results/physiological_transformer')
 
-OUT = (
-    Path("results/x3_attention_stability_v1")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUT = Path("results/attention_stability")
 
 MODEL = "H_physiological"
 CLASSES = ["CD", "HYP", "MI", "NORM", "STTC"]

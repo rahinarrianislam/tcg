@@ -81,9 +81,11 @@ def encode(x, baseline, invariant):
     x = np.ascontiguousarray(x, dtype=np.float64)
     baseline = np.asarray(baseline, dtype=np.float64)
 
+    # Align the signed T-wave component parameters
     a = x[..., 8, :]
     c = x[..., 9, :] * [-1.0, 1.0, 1.0]
 
+    # Symmetric and antisymmetric pair coordinates
     difference = a - c
     total = a + c
 
@@ -98,6 +100,7 @@ def encode(x, baseline, invariant):
             axis=-1,
         )
 
+    # Combine ordered morphology and T-wave pair features
     features = np.concatenate(
         [
             x[..., :8, :].reshape(*baseline.shape, 24),
@@ -183,16 +186,19 @@ class LeadTransformer(nn.Module):
     def __init__(self, features):
         super().__init__()
 
+        # Project lead-level morphology into the embedding space
         self.embedding = nn.Sequential(
             nn.Linear(features, WIDTH),
             nn.GELU(),
             nn.LayerNorm(WIDTH),
         )
 
+        # Learnable lead identity embeddings
         self.lead_embedding = nn.Parameter(
             torch.randn(1, 12, WIDTH) * 0.02
         )
 
+        # Transformer encoder blocks
         self.blocks = nn.ModuleList([
             nn.TransformerEncoderLayer(
                 d_model=WIDTH,
@@ -208,12 +214,14 @@ class LeadTransformer(nn.Module):
 
         self.norm = nn.LayerNorm(WIDTH)
 
+        # Learnable lead pooling scores
         self.pool = nn.Sequential(
             nn.Linear(WIDTH, 32),
             nn.Tanh(),
             nn.Linear(32, 1),
         )
 
+        # Multilabel diagnostic classification head
         self.classifier = nn.Sequential(
             nn.Linear(WIDTH, WIDTH),
             nn.GELU(),
@@ -222,12 +230,15 @@ class LeadTransformer(nn.Module):
         )
 
     def forward(self, x):
+        # [batch_size x n_leads x d_model]
         h = self.embedding(x) + self.lead_embedding
 
+        # Contextualize morphology across leads
         for block in self.blocks:
             h = block(h)
 
         h = self.norm(h)
+        # Attention-weighted lead aggregation
         weights = torch.softmax(self.pool(h), dim=1)
         pooled = (weights * h).sum(dim=1)
 
@@ -544,6 +555,7 @@ def train(x, y, masks, train_idx, stop_idx, seed):
 
     for epoch in range(1, EPOCHS + 1):
         model.train()
+        # Shuffle training recordings independently each epoch
         permutation = rng.permutation(train_idx)
 
         for start in range(0, len(permutation), BATCH):
@@ -608,6 +620,7 @@ def evaluate(y, eligible, probabilities):
     rows = []
 
     for j, label in enumerate(CLASSES):
+        # Restrict evaluation to eligible diagnostic annotations
         use = eligible[:, j]
         actual = y[use, j]
         p = probabilities[use, j]
@@ -618,6 +631,7 @@ def evaluate(y, eligible, probabilities):
         if np.any((p < 0) | (p > 1)):
             raise ValueError("Invalid probabilities.")
 
+        # Binary diagnostic decisions at the fixed threshold
         prediction = p >= 0.5
         positive = actual == 1
         negative = actual == 0
@@ -754,7 +768,8 @@ def main():
         )
 
     fingerprint = digest.hexdigest()[:20]
-    output = OUT / fingerprint
+    from experiments.output_directory import output_directory
+    output = output_directory('invariant_transformer', fingerprint)
     output.mkdir(exist_ok=True)
 
     print("Output:", output)

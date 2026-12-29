@@ -313,9 +313,7 @@ def main():
     lock = (BASE / ".lock").open("a")
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
-    output = BASE / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    output = Path("results/scientisst_alignment")
 
     output.mkdir()
 

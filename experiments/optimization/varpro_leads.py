@@ -61,6 +61,7 @@ def design(theta):
 
     z = (T[:, None] - midpoint) * DIRECTION / spread
 
+    # Fit ten CDF amplitudes and one constant baseline
     A = np.zeros((N + 5, 11))
     A[:N, :10] = SIGN * ndtr(z)
     A[:N, 10] = 1.0
@@ -76,6 +77,7 @@ def design(theta):
         / spread
     )
 
+    # Order derivatives by midpoint first, then spread
     D = np.zeros((N + 5, 20))
     D[:N, :10] = common * DIRECTION
     D[:N, 10:] = common * z
@@ -158,6 +160,7 @@ def solve(beat, problem, reduced):
     def evaluate(theta):
         nonlocal cached, inner_count
 
+        # Share the inner solve between residual and Jacobian calls
         if cached is not None and np.array_equal(theta, cached[0]):
             return cached
 
@@ -179,6 +182,7 @@ def solve(beat, problem, reduced):
 
         c = inner.x
         error = A @ c - b
+        # Treat coefficients at active bounds as locally fixed
         free = inner.active_mask == 0
 
         cached = (
@@ -198,9 +202,11 @@ def solve(beat, problem, reduced):
     def jacobian(theta):
         _, A, D, c, error, free = evaluate(theta)
 
+        # Weight both derivative blocks by the fitted CDF amplitudes
         V = D * np.tile(c[:10], 2)
         F = A[:, free]
 
+        # Only direct waveform derivatives remain when all coefficients are fixed
         if not F.shape[1]:
             return V
 
@@ -211,6 +217,7 @@ def solve(beat, problem, reduced):
         B = np.zeros((11, 20))
         B[np.tile(np.arange(10), 2), np.arange(20)] = D.T @ error
 
+        # Remove the free-column projection and include the residual correction
         return V - F @ (P @ V) - P.T @ B[free]
 
     result = least_squares(
@@ -224,6 +231,7 @@ def solve(beat, problem, reduced):
     _, _, _, amplitudes, _, _ = evaluate(result.x)
 
     p = np.empty(31)
+    # Restore the original 31-parameter ordering for comparison
     p[NIDX] = result.x
     p[AIDX] = amplitudes
 
@@ -459,10 +467,7 @@ def main():
     if missing:
         raise RuntimeError(f"Missing selected archives: {sorted(missing)}")
 
-    out = (
-        Path("results/varpro_leads_v1")
-        / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    )
+    out = Path("results/variable_projection_leads")
 
     out.mkdir(parents=True)
 

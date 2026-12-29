@@ -7,13 +7,11 @@ import numpy as np
 import pandas as pd
 
 SOURCE = Path(
-    "results/adaptive_tensor_compression_v1/"
-    "20261227_022453_777919"
+    'results/adaptive_tensor_compression'
 )
 
 REFERENCE = Path(
-    "results/raw_tensor_compression_v1/"
-    "20261227_015849_446887"
+    'results/raw_tensor_compression'
 )
 
 ROOT = Path("results/c3x_explanation_statistics_v1")
@@ -22,7 +20,7 @@ ROOT.mkdir(parents=True, exist_ok=True)
 lock = (ROOT / ".lock").open("a")
 fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
-OUT = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+OUT = Path("results/compression_explanation_preservation")
 OUT.mkdir()
 
 print("=== C3-X EXPLANATION PRESERVATION ===")

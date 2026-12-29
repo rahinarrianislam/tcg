@@ -21,8 +21,7 @@ from reproducibility.provenance import run
 ROOT = Path("results/h7b_shared_budget_v1")
 
 SOURCE = Path(
-    "results/h7a_probe_v1/"
-    "20261227_195923_486915/fold8.npz"
+    'results/hypertrophy_representation_probe/fold8.npz'
 )
 
 DOC = Path("docs/experiments/H7B.md")
@@ -446,9 +445,9 @@ if __name__ == "__main__":
         worker(Path(sys.argv[1]))
 
     else:
-        out = ROOT/datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/hypertrophy_shared_budget")
+        if out.exists() or out.is_symlink():
+            raise FileExistsError(f"Results already exist: {out}")
 
         result = run(
             Path.cwd(),

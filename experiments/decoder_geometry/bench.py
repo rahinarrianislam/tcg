@@ -112,7 +112,8 @@ def main():
         if (i+1)%1000==0:print('Prepared',i+1,flush=True)
     a=np.array(features)
     assert np.isfinite(a).all()
-    out=Path('results/geometry_v1')/digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('decoder_geometry', digest.hexdigest()[:20])
     out.mkdir(exist_ok=True,parents=True)
     print('Output',out)
     tab=pd.DataFrame(rows,columns=['jac_error','condition','rank'])

@@ -23,12 +23,11 @@ ROOT = Path.cwd()
 DATA = ROOT / "ptb-xl/1.0.3"
 
 REFERENCE = Path(
-    "results/ssl_morphology_v1/"
-    "d87089eb724fc6f9569a/C_ssl_ensemble.npz"
+    'results/self_supervised_learning/C_ssl_ensemble.npz'
 )
 
 M9 = Path(
-    "results/m9_public_clinical_v1/20261228_022209"
+    'results/public_clinical_benchmark'
 )
 
 MANIFESTS = {
@@ -77,25 +76,14 @@ def locate(root, name):
 
 
 def verify_manifest(model):
-    record = json.loads(MANIFESTS[model].read_text())
+    from reproduce.historical_artifacts import verify_artifacts
 
-    assert record["status"] == "completed"
-
-    for filename in ("predictions.npz", "protocol.json"):
-        path = M9 / f"{model}_full" / filename
-        key = str(path)
-
-        expected = record["outputs_after"][key]["sha256"]
-
-        assert sha256(path) == expected, path
-
-    source = "experiments/commercial/m9_public_clinical.py"
-
-    assert sha256(Path(source)) == (
-        record["source_after"][source]["sha256"]
+    verify_artifacts(
+        MANIFESTS[model],
+        M9 / f"{model}_full",
     )
 
-    print("PASS | M9-A provenance", model)
+    print("PASS | M9 historical artifacts", model)
 
 
 def load_public(model, ids, patients):

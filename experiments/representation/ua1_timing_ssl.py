@@ -18,7 +18,7 @@ ssl, ac, DEVICE = u2.ssl, u2.ac, u2.DEVICE
 
 ROOT = Path("results/ua1_timing_ssl_v1")
 TIMING = Path(
-    "results/ua1_timing_v1/20261227_130954_773749/timing_features.npz"
+    'results/physiological_timing/timing_features.npz'
 )
 
 EPOCHS, LR = 6, 0.001
@@ -292,7 +292,8 @@ def main():
             (u2.SOURCE / f"C_ssl_seed{seed}.pt").read_bytes()
         )
 
-    out = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('timing_self_supervision', digest.hexdigest()[:20])
     out.mkdir(exist_ok=True)
 
     cohort, folds = ssl.x.ml.load_cohort()

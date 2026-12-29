@@ -12,7 +12,7 @@ from reproducibility.provenance import run
 a, b, c, d = g.a, g.b, g.c, g.d
 
 SOURCE = Path(
-    "results/g4d_observable_geometry_v1/20261227_165824_651768"
+    'results/observable_geometry'
 )
 ROOT = Path("results/g4e_observable_confirmation_v1")
 
@@ -143,8 +143,10 @@ def witness_features(x, base, beats, w, old, models):
         p = y @ B/np.sqrt(g.L)
         q = z @ B/np.sqrt(g.L)
 
+        # Measure projected drift before standardizing the coefficients
         physical = np.linalg.norm(q-p, axis=1)
 
+        # An orthogonal projection cannot increase the waveform RMS distance
         assert (physical <= voltage+1e-8).all()
 
         result[name] = np.column_stack([
@@ -198,6 +200,7 @@ def summarize(rows, recon, drift, out):
                 size=(min(128, DRAWS-start), n),
             )
 
+            # Pool event counts within each patient resample before taking ratios
             counts = values[ix].sum(1)
 
             chunks.append(np.column_stack([
@@ -377,9 +380,7 @@ if __name__ == "__main__":
     else:
         ids, _ = select()
 
-        out = ROOT/datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/observable_confirmation")
 
         record = run(
             root=Path.cwd(),

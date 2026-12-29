@@ -23,8 +23,7 @@ ROOT = Path.cwd()
 SOURCE = Path(__file__).resolve()
 
 U2 = Path(
-    "results/u2_variable_lead_ssl_v1/"
-    "930a7328b95496120a8d"
+    'results/variable_lead_transformer'
 )
 
 TENSORS = Path("results/hyp_twelve_lead_v1/tensors")

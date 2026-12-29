@@ -18,8 +18,7 @@ from sklearn.metrics import (
 )
 
 ROOT = Path(
-    "results/matched_multilabel_v1/"
-    "5447dcf584a2d1c821ac"
+    'results/matched_diagnostic_benchmark'
 )
 
 OUT = Path("plots")

@@ -12,8 +12,7 @@ from experiments.wearable import w3_device_benchmark as w3
 ROOT = Path("results/w3_rate_detection_v1")
 
 SOURCE = Path(
-    "results/w3_device_benchmark_v1/"
-    "20261227_023417_603916/recordings.csv"
+    'results/wearable_device_benchmark/recordings.csv'
 )
 
 VARIANTS = {
@@ -59,7 +58,7 @@ def record_metrics(peaks, rate, fs):
 def main():
     start = datetime.now()
 
-    out = ROOT / start.strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/wearable_rate_detection")
     out.mkdir(parents=True)
 
     old = pd.read_csv(SOURCE)

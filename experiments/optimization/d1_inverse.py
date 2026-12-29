@@ -77,6 +77,7 @@ def residual(p, x, jac=False):
         .reshape(3, 10, 1)
     )
 
+    # Reverse the time direction for both T-wave CDFs
     h = np.repeat([1, 1, 1, 1, -1], 2)[:, None]
 
     sign = np.array([
@@ -97,6 +98,7 @@ def residual(p, x, jac=False):
         s * np.sqrt(2 * np.pi)
     )
 
+    # Stack 288 voltage residuals and five amplitude penalties
     J = np.zeros((293, 31))
 
     J[:288, :30] = np.stack([
@@ -104,7 +106,9 @@ def residual(p, x, jac=False):
         for v in (f, g * h, g * z)
     ], axis=1).reshape(30, 288).T
 
+    # The baseline shifts every voltage sample equally
     J[:288, 30] = 1
+    # Each penalty differentiates a paired amplitude difference
     J[288:, 0:30:6] = 10 * np.eye(5)
     J[288:, 1:30:6] = -10 * np.eye(5)
 
@@ -162,6 +166,7 @@ class Encoder(nn.Module):
     def forward(self, x):
         a = self.patch(x.reshape(-1, 24, 12) * 5) + self.pos
         z = self.head(self.blocks(a))
+        # Map zero network updates back to the reference parameters
         return self.lo + self.span * torch.sigmoid(
             self.bias + z * self.gain
         )
@@ -637,7 +642,8 @@ def main():
         ].to_csv(index=False).encode()
     )
 
-    out = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('inverse_reconstruction', digest.hexdigest()[:20])
     out.mkdir(exist_ok=True)
 
     print("Output:", out)

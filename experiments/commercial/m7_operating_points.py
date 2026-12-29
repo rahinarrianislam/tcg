@@ -13,7 +13,7 @@ from reproducibility.provenance import run, sha256
 
 
 SOURCE = Path(
-    "results/m6_native_ssl_v1/20261228_013724_795568"
+    'results/native_ssl_comparison'
 )
 ARCHIVE = SOURCE / "matched_predictions.npz"
 MACRO = SOURCE / "macro.csv"
@@ -33,12 +33,14 @@ SEED = 20261228
 
 def verify_source():
     targets = (ARCHIVE, MACRO)
+    root = Path.cwd().resolve()
 
     for path in targets:
-        assert path.is_file(), path
+        if not path.is_file():
+            raise FileNotFoundError(path)
 
     hashes = {
-        str(path): sha256(path)
+        path.resolve(): sha256(path)
         for path in targets
     }
 
@@ -50,17 +52,22 @@ def verify_source():
         if record.get("status") != "completed":
             continue
 
-        outputs = record.get("outputs_after", {})
+        outputs = {
+            (root / key).resolve(): value
+            for key, value in record.get(
+                "outputs_after", {}
+            ).items()
+        }
 
         if all(
             outputs.get(key, {}).get("sha256") == digest
             for key, digest in hashes.items()
         ):
-            print("PASS | M6 provenance", path.name)
+            print("PASS | M6 historical artifacts")
             return
 
     raise RuntimeError(
-        "No completed M6 manifest matches both input hashes"
+        "No completed M6 record matches both inputs"
     )
 
 
@@ -516,9 +523,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 2:
         worker(Path(sys.argv[1]))
     else:
-        out = ROOT / datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/native_operating_points")
 
         record = run(
             Path.cwd(),

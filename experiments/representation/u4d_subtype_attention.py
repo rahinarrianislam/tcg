@@ -86,11 +86,14 @@ def subtype_targets(ids, y, eligible, train):
 
             labels[i, k] = value > 0
 
+            # Mask explicit zero-confidence codes instead of treating them as negatives
             if value == 0:
                 masks[i, k] = False
 
+    # Require an eligible parent diagnosis for each subtype target
     masks &= eligible[:, parents]
 
+    # Check subtype unions before filtering rare codes
     for parent in ("CD", "HYP", "MI"):
         j = b.CLASSES.index(parent)
 
@@ -101,6 +104,7 @@ def subtype_targets(ids, y, eligible, train):
 
     print("PASS | Subtype superclass unions reproduced")
 
+    # Keep the complete code set for subgroup evaluation
     full_codes = list(codes)
     full_labels = labels.copy()
 
@@ -108,6 +112,7 @@ def subtype_targets(ids, y, eligible, train):
         labels[train] * masks[train]
     ).sum(axis=0)
 
+    # Select subtypes using eligible training positives only
     keep = positive >= 20
 
     codes = np.array(codes)[keep]
@@ -129,6 +134,7 @@ def subtype_targets(ids, y, eligible, train):
         neg / pos, 1, 25
     ).astype(np.float32)
 
+    # Scale each subtype loss by its mean training weight
     normalizer = (
         (pos * weights + neg) / (pos + neg)
     ).astype(np.float32)
@@ -193,6 +199,7 @@ def capture(model, features, offsets, indices, name):
     finally:
         handle.remove()
 
+    # [n_recordings x 12 x d_model] before lead attention
     tokens = np.concatenate(cached)
     base = np.concatenate(logits)
 
@@ -203,6 +210,7 @@ def capture(model, features, offsets, indices, name):
     assert np.isfinite(tokens).all()
     assert np.isfinite(base).all()
 
+    # Copy the spatial layer so training leaves the source encoder unchanged
     spatial = copy.deepcopy(
         model.lead_attention
     ).cpu()
@@ -262,6 +270,7 @@ class Joint(nn.Module):
 
         f = self.fusion
 
+        # Let each encoder query the other encoder's lead tokens
         ds, _ = f.ssl_to_aux(
             s, a, a, need_weights=False
         )
@@ -294,6 +303,7 @@ class Joint(nn.Module):
         if not auxiliary:
             return logits
 
+        # Reuse diagnostic attention with a separate query for each subtype
         q = self.aux_queries.expand(
             len(s), -1, -1
         )
@@ -433,6 +443,7 @@ def train_arm(name, coefficient, spatial, norms,
                 mask_aux.sum(dim=0).clamp_min(1)
             )
 
+            # Average within each parent first so parents with more codes get no extra weight
             auxiliary = torch.stack([
                 code_loss[group].mean()
                 for group in groups
@@ -494,6 +505,7 @@ def subgroup_metrics(pred, y, eligible, codes, labels):
     rows = []
 
     for name, k, positive in settings:
+        # Exclude other parent-positive ECGs from the negative group
         negative = y[:, k] == 0
 
         keep = (
@@ -783,9 +795,9 @@ def main():
         worker(args.out)
         return
 
-    out = ROOT / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    out = Path("results/subtype_supervision")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
 
     inputs = [
         c.SCREEN,

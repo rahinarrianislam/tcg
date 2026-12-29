@@ -265,7 +265,8 @@ def main():
         + folds.tobytes()
     ).hexdigest()[:20]
 
-    out = ROOT / fingerprint
+    from experiments.output_directory import output_directory
+    out = output_directory('lead_geometry_classification', fingerprint)
     chunks = out / "feature_chunks"
     checkpoints = out / "checkpoints"
 

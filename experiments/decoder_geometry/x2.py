@@ -1,7 +1,7 @@
 """Compare predictions within identical accompanying diagnoses."""
 import numpy as np
 from sklearn.metrics import roc_auc_score
-a=np.load('results/multilabel_tcg_v1/fde6526b2f1c287abd14/ensemble_predictions.npz',allow_pickle=False)
+a=np.load('results/multilabel_tcg/ensemble_predictions.npz',allow_pickle=False)
 y=a['actual']; e=a['eligible'];pid=a['patient_id'];s=[a[k] for k in ['baseline_probabilities','probabilities']]
 assert np.unique(a['ecg_id']).size==len(y)
 assert list(a['classes'])==['CD','HYP','MI','NORM','STTC'] and len(y)==2146

@@ -12,8 +12,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(
-    "results/ludb_physiology_v1/"
-    "af1221c0d3999b0d5ca6"
+    'results/physiological_validation'
 )
 
 OUT = Path("plots")

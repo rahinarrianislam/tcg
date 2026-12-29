@@ -22,7 +22,7 @@ from experiments.representation import ac15_hierarchical as ac15
 
 # Use the previously trained physiological Transformer.
 SOURCE = Path(
-    "results/ac15_hierarchical_v1/514dfbf2741ce8cd41a8"
+    'results/physiological_transformer'
 )
 
 ROOT = Path("results/unified_compression_v1")
@@ -212,9 +212,9 @@ def main():
         print("ALREADY RUNNING")
         return
 
-    output = ROOT / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    output = Path("results/unified_compression")
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"Results already exist: {output}")
     output.mkdir()
 
     print("=== U1-A / C1 / X4-A ===")

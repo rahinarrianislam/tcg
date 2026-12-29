@@ -17,7 +17,7 @@ from sklearn.metrics import (
 
 
 SOURCE = Path(
-    "results/ac13_invariant_transformer_v1/e87ffeaebef1042db152"
+    'results/invariant_transformer'
 )
 
 BASE = Path("results/ac13_statistics_v1")
@@ -327,9 +327,9 @@ def main():
     if not (SOURCE / "DONE.txt").exists():
         raise RuntimeError("AC13 has not completed.")
 
-    output = BASE / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    output = Path("results/invariant_transformer_statistics")
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"Results already exist: {output}")
 
     output.mkdir()
 

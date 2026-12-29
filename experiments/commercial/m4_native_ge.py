@@ -482,9 +482,7 @@ def main():
     print("Positive differences favor TCG.")
     print(summary.round(6).to_string(index=False))
 
-    out = ROOT / datetime.now().strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    out = Path("results/native_ge_comparison")
 
     out.mkdir(parents=True, exist_ok=False)
 

@@ -13,18 +13,14 @@ from scipy.stats import spearmanr
 
 
 PREDICTIONS = Path(
-    "results/multilabel_tcg_v1/fde6526b2f1c287abd14"
+    'results/multilabel_tcg'
 )
 
 QUALITY = Path(
-    "results/boundary_saturation/"
-    "20261223_203913_326476/ecg_lead_quality.csv"
+    'results/boundary_saturation_analysis/ecg_lead_quality.csv'
 )
 
-OUTPUT = (
-    Path("results/hyp_reconstruction")
-    / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-)
+OUTPUT = Path("results/hypertrophy_reconstruction")
 
 LEADS = ("II", "V1", "V5")
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")

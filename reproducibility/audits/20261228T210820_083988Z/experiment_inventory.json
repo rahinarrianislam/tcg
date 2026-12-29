@@ -1,0 +1,1178 @@
+[
+  {
+    "path": "experiments/analytical/analytical_replication.py",
+    "sha256": "4effbcf998d6e1f033d432e3d581d52eae4f4620b22139503b4632d8d467527d",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/analytical/tensor_transformer.py",
+    "sha256": "722eacbcc5965807cd9918c9125072f72370f9f9939f8f391876e39b624c0483",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/beatswap.py",
+    "sha256": "f8781f7b02cd10e2df2a633f3b3e427d0fcc44af9649b69cafdd56b997214780",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/beatview.py",
+    "sha256": "63cefcee28ef4b963470923eed34f9c92023536e97cd7464f9091177eea5c920",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/beatview_40.py",
+    "sha256": "6847aaab22f607cfbdfe5df7517c9c02b0e0d717fc2039bb3192cec2970b2716",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/benchmarks/matched_waveform.py",
+    "sha256": "e66c884c7fd9f284ed19641867e314cc71ec4237fbbee9a21d6b1361be6fc858",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/cnn_paired_beats.py",
+    "sha256": "03c10502e1e1a6e35d7e4d0f794a8f28268775d58dc640ab9b37e1657b2d870b",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/cnn_tied_targets.py",
+    "sha256": "2d091de67260976ef9bd56fc05690362d0b566544bebfefc887f02bf1a68aea2",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/cnn_unweighted_control.py",
+    "sha256": "e8fd207e7ee883f8a42f82793e3232782fc609b31d34ab78e500f75c68686da5",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/cnn_vote_comparison.py",
+    "sha256": "4ddb9ac61ee812b87eb09ed1c7434ed946f57d3fd5678df102d56aeff2f2b51f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/class_rank_analysis.py",
+    "sha256": "5d3ad7bb2c02510910aef3dd753216e7eb447d0dacd5d07e086ffa7639c53770",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/cohort_alignment.py",
+    "sha256": "5fba08ba418d993221a0425803f9ef22cae1627f12ee1ad2f266c791f1767882",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/commercial_bootstrap_eval.py",
+    "sha256": "de26680c8e86e8927e746c201978e56bdd6f99051de6073f4a2ba49454c7373e",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/diagnostic_label_audit.py",
+    "sha256": "831d8201c33710a7b618d3648b792d44d78170c336a58fec8188dbf644745928",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/feature_audit.py",
+    "sha256": "be3fd32d1d9178845ed638c52b5e5a5978857bc91a649bd9377666c155f382c0",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/grouped_t_comparison.py",
+    "sha256": "5f0e6e3d79abbd1a296903442480a115e091a5296d1181fd5e35f3e774535aae",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/grouped_t_features.py",
+    "sha256": "51443338d244a0cf3c748ff7ada2ee852f7fdf8e6791f4d9c7980fdcff2e4853",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m3_paired.py",
+    "sha256": "7fdffd43ca14eb18ab13b7f6e713faa678af2f7b34a20c7eeeacd6251b4fba62",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m4_native_ge.py",
+    "sha256": "0bc3be08bc35e68fd21387f3f6d9fa2ba324b8372ad8be393aeec34e571f8aa7",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m5_ssl_comparison.py",
+    "sha256": "83f40c8d2a280886bd7cc7d2d8b7638418c0ef7cbc12f359938d0bfa7cfecf53",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m6_native_ssl.py",
+    "sha256": "d9533765cb04013ecd33fa54a211292176b447514be9662a4f4c61e33b869fbd",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m7_operating_points.py",
+    "sha256": "c16ad85d747db59e8e474f54ca7da7c91f55b4514e469ae8d7bc502ed1e327bd",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m8a_auc_decomposition.py",
+    "sha256": "650ee678fcf3e96a0f3524bb9f181f8cd2a399718e4390128d9ff14181aa1eb3",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m9_public_clinical.py",
+    "sha256": "6ab1cb3cedcd50db9ebfdf20ab1516c6110e0e7f0aef3467095914fc1d0327b9",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m9b_public_benchmark.py",
+    "sha256": "237c2cde0928faa865c36d98633be240534ceeb8f53f84cfda701ff9ab92cfb6",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/m9c_development_features.py",
+    "sha256": "b6c0a4cd1da9f4dbc61e96ab464ba116bd45f44151ba0ce20e852d829adfcdb3",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/matched_comparison.py",
+    "sha256": "3f9396357d7607e31f4ef3cf446caddcd42b708fec3e1049c3c784cf0530dc48",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/matched_multilabel.py",
+    "sha256": "5f04d0333b1b96aaec2f251068e6d91eee446b79d82c168f22a7ece264beb74e",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/matched_statistics.py",
+    "sha256": "44b52d9ecb99327448edde59e548c90f2814eb65a14c0fb5e766c75f16f41db8",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/matched_thresholds.py",
+    "sha256": "0674db6bc77aba2be867f11b1d64db081548b53e883bc8ee5785976f200423a2",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/multilabel_evaluation.py",
+    "sha256": "944eb6f4cbeb9dc849f7b6d6671b6b0be79f18cfc6948c295d5091ad685b2979",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/representation_multilabel.py",
+    "sha256": "8a06808cc3c2c0881c76d8b80eff2cfc31729f9fd10e82b3aa1731a700cc8782",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/representation_statistics.py",
+    "sha256": "14c6a878d9bf7e454a1d33158a2f001b86212a11e6f6b928eb8adbb331560fc9",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/tcg_weighting.py",
+    "sha256": "e33d7079dbd10ea35b719c8af78c8233747bf148483d0c2778528ce06eb92f8d",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/train_commercial_lgbm.py",
+    "sha256": "cfb306d9e0c7851077600bbc1afa3012a32874a7b39c0b185207b991a4562881",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/train_multilabel_tcg.py",
+    "sha256": "6cd7f6540422538097326b5e22c3c662f3ef773ae58e58072d40810514391788",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/train_tensor_lgbm.py",
+    "sha256": "df1624cbd27204793bb2b53f6bfbed5e4a41dad886dfc5ba8c21379e4101fdd8",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/waveform_ablation.py",
+    "sha256": "7ce598f03af2079b6f17bf8530820343676f5a5062a9ed30f8484aa87585189b",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/commercial/waveform_statistics.py",
+    "sha256": "518472d5817c25d803837718da305e1ae46e2fc89149415c924960dafec629be",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/compare_sampling.py",
+    "sha256": "b0900e3daea4a327ad1a819086965f4ec6e49027d343b3e2f267a4496618ad52",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/compare_summaries.py",
+    "sha256": "f3c741ecfd9633032ddab65eb3b1a3c588e0b31b1ac5514e6dccf9344a1ecc51",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/decoder_geometry/bench.py",
+    "sha256": "5dbb89354660adec07ae0f45112b7e4dfd2a75ec171227fd781604db86bd9d1e",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/decoder_geometry/geometry.py",
+    "sha256": "e48fb9d31e57e0ac64400f67bb6f725038678bef59ff728b2858f4921d7aad62",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/decoder_geometry/invariant_inference.py",
+    "sha256": "06882f919e11163c78579e1e713ed92f87735ca1763797269c99a634dadfc215",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/decoder_geometry/model.py",
+    "sha256": "5ebb33d35fe32acab0f8a21b89c867d26594415c57202d559a43577674ae6560",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/decoder_geometry/x2.py",
+    "sha256": "f7f42e79dda9e8ad5d480853e96bec44250c3723173330c18f3ad3ecd4d2d719",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/encoderonly.py",
+    "sha256": "9064b67ac923057a65fb8ffc9f920a51cce6b51925dda60a747d442df2036cf6",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/attribution_faithfulness.py",
+    "sha256": "ed5e1080d321abaf08b099db582855862c3e2ea2cf4c815023f3c1049b4007ce",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/ludb_e2_final_controls.py",
+    "sha256": "a4e570fc11e7abef58e0ef895dc9d097a0118cf163539f9e747386904a702b99",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/ludb_e2a_quantiles.py",
+    "sha256": "58396dbb75e8a29dbb415097df403e3f238c4dc56bf7a80a4cc0826b78f815df",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/ludb_e2c_dwt.py",
+    "sha256": "2dd20b7d9babdf0e1e968459537ad99934645b15ce41901204849d921a79c14b",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/ludb_e2c_followup.py",
+    "sha256": "a5f397aeb120d6c21ebeafc6454b728e3834652c33c9baf12cd4a653092db8d1",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/ludb_physiology.py",
+    "sha256": "4266142aa84e44e619f238ba4afd8a67028cf523ac4511c2d691ab92150eb826",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/waveform_shapley.py",
+    "sha256": "d627cedf53bb5269c821cf0070ea7c6bc6b0be9fbb9f1d208041c7f0d88e7efe",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/x2_ssl_faithfulness.py",
+    "sha256": "58d8884736bd5074be03ca876738036ceed1ea329690592776a0f2d944fab199",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/x3_attention_stability.py",
+    "sha256": "f978efd3385962fd480393cfd51a861fad89a48f1bd665d675fbf082499acf01",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/x3_combined.py",
+    "sha256": "ec13539c23bd270d55c57d8f376b3cb0dd3f2a2c8b9fc8d9e64c51d52f48dc1c",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/x3_extended.py",
+    "sha256": "c1c56edf1e4661ecbc76d8ab341154af1b34c132160615c24cca91dfc05b3b5f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/x4_ambiguity.py",
+    "sha256": "5804c710bfac888445029a8e355fd98ad8f86dbe346031efa2ea5de0532ff325",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/x4_distributed.py",
+    "sha256": "34e4a370b7170141ca8afdebf5cdca336ccad7a287f91665986161434c5b2642",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/x4_mechanism.py",
+    "sha256": "e99fdf4a77c9936c60076387124746987b539f8cc92f66c513d4d946c64a0a00",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/explainability/x4_shapley.py",
+    "sha256": "41acc4a368cda4798e65a5c644c2da4176fd045625209e583715f60a3018cf4a",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/external_validation/georgia_acquisition.py",
+    "sha256": "4ebdc58c630194e89a98994eb9d3c43a29a9d2705bbc329b59a97a0904886585",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/external_validation/georgia_evaluation.py",
+    "sha256": "0540b35ecceecf62e24ac9de2805408fdd30c687872811cacba43f45e275c2d0",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/external_validation/georgia_extraction.py",
+    "sha256": "5887a6ad01d44e2805a5b4390f78bce04ab282a917b2204043119110ca095d47",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/external_validation/georgia_frozen_inference.py",
+    "sha256": "c049b6975684f97c507383d05aaf528370f00229ccc82a43cc31680ee7abf878",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/external_validation/georgia_readiness.py",
+    "sha256": "4812ee4dd2a0aaf822762da6d1f6e185542c3e7f311a8b92b9f42af981081d8b",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/external_validation/georgia_reference.py",
+    "sha256": "c06f209cca3edb150ca1106ed76d01b2e47210496accd3fd4f9cad0013714ec9",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/filtration/zf2_features.py",
+    "sha256": "a776aa09129735d70def9ca87e8775af4e25be7ac31bc4bcd8f4aa7575106c7f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/filtration/zf2_statistics.py",
+    "sha256": "58f803f4b39838b831d3d9ade4659336bf0d481202b688694389b32b55b1e879",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/filtration/zf2_train.py",
+    "sha256": "1fe7017d12b38ff7e853e2387ec69862c0914b5bf9963d20f80198ee5a8a480f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/filtration/zf3_bootstrap.py",
+    "sha256": "c4b693b2c7d8a22ea35d5c9a0748ec1962ef71a84ccbc8fe45a6e02d1508c03c",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/filtration/zf4_pathology.py",
+    "sha256": "b0f0fa1c5d80e8bacc0931b9abaa9971d027af2a3b80cc96865a1f21bad5ebfe",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/filtration/zscore_filtration.py",
+    "sha256": "e15b01d56310ce4152200aebb76eabc9ee59547d6c66d7a4fa0fed4dd8d0ebad",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/fold10comparison.py",
+    "sha256": "b59fbb23393d1232b6655db00a9e58b81bd81c2fe5a16997664280e6c8af4bd4",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/foundation_models/ssl_morphology.py",
+    "sha256": "2d6743ae0a4a54331b44a4ee2830dbbb6b27d88cdf14ef950948af7cd4f12880",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/a5_initializer.py",
+    "sha256": "c18eebb0870598006bf26dc71152e24e6143c7c0b6ee66ca4f231987d46128f9",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/d1_inverse.py",
+    "sha256": "94a52738ad0b64ab43075e80d50ff35d76a998847e35d4ed7ebd7e09e620b9dd",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/extraction_compression.py",
+    "sha256": "1f58c3b5d07c79ae43638c5760e1d53adbacc405458118d6e0c839ad6b796156",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/full_extraction_timing.py",
+    "sha256": "b3f6a5768d2035df25736c00ca9735518e705bf6002731695e38285361848ea3",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g3_moment_degeneracy.py",
+    "sha256": "5c585cd2dcd52c61ffe9362140108e383469a07285b9d3291315636237586386",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g4a_cross_wave.py",
+    "sha256": "43d734cab290093aed40cdc67ee4c058067d266377bffdf4a679f33b4d9b3e30",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g4b_cross_wave_confirmation.py",
+    "sha256": "53d4ec2abd0735e008d886dbe00880feddbbd9837646b34b3caba3b13d79a6ab",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g4c_confirmation.py",
+    "sha256": "7667d53d046d1ff392f5db3a922c2cb430df79ef335cbb0696c973f7261c1a24",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g4c_joint_geometry.py",
+    "sha256": "eaa4c30590d9e3e5e46442a0a51d373807d8eadc752ab15c7c0896c63f57aedd",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g4d_observable_geometry.py",
+    "sha256": "44455e1e682f7d46d2efb62ed6b7ee3381d5bf5e029e13e234ba38bcb884f74a",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g4e_observable_confirmation.py",
+    "sha256": "24e2c2342b2fcee8c52db2dfcfc35b9c3819e1302fefcb2984648631b2751cc2",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g4f2_confirmation.py",
+    "sha256": "83d3976493a59a10176bb35de63103783e4c4daf1761e5016fcc6db0dac69524",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/g4f_diagnostic_screen.py",
+    "sha256": "2f6aaf83d5612794a7904f40a75c4fc801766392fc2f31453fed3e8f7fbd0e13",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/optimization/varpro_leads.py",
+    "sha256": "377c135fa27b8f7dea757b161968d324724a20de51e816ebc489f58de9f1b4a7",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/paired_cache.py",
+    "sha256": "1a1064b7d52b694f81b4339cc1f9c9357ad5a60498bc0f4b99d4005079fbcf46",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/qrs_sampling.py",
+    "sha256": "048d311342fea42ef9dc08aad3143aa4a694c47ecc11f9563b9c2eec7270b7f0",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ac13_invariant_transformer.py",
+    "sha256": "5e94e8851f106b642aea2d5b3e6de8c489cc9d705fbd39e0411c790807dac4d5",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ac13_statistics.py",
+    "sha256": "043fb6d879c38fe276cf1b3b0967fc1dfb045b1b873cd16ec91574a8a0fd1229",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ac14_geometry.py",
+    "sha256": "84e7da41dcbcf58a24023963ea5e40ff1b2c52532302e83b8c2cd420d0de9746",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ac14b_control.py",
+    "sha256": "812292703dc283d332081d803bde667cf2cb8872a0206ebca9b98de70b2ceb5e",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ac15_hierarchical.py",
+    "sha256": "60fd10c2980ef8802fe818a8ff16de8315d813f7647cfb6f7cf8d0face078f2d",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ac16_geometry.py",
+    "sha256": "9b0f931340ed36f820135f33582a3a8bbd6c6e648a0ff2eff51362a4e2d81b11",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ac16_hyp.py",
+    "sha256": "5962497fe92d3f58b3b674008f6dbd5722451ccf0c7dace09c674e237e92581e",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ac16_invariance.py",
+    "sha256": "4998a1cafc4d53a01fc20e71de76b41a7cf0af65a7a09dcb32e3790846cd237e",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/adaptive_tensor_compression.py",
+    "sha256": "965c3e6ea0169bf686554702e0e88851443a70eeae581224118ba5406b506caa",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/boundary_saturation.py",
+    "sha256": "34b69fb336ef69da8eecd77fcd222a4148cecc65557a8c3038050da10458a87c",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/c3x_explanation_statistics.py",
+    "sha256": "ac3177df90776913aeafcb033ad881e94faba60e62f81ee7752977726914fc1a",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/compensating_degeneracy.py",
+    "sha256": "4ce284393d3bf2cf199cb51e8acdb01c5cfbb472dc32ec6c923423f0d13da32f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/compression_bitpacking.py",
+    "sha256": "534a4e0960c07c7978732c5ba15f4d4b2dccdb937c49dd7049cd1c5685ca6925",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/compression_statistics.py",
+    "sha256": "42b2085a3b2b9e5d3154a31000539b706db63e85e255ba64eb704d22afd0a836",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h6_hyp.py",
+    "sha256": "b1991ff9c1a2ac43096c11a5cc23cb7f1d3ca91324ea164dfbfd0200740642f5",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h6e_misses.py",
+    "sha256": "480fa23899c2f889904be07024d353e0ab2643a8ecca6e2ea3556ba1ba1acd70",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h6f_subtype_benchmark.py",
+    "sha256": "3c6d328e2cc25b120d1f349c07214d2b3a2dc38a7e71c650342fd9608652b569",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h7a_probe.py",
+    "sha256": "ae37b70e00f73d2bdb320558066bfde4c187833263961aff8657afa48d3a0fc3",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h7b_shared_budget.py",
+    "sha256": "0b70017088519cfacd7a8908bacc6d4eab34f3f8d264ee06706860968f7e9724",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h7c_transfer.py",
+    "sha256": "412ce757a6bda6fbc385d67083df9f66c15ab1bae97cf89d4a3c7889c445807f",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h8a_residual_readout.py",
+    "sha256": "21c6599f226c9d30dc85f6a15addbaf3853ef99a59acb4ce89c1aada6a40c477",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h8a_solver.py",
+    "sha256": "8998d110302b874a2bc2972d6939f4f3747109995f8c516154e0acd05d364408",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/h8b_attention.py",
+    "sha256": "b57507e12b91b55a58eb9adc548e3e15ff84b4a5de04ffbe1855240d15f13066",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/hyp_complementarity.py",
+    "sha256": "8df937cae33583cdf9737a23057ce18a849ff11756c4681d17e20dbebb2fc97b",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/hyp_lead_comparison.py",
+    "sha256": "1afb1ee87cfd02fa1e3f06510aa116350a8f1a3d6884ed82aa0d5522b271f984",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/hyp_morphology.py",
+    "sha256": "43f55b48db7af166d7dd6335dfb8b1c48155f4ffe4e40cac8df76af94e84386f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/hyp_reconstruction.py",
+    "sha256": "674405d6304ae327a96a717382f11cbc4281690600a93d66234d316270bd77c5",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/hyp_tensor_voltage.py",
+    "sha256": "0e92d51d657f82e0136233e616875435ed3ffe6b4859f34a7b02ed0e511d38d8",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/hyp_twelve_lead.py",
+    "sha256": "ae246e88c61b74c5a9b2763f68633c3712db1364dbe24b8345e473318ec2e7b3",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/information_preservation.py",
+    "sha256": "0c528b02c386e231a82c96bc0116f9f56ba0a70bd1f0822cd1e2c930a951ba75",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/lead_geometry_classification.py",
+    "sha256": "004318e8ec036a770bfded5d0688db8ab0d24ffa12bdd92e8f5cef802058078e",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/priority_statistics.py",
+    "sha256": "3319526222643b02e56f4d18fdbc7ff12fd4b9923d45f777d4549ea89f648992",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/raw_tensor_compression.py",
+    "sha256": "31076f281c032a2a7600698917055aca376421d26450f4a03ab5435b3d0c2183",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ssl2_beat_pretraining.py",
+    "sha256": "21a17700f08353ade1cb729fa2118f96319b8f4c46dfb4f4c803143647d39cd3",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ssl_compression_statistics.py",
+    "sha256": "49942d631c6af3e5f49df2ffa0325d8e7b426bfb081240c48cf834a886508d0c",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ssl_compression_transfer.py",
+    "sha256": "da1abff2ad41ef2662ab381861740783a6c749c88fd31855e121f821fc4e20ba",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/tcg12_pilot.py",
+    "sha256": "911da0a6365990d347489aa2dad38e574df4eff9d05a39ccc82961c7799fb352",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/temporal_confirmation_statistics.py",
+    "sha256": "5d3daecdc87cb1a166c32dbbfa57ca72db08ba94746b50ca3370abe1ec9ed112",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/tensor_identifiability.py",
+    "sha256": "8f0286f5bf5ca7b8d313c665a9f78e5852a0099105c7be72b265248ee48510a1",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/transformer_queue.py",
+    "sha256": "1225b97585e5c785a894a5900469c5873e545c94b243b84c480f948b25558441",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/twelve_lead_quality.py",
+    "sha256": "c090d1d61da6c5954533563dd8a85082a32fb324add8ff880a03cd780ec501f9",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u1d_hyp_independence.py",
+    "sha256": "17c5b07f2958f611af0b55a6656861930ae983a4cd3584357bdf8bc4b89afc71",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u1f_robust_transformer.py",
+    "sha256": "6d2b966f94d820ff7ff559e92f8aebfeff0a873ac48c44e92cc28b8c1c0d8b8f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u2_statistics.py",
+    "sha256": "a7a0ff97a076cc8f1f9c673c010c22343e0bafecd96cd92e5a3da5a4071c58fc",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u3_confirmation.py",
+    "sha256": "b473451e3d4b4bf8e76a3c3b351c15b22e63a59670cc77293582e4b8bd3ca530",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u3_cross_lead_distillation.py",
+    "sha256": "e4c38e40dfacb35589dd6b9b63798e1bc0b53276b8a0a93af2052937ac62ec91",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u4b_transformer_only.py",
+    "sha256": "3ec733c46726dfdc28740d17af0663a206f16bdbc5eb6e8bc8992419ebfeaf30",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u4c_dual_confirmation.py",
+    "sha256": "efba167df23a8974a7ac1e6fdbc9f993f9dc9e8b1fb1e98b48a6a655b51d3af2",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u4d_subtype_attention.py",
+    "sha256": "c19b212a9e6fca4b0669ea6b6fa98a08f22297332384807ed4203124dfb73929",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u4e_ranking_attention.py",
+    "sha256": "5526f40f93ab060105cd4b7ee10b9db89b5df5628383ce04026694c2dc62b2da",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/u5a_joint_transformer.py",
+    "sha256": "bcaee32678abb1a146a2a89c6509717d7ef4bdf3a2d69f6d92c476f7d0bef93e",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ua1_timing.py",
+    "sha256": "a50f898f73fb6da24040788b341289adc6930fcfaecc92706edaea5cc10dc399",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ua1_timing_ssl.py",
+    "sha256": "c40920788fec9d9c8b49209c62419db935b967dbf09d067ebe53a36165c093e9",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ua2_confirmation_statistics.py",
+    "sha256": "f894a9433529a43f6dc2b38ed5f4048f53ff369c6c8f73654524f39f702e6a5f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ua2_spatial_ssl.py",
+    "sha256": "a1991825bbf038ce66c8a25bf0a3213a35bc31feb76ce2e4b87460ec1ae05e00",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/ua3_regional_residual.py",
+    "sha256": "acd943cb3e1033b5a301466f93a8fd14a4e5c1f31d6c2b47b71fdb02ec96a684",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/unified_compression.py",
+    "sha256": "ca09cc76f29bef5b8d1e5d9a57769a80d257f0c8b94fd674253fdc4e52b7da4d",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/representation/variable_lead_ssl.py",
+    "sha256": "39a0c6c2356fc9956b71fa81a0592b508d1341480f6728b5b851154e845c0a3c",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/robustness/nstdb_reconstruction.py",
+    "sha256": "98a392381fd115d13e7c2794b42ac7f6b50571d678fc6d4baf835fa894e1697a",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/robustness/r1_diagnostic_reliability.py",
+    "sha256": "827e4e4938b74d073f2ac42a80918b971c84c7389a3041e64e273c51701409c4",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/tensor_pilot.py",
+    "sha256": "acfdacf71472de42cc7dc7f44cf883ea446706c7fcaec973162c93350efe3de5",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/transformer_accuracy.py",
+    "sha256": "66ae8285a982df501df2dfa4133e3528ac563f80aa590b8c9e2d0097428dc840",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/unicardio/residual_reconstruction.py",
+    "sha256": "5c4653946e97b0819cee455a2701b38466e65aef67569706205c1ab43d2bc48f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/unicardio/tensor_conditioning.py",
+    "sha256": "f76b73ad724f5b177acb9dc5ed27a7e058e6f2119aefe638e80fb492aa796473",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/dataset_audit.py",
+    "sha256": "25869a307540d2b9950f4485baf856bbef0ee4bf82945196095296d1a92cbabf",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/physiological_artifacts.py",
+    "sha256": "7e37a95864b5a179d9444619e031a25e10106d9dabb59378a9f9cb06290d7291",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/reconstruction_benchmark.py",
+    "sha256": "c8a1a6280b5300dde1b6ff8fc61920261c8a54056bdef73794f8aea9987912f6",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/reconstruction_results.py",
+    "sha256": "ee2096d0bf895e9e5dcc7efd3d639a5c859d152b72d5a5ea0ab1f39ec8aa4c6c",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/sadia_complete.py",
+    "sha256": "d48854061221cbcfa292069a80a6d36488f9cb3559597037929993669062c26f",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/scientisst_alignment.py",
+    "sha256": "22bb00b57890bc1747cfe0e9d45dd5326d73dda7732cf97f519095e00a240248",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/scientisst_emg.py",
+    "sha256": "db4d645b3b1cb6823db5564d80f72d3f7c15158b68ebceef62eee964008fc271",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/scientisst_validation.py",
+    "sha256": "cd635e8247a35401ea85babef657525cc6c51e54172472b720d6b1e9d0ecd80c",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/simultaneous_watch.py",
+    "sha256": "b307ca82148332d3432b804df13a4882f38e2822680b28fb9c058992829e36a8",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/w3_device_benchmark.py",
+    "sha256": "1f959ffde8bad037a5efea4f140c55073b78e9d2fd697e0007669386a11c25fd",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/w3_rate_detection.py",
+    "sha256": "6debcde4056ecf19b993ede7321a6b1ec73cc6f17b602fcbe35fc4694ff15d0d",
+    "syntax": "pass",
+    "inventory_status": "historical_hash_match",
+    "scientific_validation": "not_assessed"
+  },
+  {
+    "path": "experiments/wearable/w4_paired_diagnostics.py",
+    "sha256": "fb643ef61875a483f463093f5c3410c5e872fcf55a456e60532c9545b8c3a277",
+    "syntax": "pass",
+    "inventory_status": "new_since_manifest",
+    "scientific_validation": "not_assessed"
+  }
+]

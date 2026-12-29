@@ -13,8 +13,7 @@ from reproducibility.provenance import run
 a, b = c.a, c.b
 
 PILOT = Path(
-    "results/g4c_joint_geometry_v1/"
-    "20261227_164524_530122/patient_counts.csv"
+    'results/joint_geometry/patient_counts.csv'
 )
 ROOT = Path("results/g4c_confirmation_v1")
 N, SEED, DRAWS = 512, 27122604, 10000
@@ -123,6 +122,7 @@ def full(x):
 
 
 def audit(x, i, j, shift, expected, peak):
+    # Apply each shift separately before testing their combined effect
     one, two = x.copy(), x.copy()
 
     one[:, i] += shift[:, 0, None, :]
@@ -149,6 +149,7 @@ def audit(x, i, j, shift, expected, peak):
         atol=1e-12,
     )
 
+    # Measure all three changes against the same decoded waveform
     base = full(x)
     d1 = full(one)-base
     d2 = full(two)-base
@@ -160,6 +161,7 @@ def audit(x, i, j, shift, expected, peak):
     assert (abs(rms1-5) <= .005+1e-8).all()
     assert (abs(rms2-5) <= .005+1e-8).all()
 
+    # Verify samplewise additivity before checking RMS and peak limits
     np.testing.assert_allclose(d, d1+d2, atol=1e-8)
     np.testing.assert_allclose(rms, expected, atol=1e-8)
     np.testing.assert_allclose(pk, peak, atol=1e-8)
@@ -385,9 +387,7 @@ if __name__ == "__main__":
         )
     else:
         ids, _ = select()
-        out = ROOT/datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
+        out = Path("results/joint_geometry_confirmation")
 
         result = run(
             root=Path.cwd(),

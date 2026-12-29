@@ -17,11 +17,10 @@ ac = ssl.ac
 DEVICE = ssl.DEVICE
 
 SOURCE = Path(
-    "results/ssl_morphology_v1/d87089eb724fc6f9569a"
+    'results/self_supervised_learning'
 )
 CACHE = Path(
-    "results/ac15_hierarchical_v1/"
-    "514dfbf2741ce8cd41a8/beat_features.npz"
+    'results/physiological_transformer/beat_features.npz'
 )
 ROOT = Path("results/u2_variable_lead_ssl_v1")
 
@@ -50,6 +49,7 @@ class VariableLead(ac.HierarchicalTransformer):
         super().__init__("H_physiological")
 
     def forward(self, x, valid, leads=ALL):
+        # Reuse the original encoder for complete twelve-lead input
         if leads == ALL:
             return super().forward(x, valid)
 
@@ -59,8 +59,10 @@ class VariableLead(ac.HierarchicalTransformer):
         )
         x = x.index_select(2, index)
 
+        # [batch_size x n_beats x n_observed_leads x n_features]
         b, t, l, _ = x.shape
 
+        # Separate morphological waveform groups
         groups = torch.split(
             x[..., :33], [6, 6, 6, 6, 9], dim=-1
         )
@@ -70,30 +72,37 @@ class VariableLead(ac.HierarchicalTransformer):
             for encoder, group in zip(self.wave_encoders, groups)
         ], dim=-2).reshape(-1, 5, ac.WIDTH)
 
+        # Waveform attention within observed lead-beats
         h = self.wave_attention(h + self.wave_embedding)
 
         h = (
             h * torch.softmax(self.wave_pool(h), dim=1)
         ).sum(dim=1)
 
+        # [batch_size x n_beats x n_observed_leads x d_model]
         h = h.reshape(b, t, l, ac.WIDTH)
+        # Add baseline and reconstructed physiological embeddings
         h = h + self.baseline_encoder(x[..., 33:34])
         h = h + self.physiology_encoder(x[..., 34:40])
 
+        # Construct independent temporal sequences for observed leads
         h = h.permute(0, 2, 1, 3).reshape(
             b * l, t, ac.WIDTH
         )
 
+        # Broadcast heartbeat validity across observed leads
         mask = valid[:, None, :].expand(
             b, l, t
         ).reshape(b * l, t)
 
+        # Temporal attention with padded beats excluded
         h = self.temporal_attention(
             h + self.position[:, :t],
             src_key_padding_mask=~mask,
         )
 
         scores = self.beat_pool(h).squeeze(-1)
+        # Mask invalid heartbeat pooling scores
         scores = scores.masked_fill(~mask, -1e9)
 
         h = (
@@ -103,16 +112,20 @@ class VariableLead(ac.HierarchicalTransformer):
         # Preserve the anatomical identity of each observed lead.
         h = h.reshape(b, l, ac.WIDTH)
         h = h + self.lead_embedding.index_select(1, index)
+        # Spatial attention restricted to observed leads
         h = self.norm(self.lead_attention(h))
 
+        # Class-specific diagnostic queries
         queries = self.queries.expand(b, -1, -1)
 
+        # Diagnostic attention over available lead representations
         h, attention = self.query_attention(
             queries, h, h, need_weights=True
         )
 
         h = self.query_norm(h + queries)
 
+        # Independent diagnostic readout heads
         logits = torch.cat([
             head(h[:, i])
             for i, head in enumerate(self.classifiers)
@@ -182,6 +195,7 @@ def batch_loss(model, features, offsets, idx, y, e, leads):
 
     logits, _ = model(x, valid, leads)
 
+    # Masked multilabel diagnostic supervision
     numerator = (
         F.binary_cross_entropy_with_logits(
             logits, target, reduction="none"
@@ -336,6 +350,7 @@ def train(seed, strategy, features, offsets,
         ssl.seed_all(seed + epoch * 100)
 
         order = np.random.default_rng(seed + epoch * 1000)
+        # Independent random stream for lead configuration sampling
         leads_rng = np.random.default_rng(seed + epoch * 2000)
 
         model.train()
@@ -438,7 +453,8 @@ def main():
             (SOURCE / f"C_ssl_seed{seed}.pt").read_bytes()
         )
 
-    out = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('variable_lead_transformer', digest.hexdigest()[:20])
     out.mkdir(exist_ok=True)
 
     cohort, folds = ssl.x.ml.load_cohort()
@@ -562,6 +578,7 @@ def main():
 
                 arrays.append(z["probabilities"])
 
+        # [n_seeds x n_configs x n_recordings x n_classes]
         seed_p = np.stack(arrays)
         p = seed_p.mean(axis=0)
 

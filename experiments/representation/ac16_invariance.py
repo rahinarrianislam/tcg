@@ -27,7 +27,7 @@ ac.DEVICE = torch.device("cpu")
 
 ROOT = Path("results/ac16_invariance_v1")
 DATA = Path("ptb-xl/1.0.3")
-AC15 = Path("results/ac15_hierarchical_v1/514dfbf2741ce8cd41a8")
+AC15 = Path('results/physiological_transformer')
 
 MODEL = "H_physiological"
 SEEDS = (42, 43, 44, 45, 46)
@@ -603,7 +603,8 @@ def main():
     for seed in SEEDS:
         digest.update(locate(f"{MODEL}_seed{seed}.pt").read_bytes())
 
-    output = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    output = output_directory('transformer_invariance', digest.hexdigest()[:20])
     output.mkdir(parents=True, exist_ok=True)
 
     print("Output:", output)

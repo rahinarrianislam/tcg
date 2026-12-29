@@ -10,7 +10,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score
 
 SOURCE = Path(
-    "results/raw_tensor_compression_v1/20261227_015849_446887"
+    'results/raw_tensor_compression'
 )
 
 ROOT = Path("results/compression_statistics_v1")
@@ -76,7 +76,9 @@ def main():
     lock = (ROOT / ".lock").open("a")
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
-    out = ROOT / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    out = Path("results/compression_statistics")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Results already exist: {out}")
     out.mkdir()
 
     print("=== C2-S COMPRESSION STATISTICS ===")

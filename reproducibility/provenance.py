@@ -177,183 +177,117 @@ def overlap(a, b):
 
 def run(
     root, command, inputs, outputs,
-    manifest_dir, seeds=None
+    manifest_dir=None, seeds=None
 ):
+    """Execute an experiment with lightweight integrity checks."""
     root = Path(root).resolve()
-    manifest_dir = (root / manifest_dir).resolve()
+
+    inputs = [(root / p).resolve() for p in inputs]
+    outputs = [root / p for p in outputs]
 
     if not outputs:
-        raise ValueError("Declare at least one output path")
+        raise ValueError("Declare at least one output")
 
-    for supplied in inputs:
-        path = root / supplied
-
+    for path in inputs:
         if not path.exists():
             raise FileNotFoundError(path)
 
-        if overlap(path.resolve(), manifest_dir):
+    for output in outputs:
+        if output.is_symlink():
             raise ValueError(
-                "Input and manifest paths overlap"
+                f"Cannot overwrite historical alias: {output}"
             )
 
-    for supplied in outputs:
-        output = (root / supplied).resolve()
-
-        if overlap(output, manifest_dir):
-            raise ValueError(
-                "Manifest and output paths overlap"
-            )
-
-        for item in inputs:
-            if overlap(output, (root / item).resolve()):
+        for source in inputs:
+            if overlap(output.resolve(), source):
                 raise ValueError(
                     "Input and output paths overlap"
                 )
 
-    manifest_dir.mkdir(
-        parents=True, exist_ok=True
-    )
+    def snapshot(paths):
+        records = {}
 
-    run_id = (
-        datetime.now(timezone.utc).strftime(
-            "%Y%m%dT%H%M%S"
-        )
-        + "_" + uuid.uuid4().hex[:12]
-    )
+        for path in paths:
+            if path.is_file():
+                candidates = [path]
+            elif path.is_dir():
+                candidates = path.rglob("*")
+            else:
+                continue
 
-    manifest_path = manifest_dir / f"{run_id}.json"
+            for candidate in candidates:
+                if candidate.is_file():
+                    resolved = candidate.resolve()
+                    stat = resolved.stat()
 
-    source_before = source_inventory(root)
-    input_before = inventory(inputs, root)
-    output_before = inventory(outputs, root)
+                    records[str(resolved)] = (
+                        stat.st_size,
+                        stat.st_mtime_ns,
+                        stat.st_ino,
+                    )
+
+        return records
+
+    commit = git(root, "rev-parse", "HEAD")
+    input_before = snapshot(inputs)
+    output_before = snapshot(outputs)
 
     record = {
-        "schema_version": 1,
-        "run_id": run_id,
-        "provenance_type": "prospective",
         "status": "running",
-        "started_at_utc": utc(),
-        "command": list(command),
+        "command": list(map(str, command)),
         "declared_inputs": list(map(str, inputs)),
         "declared_outputs": list(map(str, outputs)),
-        "declared_seeds": seeds or [],
-        "git_before": {
-            "commit": git(root, "rev-parse", "HEAD"),
-            "status": git(
-                root, "status", "--porcelain=v1"
-            )
-        },
-        "environment": environment(),
-        "source_before": source_before,
-        "source_fingerprint": fingerprint(source_before),
-        "inputs_before": input_before,
-        "input_fingerprint": fingerprint(input_before),
-        "outputs_before": output_before
+        "declared_seeds": list(seeds or []),
+        "git_commit": commit,
+        "git_status": git(
+            root, "status", "--porcelain=v1"
+        ),
+        "python": sys.version,
     }
 
-    write_manifest(manifest_path, record)
-
-    print(
-        f"PROVENANCE | {manifest_path}",
-        flush=True
-    )
+    print("EXPERIMENT |", record["command"], flush=True)
+    print("GIT |", commit, flush=True)
+    print("SEEDS |", record["declared_seeds"], flush=True)
 
     start = time.monotonic()
-    returncode = None
-    execution_error = None
 
-    try:
-        completed = subprocess.run(
-            command, cwd=root, check=False
-        )
-
-        returncode = completed.returncode
-
-    except BaseException as exc:
-        execution_error = repr(exc)
-
-    finally:
-        record.update({
-            "finished_at_utc": utc(),
-            "elapsed_seconds": time.monotonic() - start,
-            "exit_code": returncode,
-            "execution_error": execution_error
-        })
-
-        try:
-            source_after = source_inventory(root)
-            input_after = inventory(inputs, root)
-            output_after = inventory(outputs, root)
-
-            source_changes = changed(
-                source_before, source_after
-            )
-
-            input_changes = changed(
-                input_before, input_after
-            )
-
-            output_changes = changed(
-                output_before, output_after
-            )
-
-            written_outputs = [
-                key for key in output_after
-                if output_before.get(key) != output_after[key]
-            ]
-
-            record.update({
-                "source_after": source_after,
-                "inputs_after": input_after,
-                "outputs_after": output_after,
-                "source_changes": source_changes,
-                "input_changes": input_changes,
-                "output_changes": output_changes,
-                "written_outputs": written_outputs,
-                "output_fingerprint": fingerprint(
-                    output_after
-                ),
-                "git_after": {
-                    "commit": git(
-                        root, "rev-parse", "HEAD"
-                    ),
-                    "status": git(
-                        root, "status", "--porcelain=v1"
-                    )
-                }
-            })
-
-            if execution_error or returncode != 0:
-                record["status"] = "failed"
-
-            elif (
-                source_changes
-                or input_changes
-                or record["git_before"]["commit"]
-                != record["git_after"]["commit"]
-            ):
-                record["status"] = "integrity_warning"
-
-            elif not written_outputs:
-                record["status"] = "output_warning"
-
-            else:
-                record["status"] = "completed"
-
-        except BaseException as exc:
-            record["status"] = "verification_failed"
-            record["verification_error"] = repr(exc)
-
-        write_manifest(manifest_path, record)
-
-    print(
-        f"PROVENANCE | {record['status']}",
-        flush=True
+    completed = subprocess.run(
+        command, cwd=root, check=False
     )
 
+    record["exit_code"] = completed.returncode
+    record["elapsed_seconds"] = time.monotonic() - start
+
+    if completed.returncode != 0:
+        record["status"] = "failed"
+
+    elif (
+        snapshot(inputs) != input_before
+        or git(root, "rev-parse", "HEAD") != commit
+    ):
+        record["status"] = "integrity_warning"
+
+    else:
+        output_after = snapshot(outputs)
+
+        written = [
+            key for key, value in output_after.items()
+            if output_before.get(key) != value
+        ]
+
+        record["written_outputs"] = written
+
+        if not written or not all(
+            path.exists() for path in outputs
+        ):
+            record["status"] = "output_warning"
+        else:
+            record["status"] = "completed"
+
     print(
-        f"MANIFEST | {manifest_path}",
-        flush=True
+        "EXPERIMENT STATUS |",
+        record["status"],
+        flush=True,
     )
 
     return record

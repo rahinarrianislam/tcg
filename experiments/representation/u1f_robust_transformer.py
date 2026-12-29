@@ -24,12 +24,11 @@ SEEDS = (42, 43, 44, 45, 46)
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
 
 SOURCE = Path(
-    "results/ssl_morphology_v1/d87089eb724fc6f9569a"
+    'results/self_supervised_learning'
 )
 
 CACHE = Path(
-    "results/ac15_hierarchical_v1/"
-    "514dfbf2741ce8cd41a8/beat_features.npz"
+    'results/physiological_transformer/beat_features.npz'
 )
 
 ROOT = Path("results/u1f_robust_transformer_v1")
@@ -169,6 +168,7 @@ def train(strategy, seed, features, offsets, y, e,
         + y[:, 4].astype(int)
     )
 
+    # Assign group weights only when both HYP and STTC are observed
     known = e[:, 1] & e[:, 4]
 
     counts = np.bincount(
@@ -201,6 +201,7 @@ def train(strategy, seed, features, offsets, y, e,
         if strategy == "balanced":
             weight = 0.25 / prevalence
         elif strategy == "group_dro":
+            # Convert target group mass to a per-ECG multiplier
             weight = q / prevalence
         else:
             weight = np.ones(4)
@@ -233,6 +234,7 @@ def train(strategy, seed, features, offsets, y, e,
             g = group[idx]
             use = known[idx]
 
+            # Keep unit weight for ECGs with unknown group membership
             hw = np.ones(len(idx), dtype=np.float32)
             hw[use] = weight[g[use]]
 
@@ -315,6 +317,7 @@ def train(strategy, seed, features, offsets, y, e,
             flush=True,
         )
 
+    # Restore the epoch with the lowest stopping loss before validation
     model.load_state_dict(best_state)
 
     p = evaluate(model, features, offsets, val_idx)
@@ -373,7 +376,8 @@ def main():
 
     digest.update(str(CACHE.stat().st_mtime_ns).encode())
 
-    out = ROOT / digest.hexdigest()[:20]
+    from experiments.output_directory import output_directory
+    out = output_directory('robust_transformer', digest.hexdigest()[:20])
     out.mkdir(exist_ok=True)
 
     print("=== U1-F ROBUST TRANSFORMER ===")

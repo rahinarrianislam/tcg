@@ -19,7 +19,7 @@ from experiments.commercial import matched_multilabel as mm
 from experiments.commercial import waveform_ablation as wa
 from experiments.commercial.train_tensor_lgbm import build_feature_names
 
-RUN = Path("results/matched_multilabel_v1/5447dcf584a2d1c821ac")
+RUN = Path('results/matched_diagnostic_benchmark')
 MODELS = RUN / "checkpoints/TCG_QRS_T"
 
 DEST = Path("results/shap_tcg_v1")
