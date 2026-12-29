@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "old_to_new": {
+    "experiments/unicardio": "experiments/signal_reconstruction",
+    "results/unicardio_u1": "results/residual_reconstruction_v1",
+    "results/unicardio_u2": "results/tensor_conditioning_v1",
+    "results/unicardio_residual_reconstruction": "results/residual_reconstruction",
+    "results/unicardio_tensor_conditioning": "results/tensor_conditioning"
+  },
+  "note": "Historical run IDs, original configurations, citations and provenance remain unchanged. Resolve the longest matching old path prefix against this table."
+}

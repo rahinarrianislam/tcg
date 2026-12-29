@@ -219,12 +219,12 @@ Source modules: 15
 - [experiments/tensor_pilot.py](../experiments/tensor_pilot.py)
 - [experiments/transformer_accuracy.py](../experiments/transformer_accuracy.py)
 
-### Unicardio
+### Signal reconstruction and tensor conditioning
 
 Source modules: 2
 
-- [experiments/unicardio/residual_reconstruction.py](../experiments/unicardio/residual_reconstruction.py)
-- [experiments/unicardio/tensor_conditioning.py](../experiments/unicardio/tensor_conditioning.py)
+- [experiments/signal_reconstruction/residual_reconstruction.py](../experiments/signal_reconstruction/residual_reconstruction.py)
+- [experiments/signal_reconstruction/tensor_conditioning.py](../experiments/signal_reconstruction/tensor_conditioning.py)
 
 ### Wearable
 

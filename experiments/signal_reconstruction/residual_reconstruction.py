@@ -32,7 +32,7 @@ NOISE = (
     / "em"
 )
 
-ROOT = Path("results/unicardio_u1")
+ROOT = Path("results/residual_reconstruction_v1")
 
 FS = 360
 LENGTH = 288
@@ -957,7 +957,7 @@ def main():
     ).hexdigest()[:20]
 
     from experiments.output_directory import output_directory
-    output = output_directory('unicardio_residual_reconstruction', fingerprint)
+    output = output_directory('residual_reconstruction', fingerprint)
 
     output.mkdir(parents=True, exist_ok=True)
 

@@ -734,15 +734,15 @@
       "sha256": "66ae8285a982df501df2dfa4133e3528ac563f80aa590b8c9e2d0097428dc840"
     },
     {
-      "path": "experiments/unicardio/residual_reconstruction.py",
-      "module": "experiments.unicardio.residual_reconstruction",
-      "category": "unicardio",
+      "path": "experiments/signal_reconstruction/residual_reconstruction.py",
+      "module": "experiments.signal_reconstruction.residual_reconstruction",
+      "category": "signal_reconstruction",
       "sha256": "5c4653946e97b0819cee455a2701b38466e65aef67569706205c1ab43d2bc48f"
     },
     {
-      "path": "experiments/unicardio/tensor_conditioning.py",
-      "module": "experiments.unicardio.tensor_conditioning",
-      "category": "unicardio",
+      "path": "experiments/signal_reconstruction/tensor_conditioning.py",
+      "module": "experiments.signal_reconstruction.tensor_conditioning",
+      "category": "signal_reconstruction",
       "sha256": "f76b73ad724f5b177acb9dc5ed27a7e058e6f2119aefe638e80fb492aa796473"
     },
     {
@@ -1437,8 +1437,8 @@
     },
     {
       "experiment": "unicardio_u1",
-      "run_directory": "results/unicardio_u1/5c7f3178410fa903768f",
-      "completion_marker": "results/unicardio_u1/5c7f3178410fa903768f/DONE.txt",
+      "run_directory": "results/residual_reconstruction_v1/5c7f3178410fa903768f",
+      "completion_marker": "results/residual_reconstruction_v1/5c7f3178410fa903768f/DONE.txt",
       "completion_marker_sha256": "ef4bff25d1cac941a0856372ca5a0804c36e8f85caab147f94441c70ead34ea8",
       "execution_status": "completion_marker_present",
       "scientific_validation_status": "not_assessed_by_inventory",
@@ -1447,8 +1447,8 @@
     },
     {
       "experiment": "unicardio_u2",
-      "run_directory": "results/unicardio_u2/d178dcb6313fcc6711e4",
-      "completion_marker": "results/unicardio_u2/d178dcb6313fcc6711e4/DONE.txt",
+      "run_directory": "results/tensor_conditioning_v1/d178dcb6313fcc6711e4",
+      "completion_marker": "results/tensor_conditioning_v1/d178dcb6313fcc6711e4/DONE.txt",
       "completion_marker_sha256": "4ec66bb3348ff872ab31cf698dab76e3321bc91d58688a93d8898d5f560ba96c",
       "execution_status": "completion_marker_present",
       "scientific_validation_status": "not_assessed_by_inventory",

@@ -15,11 +15,11 @@ from torch import nn
 
 from scipy.signal import savgol_filter
 
-from experiments.unicardio import residual_reconstruction as u1
+from experiments.signal_reconstruction import residual_reconstruction as u1
 
 
-U1 = Path('results/unicardio_residual_reconstruction')
-ROOT = Path("results/unicardio_u2")
+U1 = Path('results/residual_reconstruction')
+ROOT = Path("results/tensor_conditioning_v1")
 
 DEVICE = torch.device(
     "mps" if torch.backends.mps.is_available() else "cpu"
@@ -809,7 +809,7 @@ def run():
     ).hexdigest()[:20]
 
     from experiments.output_directory import output_directory
-    output = output_directory('unicardio_tensor_conditioning', fingerprint)
+    output = output_directory('tensor_conditioning', fingerprint)
 
     for folder in (
         output,
