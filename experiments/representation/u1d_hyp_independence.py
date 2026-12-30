@@ -14,8 +14,8 @@ from sklearn.metrics import (
     confusion_matrix,
 )
 
-from experiments.commercial import m3_paired as m
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import m3_paired as m
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 ROOT = Path("results/u1d_hyp_independence_v1")
 SSL = Path('results/self_supervised_learning')

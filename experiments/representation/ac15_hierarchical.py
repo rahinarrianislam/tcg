@@ -13,7 +13,7 @@ from torch import nn
 
 from experiments.representation import ac13_invariant_transformer as ac
 from experiments.representation import ac14_geometry as geo
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 
 ROOT = Path("results/ac15_hierarchical_v1")

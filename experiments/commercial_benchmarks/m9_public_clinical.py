@@ -537,7 +537,7 @@ def main():
         ROOT,
         [
             sys.executable, "-B", "-u", "-m",
-            "experiments.commercial.m9_public_clinical",
+            "experiments.commercial_benchmarks.m9_public_clinical",
             *sys.argv[1:], "--worker",
         ],
         inputs,

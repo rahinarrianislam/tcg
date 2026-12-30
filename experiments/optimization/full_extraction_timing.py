@@ -17,7 +17,7 @@ from scipy.signal import (
 
 from wfdb import processing
 
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 from experiments.optimization import extraction_compression as e
 
 

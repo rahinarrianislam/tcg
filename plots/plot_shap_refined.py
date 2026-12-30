@@ -15,9 +15,9 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from experiments.commercial import matched_multilabel as mm
-from experiments.commercial import waveform_ablation as wa
-from experiments.commercial.train_tensor_lgbm import build_feature_names
+from experiments.commercial_benchmarks import matched_multilabel as mm
+from experiments.commercial_benchmarks import waveform_ablation as wa
+from experiments.commercial_benchmarks.train_tensor_lgbm import build_feature_names
 
 RUN = Path('results/matched_diagnostic_benchmark')
 MODELS = RUN / "checkpoints/TCG_QRS_T"

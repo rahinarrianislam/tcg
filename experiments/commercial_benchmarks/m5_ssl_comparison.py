@@ -8,8 +8,8 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
-from experiments.commercial import m3_paired as m
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import m3_paired as m
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 SSL = Path('results/self_supervised_learning')
 ROOT = Path("results/m5_ssl_comparison_v1")

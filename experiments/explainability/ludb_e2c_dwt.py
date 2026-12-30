@@ -1,3 +1,5 @@
+"""Evaluate discrete wavelet transform analysis on LUDB."""
+
 from pathlib import Path
 import json
 import warnings

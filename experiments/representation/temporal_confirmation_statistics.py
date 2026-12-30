@@ -1,3 +1,5 @@
+"""Compute statistical comparisons for temporal representation experiments."""
+
 from pathlib import Path
 from itertools import combinations
 import json

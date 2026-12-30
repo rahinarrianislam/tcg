@@ -10,7 +10,7 @@ import pandas as pd
 
 
 MANIFEST = Path("results/commercial/matched_cohort.csv")
-FITTER = Path("preprocessing/10cdfmodel.py")
+FITTER = Path("preprocessing/cdf10_model.py")
 
 OUTPUT = Path("results/boundary_saturation_analysis")
 

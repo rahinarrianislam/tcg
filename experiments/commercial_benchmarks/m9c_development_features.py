@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from experiments.commercial import (
+from experiments.commercial_benchmarks import (
     m9_public_clinical as m9,
     m9b_public_benchmark as m9b,
     waveform_ablation as wa,
@@ -230,7 +230,7 @@ def main():
         ROOT,
         [
             sys.executable, "-B", "-u", "-m",
-            "experiments.commercial.m9c_development_features",
+            "experiments.commercial_benchmarks.m9c_development_features",
             "--model", args.model,
             "--output", str(args.output),
             "--worker",

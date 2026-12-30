@@ -19,7 +19,7 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
 
-tcg = import_module("preprocessing.10cdfmodel")
+tcg = import_module("preprocessing.cdf10_model")
 
 CACHE = Path("paired_median_ii_v1_v5_ids_v3.npz")
 

@@ -5,7 +5,18 @@
     "results/unicardio_u1": "results/residual_reconstruction_v1",
     "results/unicardio_u2": "results/tensor_conditioning_v1",
     "results/unicardio_residual_reconstruction": "results/residual_reconstruction",
-    "results/unicardio_tensor_conditioning": "results/tensor_conditioning"
+    "results/unicardio_tensor_conditioning": "results/tensor_conditioning",
+    "experiments/commercial": "experiments/commercial_benchmarks",
+    "preprocessing/10cdfmodel.py": "preprocessing/cdf10_model.py",
+    "preprocessing/tensorcohort.py": "preprocessing/tensor_cohort.py",
+    "experiments/beatswap.py": "experiments/beat_swap.py",
+    "experiments/beatview.py": "experiments/beat_view.py",
+    "experiments/beatview_40.py": "experiments/beat_view_40.py",
+    "experiments/encoderonly.py": "experiments/encoder_only.py",
+    "experiments/fold10comparison.py": "experiments/fold10_comparison.py",
+    "experiments/decoder_geometry/bench.py": "experiments/decoder_geometry/benchmark.py",
+    "plots/generate_final_figures.py": "plots/generate_summary_figures.py",
+    "plots/publication_confusion_matrices": "plots/comparative_confusion_matrices"
   },
   "note": "Historical run IDs, original configurations, citations and provenance remain unchanged. Resolve the longest matching old path prefix against this table."
 }

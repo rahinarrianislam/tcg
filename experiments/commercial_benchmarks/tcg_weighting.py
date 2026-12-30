@@ -21,7 +21,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from experiments.commercial import waveform_ablation as wa
+from experiments.commercial_benchmarks import waveform_ablation as wa
 
 
 ROOT = Path("results/tcg_weighting_v1")
@@ -130,7 +130,7 @@ def fingerprint(x, cohort, folds, y):
     for path in (
         Path(__file__),
         Path(wa.__file__),
-        Path("experiments/commercial/train_tensor_lgbm.py"),
+        Path("experiments/commercial_benchmarks/train_tensor_lgbm.py"),
         Path("preprocessing/fit.py"),
     ):
         digest.update(path.read_bytes())

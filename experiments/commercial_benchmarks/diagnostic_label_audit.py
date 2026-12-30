@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from experiments.commercial.matched_statistics import (
+from experiments.commercial_benchmarks.matched_statistics import (
     CLASSES,
     MODELS,
     load_predictions,

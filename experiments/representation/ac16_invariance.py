@@ -18,7 +18,7 @@ from scipy.signal import resample_poly, butter, filtfilt, iirnotch
 from wfdb import processing
 
 from experiments.optimization import extraction_compression as e
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 from experiments.representation import ac15_hierarchical as ac
 
 

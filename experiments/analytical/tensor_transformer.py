@@ -22,8 +22,8 @@ from sklearn.metrics import (
     f1_score,
 )
 
-from experiments.commercial import train_multilabel_tcg as ml
-from experiments.commercial import representation_statistics as stats
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import representation_statistics as stats
 
 
 ROOT = Path("results/analytical_transformer_v1")

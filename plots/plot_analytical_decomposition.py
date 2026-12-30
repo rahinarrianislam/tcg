@@ -19,7 +19,7 @@ from scipy.signal import resample_poly, butter, filtfilt, iirnotch
 from scipy.special import ndtr
 from wfdb import processing
 
-model = import_module("preprocessing.10cdfmodel")
+model = import_module("preprocessing.cdf10_model")
 fit = model.fit
 
 OUT = Path("plots")

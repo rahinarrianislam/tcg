@@ -33,7 +33,7 @@ from experiments.decoder_geometry.model import (
     run,
     tokens,
 )
-from experiments.commercial.train_multilabel_tcg import (
+from experiments.commercial_benchmarks.train_multilabel_tcg import (
     load_cohort,
     load_targets,
 )

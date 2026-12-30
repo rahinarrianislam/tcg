@@ -13,7 +13,7 @@ import torch
 from scipy.stats import rankdata
 
 from experiments.representation import ac15_hierarchical as ac
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 
 NAME = "H_physiological"

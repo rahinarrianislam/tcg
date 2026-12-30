@@ -10,7 +10,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from experiments.commercial.matched_statistics import (
+from experiments.commercial_benchmarks.matched_statistics import (
     CLASSES,
     MODELS,
     load_predictions,

@@ -14,7 +14,7 @@ from sklearn.metrics import (
     matthews_corrcoef,
 )
 
-from experiments.commercial import m4_native_ge as m4
+from experiments.commercial_benchmarks import m4_native_ge as m4
 from reproducibility.provenance import run
 
 

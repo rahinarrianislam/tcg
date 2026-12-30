@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from experiments.commercial import m3_paired as m3
+from experiments.commercial_benchmarks import m3_paired as m3
 from reproducibility.provenance import run
 
 

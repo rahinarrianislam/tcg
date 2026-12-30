@@ -15,8 +15,8 @@ from sklearn.metrics import (
     roc_curve,
 )
 
-from experiments.commercial import m3_paired as m3
-from experiments.commercial.m9_public_clinical import CROSSWALKS
+from experiments.commercial_benchmarks import m3_paired as m3
+from experiments.commercial_benchmarks.m9_public_clinical import CROSSWALKS
 from reproducibility.provenance import run, sha256
 
 ROOT = Path.cwd()
@@ -656,7 +656,7 @@ def main():
         ROOT,
         [
             sys.executable, "-B", "-u", "-m",
-            "experiments.commercial.m9b_public_benchmark",
+            "experiments.commercial_benchmarks.m9b_public_benchmark",
             "--output", str(args.output),
             "--worker",
         ],

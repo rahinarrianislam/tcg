@@ -1,4 +1,4 @@
-"""Compare sampled T waves with fitted T parameters."""
+"""Test which waveform groups benefit from sampled encoding."""
 
 from pathlib import Path
 
@@ -6,23 +6,39 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from preprocessing.fit import cdf_repol
-from experiments.commercial.train_tensor_lgbm import (
+from preprocessing.fit import cdf_depol, cdf_repol
+from experiments.commercial_benchmarks.train_tensor_lgbm import (
     CLASSES, MATCHED, compute_metrics, extract_one,
 )
 
 
-OUTPUT = Path("results/grouped_t_features")
-GRID = np.arange(100, 351, 50)
+OUTPUT = Path("results/waveform_ablation")
+P_GRID = np.linspace(-220, -70, 6)
+QRS_GRID = np.linspace(-80, 90, 18)
+T_GRID = np.arange(100, 351, 50)
+
 SEEDS = (42, 43, 44, 45, 46)
-VIEWS = ("original", "grouped_t", "hybrid")
 
+VIEWS = (
+    "original",
+    "p",
+    "qrs",
+    "t",
+    "p_qrs",
+    "p_t",
+    "qrs_t",
+    "all_grouped",
+    "all_hybrid",
+)
 
-def grouped_t(ecg_id):
+def grouped_waves(ecg_id):
     with np.load(f"tcg_tensor_{ecg_id}.npz", allow_pickle=False) as z:
         assert z["ecg_id"].item() == ecg_id
         assert tuple(z["leads"]) == ("II", "V1", "V5")
-        assert tuple(z["components"][-2:]) == ("T+", "T-")
+        assert tuple(z["components"]) == (
+            "P+", "P-", "Q+", "Q-", "R+",
+            "R-", "S+", "S-", "T+", "T-",
+        )
         assert tuple(z["fields"]) == (
             "weight_mV", "midpoint_ms", "spread_ms"
         )
@@ -33,56 +49,113 @@ def grouped_t(ecg_id):
     assert tensor.shape[-1] > 0
     assert np.isfinite(tensor).all()
 
-    # combine both fitted T components before summarizing beats
-    k, m, s = tensor[:, 8:10].transpose(2, 0, 1, 3)[..., None]
+    def wave(i, grid):
+        # recover paired CDF parameters across beats
+        k, m, s = tensor[:, i:i+2].transpose(2, 0, 1, 3)[..., None]
 
-    curve = cdf_repol(
-        GRID,
-        k[:, 0], k[:, 1],
-        m[:, 0], m[:, 1],
-        s[:, 0], s[:, 1],
-        0.0
+        args = (
+            k[:, 0], k[:, 1],
+            m[:, 0], m[:, 1],
+            s[:, 0], s[:, 1],
+        )
+
+        if i == 8:
+            return cdf_repol(grid, *args, 0.0)
+
+        return cdf_depol(grid, *args)
+
+    p = wave(0, P_GRID)
+
+    # preserve original Q, R, S component signs
+    qrs = (
+        -wave(2, QRS_GRID)
+        + wave(4, QRS_GRID)
+        - wave(6, QRS_GRID)
     )
 
-    assert curve.shape == (3, tensor.shape[-1], 6)
-    assert np.isfinite(curve).all()
+    t = wave(8, T_GRID)
+
+    # The P, QRS and T grids occupy 6, 18 and 6 slots per lead.
+    curves = np.concatenate([p, qrs, t], axis=2)
+
+    assert curves.shape == (3, tensor.shape[-1], 30)
+    assert np.isfinite(curves).all()
 
     return np.stack([
-        np.median(curve, axis=1),
-        np.std(curve, axis=1),
+        np.median(curves, axis=1),
+        np.std(curves, axis=1),
     ])
+
 
 
 def prepare(cohort):
     original = []
     grouped = []
-    hybrid = []
 
     for i, ecg_id in enumerate(cohort.ecg_id, 1):
         raw = extract_one(int(ecg_id))
-        wave = grouped_t(int(ecg_id))
+        waves = grouped_waves(int(ecg_id))
 
         assert raw.shape == (191,)
-        assert wave.shape == (2, 3, 6)
-
-        # replace only six T parameters within each lead
-        replaced = raw.copy()
-        replaced[:180].reshape(2, 3, 30)[:, :, 24:] = wave
+        assert waves.shape == (2, 3, 30)
 
         original.append(raw)
-        grouped.append(replaced)
-        # The hybrid retains the original parameters and adds sampled voltages.
-        hybrid.append(np.concatenate([raw, wave.ravel()]))
+        grouped.append(waves)
 
         if i % 500 == 0 or i == len(cohort):
             print(f"Prepared {i}/{len(cohort)} ECGs", flush=True)
 
-    return {
-        "original": np.stack(original),
-        "grouped_t": np.stack(grouped),
-        "hybrid": np.stack(hybrid),
+    original = np.stack(original)
+    grouped = np.stack(grouped)
+
+    # preserve baseline & RR feature across representations
+    slices = {
+        "p": slice(0, 6),
+        "qrs": slice(6, 24),
+        "t": slice(24, 30),
     }
 
+    configurations = {
+        "p": ("p",),
+        "qrs": ("qrs",),
+        "t": ("t",),
+        "p_qrs": ("p", "qrs"),
+        "p_t": ("p", "t"),
+        "qrs_t": ("qrs", "t"),
+        "all_grouped": ("p", "qrs", "t"),
+    }
+
+    data = {"original": original}
+
+    # Each view starts from the original parameters to avoid cumulative replacements.
+    for name, groups in configurations.items():
+        features = original.copy()
+
+        block = features[:, :180].reshape(
+            len(cohort), 2, 3, 30
+        )
+
+        for group in groups:
+            section = slices[group]
+            block[:, :, :, section] = grouped[:, :, :, section]
+
+        np.testing.assert_array_equal(
+            features[:, 180:], original[:, 180:]
+        )
+
+        assert features.shape == (len(cohort), 191)
+        data[name] = features
+
+    # Appending every sampled curve increases the input from 191 to 371 features.
+    data["all_hybrid"] = np.concatenate(
+        [original, grouped.reshape(len(cohort), -1)],
+        axis=1,
+    )
+
+    assert data["all_hybrid"].shape == (len(cohort), 371)
+    assert set(data) == set(VIEWS)
+
+    return data
 
 def train(x, y, training, stopping, validation, seed):
     # remove constant features using only training records
@@ -214,8 +287,7 @@ def main():
             pd.DataFrame(results).to_csv(
                 OUTPUT / "individual_results.csv", index=False
             )
-        
-        # Average class probabilities before ranking ECGs for ensemble AUROC.
+
         ensemble = np.mean(predictions, axis=0)
         scores = compute_metrics(y[validation], ensemble)
 

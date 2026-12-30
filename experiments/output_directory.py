@@ -1,3 +1,5 @@
+"""Manage experiment output directories and configuration identities."""
+
 from pathlib import Path
 import fcntl
 import os

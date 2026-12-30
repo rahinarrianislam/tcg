@@ -295,7 +295,7 @@ A successful extraction produces a tensor with shape
 ### Generate the full tensor cohort
 
 ```bash
-python -u -m preprocessing.tensorcohort
+python -u -m preprocessing.tensor_cohort
 ```
 
 The cohort builder constructs the recording manifest and extracts
@@ -319,7 +319,7 @@ individual ECG tensors using parallel CPU workers.
 Rerun the original command.
 
 ```bash
-python -u -m preprocessing.tensorcohort
+python -u -m preprocessing.tensor_cohort
 ```
 
 The extractor checks the completion log and existing archives before
@@ -377,7 +377,7 @@ study. Other experiments have their own input requirements.
 Requires the completed tensor cohort and PTB-XL+ feature tables.
 
 ```bash
-python -m experiments.commercial.cohort_alignment
+python -m experiments.commercial_benchmarks.cohort_alignment
 ```
 
 The alignment process checks recording identifiers, class membership,
@@ -402,7 +402,7 @@ the multilabel representation study.
 
 ```bash
 python - <<'PY'
-from experiments.commercial import diagnostic_label_audit as audit
+from experiments.commercial_benchmarks import diagnostic_label_audit as audit
 
 audit.OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -426,7 +426,7 @@ predictions and therefore requires additional benchmark artifacts.
 ### 3. Train the representation benchmark
 
 ```bash
-python -u -m experiments.commercial.representation_multilabel
+python -u -m experiments.commercial_benchmarks.representation_multilabel
 ```
 
 This benchmark compares nine tensor representations under three
@@ -478,7 +478,7 @@ directory name to `--run`.
 For the original reference configuration:
 
 ```bash
-python -u -m experiments.commercial.representation_statistics \
+python -u -m experiments.commercial_benchmarks.representation_statistics \
     --run 44094890d0e4c99dae60
 ```
 
@@ -584,9 +584,9 @@ or ordering.
 | Module | Responsibility |
 |---|---|
 | [`fit.py`](preprocessing/fit.py) | Waveform functions, signal constants and numerical fitting |
-| [`10cdfmodel.py`](preprocessing/10cdfmodel.py) | Constrained 10-CDF beat reconstruction |
+| [`cdf10_model.py`](preprocessing/cdf10_model.py) | Constrained 10-CDF beat reconstruction |
 | [`tcg_tensor.py`](preprocessing/tcg_tensor.py) | Beat alignment and tensor construction |
-| [`tensorcohort.py`](preprocessing/tensorcohort.py) | Cohort selection and resumable extraction |
+| [`tensor_cohort.py`](preprocessing/tensor_cohort.py) | Cohort selection and resumable extraction |
 | [`ptbxl_pipeline.py`](preprocessing/ptbxl_pipeline.py) | Earlier PTB-XL feature extraction workflow |
 
 ### Classification and evaluation
@@ -596,12 +596,12 @@ or ordering.
 | [`models/lightgbm/`](models/lightgbm/) | Gradient-boosted classifiers |
 | [`models/cnn/`](models/cnn/) | Convolutional architectures |
 | [`models/transformer/`](models/transformer/) | Transformer architectures |
-| [`cohort_alignment.py`](experiments/commercial/cohort_alignment.py) | Recording-level cohort matching |
-| [`diagnostic_label_audit.py`](experiments/commercial/diagnostic_label_audit.py) | Label ambiguity and diagnostic co-occurrence |
-| [`waveform_ablation.py`](experiments/commercial/waveform_ablation.py) | Waveform representation ablations |
-| [`train_multilabel_tcg.py`](experiments/commercial/train_multilabel_tcg.py) | Independent multilabel classification |
-| [`representation_multilabel.py`](experiments/commercial/representation_multilabel.py) | Representation and target comparisons |
-| [`representation_statistics.py`](experiments/commercial/representation_statistics.py) | Prediction verification and statistical inference |
+| [`cohort_alignment.py`](experiments/commercial_benchmarks/cohort_alignment.py) | Recording-level cohort matching |
+| [`diagnostic_label_audit.py`](experiments/commercial_benchmarks/diagnostic_label_audit.py) | Label ambiguity and diagnostic co-occurrence |
+| [`waveform_ablation.py`](experiments/commercial_benchmarks/waveform_ablation.py) | Waveform representation ablations |
+| [`train_multilabel_tcg.py`](experiments/commercial_benchmarks/train_multilabel_tcg.py) | Independent multilabel classification |
+| [`representation_multilabel.py`](experiments/commercial_benchmarks/representation_multilabel.py) | Representation and target comparisons |
+| [`representation_statistics.py`](experiments/commercial_benchmarks/representation_statistics.py) | Prediction verification and statistical inference |
 
 Historical implementations are retained for comparison and may use
 different input formats, assumptions or evaluation protocols.
@@ -789,7 +789,7 @@ WFDB headers.
 Preserve the existing tensor archives and completion log, then rerun:
 
 ```bash
-python -u -m preprocessing.tensorcohort
+python -u -m preprocessing.tensor_cohort
 ```
 
 Check the reported number of reused recordings and review any failed

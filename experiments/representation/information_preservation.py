@@ -18,7 +18,7 @@ from sklearn.metrics import (
     log_loss,
 )
 
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 
 CACHE = Path("paired_median_ii_v1_v5_ids_v3.npz")

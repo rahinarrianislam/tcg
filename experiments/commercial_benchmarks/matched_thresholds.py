@@ -11,8 +11,8 @@ import os
 import numpy as np
 import pandas as pd
 
-from experiments.commercial import matched_multilabel as m
-from experiments.commercial import representation_multilabel as r
+from experiments.commercial_benchmarks import matched_multilabel as m
+from experiments.commercial_benchmarks import representation_multilabel as r
 
 
 ROOT = Path("results/matched_thresholds_v1")
