@@ -39,7 +39,7 @@ DEVICE = b.DEVICE
 
 
 def verify_sources():
-    from reproduce.historical_artifacts import verify_artifacts
+    from reproducibility.verification.historical_artifacts import verify_artifacts
 
     c.verify_screen()
     e.verify_source()
@@ -768,7 +768,7 @@ def main():
         b.ml.wa.MATCHED,
         d.DATA / "ptbxl_database.csv",
         d.DATA / "scp_statements.csv",
-        Path("docs/experiments/U5A.md"),
+        Path("experiments/representation/protocols/U5A.md"),
     ]
 
     result = run(

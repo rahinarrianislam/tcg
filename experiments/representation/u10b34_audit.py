@@ -59,8 +59,8 @@ DRAWS = 5000
 CHUNK = 32
 BOOT_SEED = 20261231
 
-DOC = ROOT / "docs/experiments/U10B34.md"
-PRIOR = ROOT / "docs/experiments/U10B23-results.md"
+DOC = ROOT / "experiments/representation/protocols/U10B34.md"
+PRIOR = ROOT / "experiments/representation/protocols/U10B23-results.md"
 
 
 def require(condition, message):

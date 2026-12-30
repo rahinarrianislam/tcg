@@ -22,7 +22,7 @@ RECOVERY = ROOT / (
     "20261229_000741_306725/full"
 )
 
-DOC = ROOT / "docs/experiments/U8D.md"
+DOC = ROOT / "experiments/representation/protocols/U8D.md"
 require = c.require
 
 

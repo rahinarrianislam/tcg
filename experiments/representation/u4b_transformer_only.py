@@ -659,7 +659,7 @@ def main():
         ml.AUDIT,
         ml.wa.MATCHED,
         Path("ptb-xl/1.0.3/ptbxl_database.csv"),
-        Path("docs/experiments/U4B-transformer-only.md"),
+        Path("experiments/representation/protocols/U4B-transformer-only.md"),
     ]
 
     record = run(

@@ -20,7 +20,7 @@ REG = ROOT / (
     "20261229_010507_230280"
 )
 
-DOC = ROOT / "docs/experiments/U9B.md"
+DOC = ROOT / "experiments/representation/protocols/U9B.md"
 
 NAMES = (
     "previous_rr_s",

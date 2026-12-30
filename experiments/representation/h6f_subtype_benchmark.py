@@ -367,7 +367,7 @@ def main():
         AUDIT,
         REFERENCE,
         H6/"all12_head.npz",
-        Path("docs/experiments/H6F.md"),
+        Path("experiments/representation/protocols/H6F.md"),
         *[
             locate(root, name)
             for root, name in JOBS.values()

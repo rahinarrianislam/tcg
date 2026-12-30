@@ -23,7 +23,7 @@ CACHE = ROOT / (
 )
 
 TENSORS = ROOT / "results/hyp_twelve_lead_v1/tensors"
-PROTOCOL = ROOT / "docs/experiments/U8A.md"
+PROTOCOL = ROOT / "experiments/representation/protocols/U8A.md"
 
 CLASSES = ("CD", "HYP", "MI", "NORM", "STTC")
 

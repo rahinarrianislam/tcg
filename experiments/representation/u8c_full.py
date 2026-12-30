@@ -25,7 +25,7 @@ PILOT = ROOT / (
     "results/u8b_recovery_pilot_v1/"
     "20261228_235249_687011/pilot"
 )
-DOC = ROOT / "docs/experiments/U8C.md"
+DOC = ROOT / "experiments/representation/protocols/U8C.md"
 BASE = ROOT / "results/u8c_recovery_full_v1"
 require = b.require
 

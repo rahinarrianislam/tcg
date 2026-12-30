@@ -17,7 +17,7 @@ ROOT = Path("results/gev7_coverage_v1")
 EX = Path("results/georgia_extraction_v1")
 SSL = Path("results/ssl_morphology_v1/d87089eb724fc6f9569a")
 CACHE = Path("results/ac15_hierarchical_v1/514dfbf2741ce8cd41a8")
-DOC = Path("docs/experiments/GEV7B.md")
+DOC = Path("experiments/external_validation/protocols/GEV7B.md")
 
 FAILURES = {
     "E03159": "unsupported_37_beats",

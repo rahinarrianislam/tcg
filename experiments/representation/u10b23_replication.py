@@ -812,8 +812,8 @@ def main():
 
     inputs = [
         *a.inputs(),
-        ROOT / "docs/experiments/U10B23.md",
-        ROOT / "docs/experiments/U10B1-results.md",
+        ROOT / "experiments/representation/protocols/U10B23.md",
+        ROOT / "experiments/representation/protocols/U10B1-results.md",
         ROOT / "experiments/representation/u10a2_unified.py",
         ROOT / "experiments/representation/u10a34_analysis.py",
         ROOT / "experiments/representation/u10b1_fusion.py",

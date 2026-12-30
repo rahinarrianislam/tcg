@@ -50,10 +50,19 @@ def verify_artifacts(manifest, directory, protocol=None):
         verify(original, expected)
 
     if protocol is not None:
-        verify(
-            root / protocol,
-            record["inputs_before"][protocol],
-        )
+        # Preserve checksum keys from runs recorded before protocols moved.
+        inputs = record["inputs_before"]
+        moves = json.loads(
+            (Path(__file__).resolve().parents[1] / "path_migrations.json").read_text()
+        )["old_to_new"]
+        current = moves.get(str(protocol), str(protocol))
+        key = current
+        if current not in inputs:
+            matches = [old for old in inputs if moves.get(old) == current]
+            if len(matches) != 1:
+                raise KeyError(f"Missing or ambiguous protocol entry for {current}")
+            key = matches[0]
+        verify(root / current, inputs[key])
 
     print(
         f"PASS | {directory.name}: "

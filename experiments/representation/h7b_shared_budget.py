@@ -24,7 +24,7 @@ SOURCE = Path(
     'results/hypertrophy_representation_probe/fold8.npz'
 )
 
-DOC = Path("docs/experiments/H7B.md")
+DOC = Path("experiments/representation/protocols/H7B.md")
 
 SEED = 271230
 

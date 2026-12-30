@@ -76,7 +76,7 @@ def locate(root, name):
 
 
 def verify_manifest(model):
-    from reproduce.historical_artifacts import verify_artifacts
+    from reproducibility.verification.historical_artifacts import verify_artifacts
 
     verify_artifacts(
         MANIFESTS[model],
@@ -637,7 +637,7 @@ def main():
     inputs = [
         REFERENCE,
         DATA / "ptbxl_database.csv",
-        Path("docs/experiments/M9B.md"),
+        Path("experiments/commercial_benchmarks/protocols/M9B.md"),
     ]
 
     for model in MANIFESTS:

@@ -1256,7 +1256,7 @@ def main():
         DEV,
         CACHE,
         SSL,
-        Path("docs/experiments/H6.md"),
+        Path("experiments/representation/protocols/H6.md"),
     ]
 
     if args.full_only or (

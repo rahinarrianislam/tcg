@@ -18,7 +18,7 @@ SOURCE = ROOT / (
     "20261229_012143_983850"
 )
 
-DOC = ROOT / "docs/experiments/U9A3.md"
+DOC = ROOT / "experiments/representation/protocols/U9A3.md"
 SEED = 20261231
 
 

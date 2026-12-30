@@ -26,7 +26,7 @@ AUDIT = (
     ROOT / "results/u10a2_audit_v1"
     / "20261229_013605_952517"
 )
-DOC = ROOT / "docs/experiments/U10A34.md"
+DOC = ROOT / "experiments/representation/protocols/U10A34.md"
 SEED = 20261229
 DRAWS = 5000
 CHUNK = 32
@@ -584,7 +584,7 @@ def main():
         RUN / "statement_metrics.csv",
         AUDIT / "support.csv",
         DOC,
-        ROOT / "docs/experiments/U10A2-results.md",
+        ROOT / "experiments/representation/protocols/U10A2-results.md",
         *[RUN / f"{arm}_development.npz" for arm in a.ARMS],
     ]
 

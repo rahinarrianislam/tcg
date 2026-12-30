@@ -11,7 +11,7 @@ from sklearn.metrics import (
     brier_score_loss,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / "results/dual_transformer"
 
 VARIANTS = (

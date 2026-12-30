@@ -592,7 +592,7 @@ def main():
         EXPLANATIONS / "attributions.npz",
         Path(a.CACHE),
         Path(a.CHECKPOINT),
-        Path("docs/experiments/U6C.md"),
+        Path("experiments/explainability/protocols/U6C.md"),
     ] + [Path(paths[int(i)]) for i in ids]
 
     record = run(

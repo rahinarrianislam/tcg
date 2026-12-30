@@ -24,7 +24,7 @@ from experiments.representation import hyp_twelve_lead as h5
 from reproducibility.provenance import run
 
 ROOT = c.ROOT
-DOC = ROOT / "docs/experiments/U9A.md"
+DOC = ROOT / "experiments/representation/protocols/U9A.md"
 SEED = 20261229
 
 RECORDS = tuple(str(i) for i in range(1, 201))

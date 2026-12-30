@@ -343,7 +343,7 @@ def main():
             CHECKPOINT,
             Path("ptb-xl/1.0.3/ptbxl_database.csv"),
             Path("ptb-xl/1.0.3/scp_statements.csv"),
-            Path("docs/experiments/U6A.md"),
+            Path("experiments/representation/protocols/U6A.md"),
         ],
         outputs=[out],
         manifest_dir=Path("results/_provenance/u6a"),

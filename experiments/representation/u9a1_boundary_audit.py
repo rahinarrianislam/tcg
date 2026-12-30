@@ -26,7 +26,7 @@ DATA = (
     / "tcg-data/physionet/ludb/1.0.1/data"
 )
 
-DOC = ROOT / "docs/experiments/U9A1.md"
+DOC = ROOT / "experiments/representation/protocols/U9A1.md"
 
 require = u.require
 

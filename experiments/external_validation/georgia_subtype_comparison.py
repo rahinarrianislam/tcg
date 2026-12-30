@@ -334,7 +334,7 @@ def main():
             *FILES.values(),
             SOURCE / "cohort.json",
             ev.REF,
-            Path("docs/experiments/GEV8D.md"),
+            Path("experiments/external_validation/protocols/GEV8D.md"),
             *sorted(ref.ROOT.rglob("*.hea")),
         ],
         outputs=[out],

@@ -663,7 +663,7 @@ if __name__=="__main__":
             c.SSL,u.ua3.CACHE,
             h.H7C/"predictions.npz",
             h.H7C/"original_40.npy",
-            Path("docs/experiments/H8B.md"),
+            Path("experiments/representation/protocols/H8B.md"),
             *[
                 SOURCE/f"embeddings_{s}.npz"
                 for s in a.SEEDS

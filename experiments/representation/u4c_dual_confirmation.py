@@ -40,12 +40,12 @@ CLASSES = b.CLASSES
 
 
 def verify_screen():
-    from reproduce.historical_artifacts import verify_artifacts
+    from reproducibility.verification.historical_artifacts import verify_artifacts
 
     verify_artifacts(
         SCREEN_MANIFEST,
         SCREEN,
-        "docs/experiments/U4B-transformer-only.md",
+        "experiments/representation/protocols/U4B-transformer-only.md",
     )
 
 
@@ -486,9 +486,9 @@ def main():
         b.ml.AUDIT,
         b.ml.wa.MATCHED,
         Path("ptb-xl/1.0.3/ptbxl_database.csv"),
-        Path("docs/experiments/U4C.md"),
+        Path("experiments/representation/protocols/U4C.md"),
         Path(
-            "docs/experiments/"
+            "experiments/representation/protocols/"
             "U4B-transformer-only-results.md"
         ),
     ]

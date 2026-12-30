@@ -254,7 +254,7 @@ def main():
                 if "deepecg" in p.name.lower()
             ],
             *sorted(d.ref.ROOT.rglob("*.hea")),
-            Path("docs/experiments/GEV8E.md"),
+            Path("experiments/external_validation/protocols/GEV8E.md"),
         ],
         outputs=[out],
         manifest_dir=Path("results/_provenance/gev8e"),

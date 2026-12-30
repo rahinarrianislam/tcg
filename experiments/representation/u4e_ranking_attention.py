@@ -45,12 +45,12 @@ DEVICE = b.DEVICE
 
 
 def verify_source():
-    from reproduce.historical_artifacts import verify_artifacts
+    from reproducibility.verification.historical_artifacts import verify_artifacts
 
     verify_artifacts(
         MANIFEST,
         SOURCE,
-        "docs/experiments/U4D.md",
+        "experiments/representation/protocols/U4D.md",
     )
 
 
@@ -809,7 +809,7 @@ def main():
             b.ml.wa.MATCHED,
             d.DATA / "ptbxl_database.csv",
             d.DATA / "scp_statements.csv",
-            Path("docs/experiments/U4E.md"),
+            Path("experiments/representation/protocols/U4E.md"),
         ],
         [out],
         "results/_provenance/u4e",

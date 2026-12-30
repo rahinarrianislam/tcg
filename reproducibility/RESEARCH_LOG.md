@@ -37,7 +37,7 @@ Successful execution does not establish scientific validity.
 
 - Role: supporting wearable research.
 - Source: experiments/wearable/w4_paired_diagnostics.py
-- Protocol: docs/experiments/W4A.md
+- Protocol: experiments/wearable/W4A.md
 - Results: results/w4_paired_diagnostics_v1/20261228_024649
 - Complete pairs: 584/601.
 - Participants analyzed: 31.

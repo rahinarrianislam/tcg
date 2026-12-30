@@ -40,7 +40,7 @@ TIMING_HASH = (
     "757acf084549f1d8ec4b0c3dafcfa5e1"
 )
 
-DOC = ROOT / "docs/experiments/U10A2.md"
+DOC = ROOT / "experiments/representation/protocols/U10A2.md"
 
 ARMS = (
     "morphology",

@@ -22,7 +22,7 @@ U8A = ROOT / (
 
 DATA = ROOT / "ptb-xl/1.0.3"
 OLD = ROOT / "results/hyp_twelve_lead_v1/tensors"
-DOC = ROOT / "docs/experiments/U8B.md"
+DOC = ROOT / "experiments/representation/protocols/U8B.md"
 
 SEED = 20261229
 

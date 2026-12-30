@@ -387,7 +387,7 @@ if __name__=="__main__":
 
         inputs = [
             a.A,b.SOURCE,u.COHORT,u.SOURCE,
-            Path("docs/experiments/H8A.md"),
+            Path("experiments/representation/protocols/H8A.md"),
             c.SSL,u.ua3.CACHE,
             H7C/"predictions.npz",
             H7C/"original_40.npy",

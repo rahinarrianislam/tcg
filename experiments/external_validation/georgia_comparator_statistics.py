@@ -526,7 +526,7 @@ def launch():
             DEEP,
             WAVE / "xresnet101_12lead_ensemble.npz",
             WAVE / "inception1d_12lead_ensemble.npz",
-            Path("docs/experiments/GEV8C.md"),
+            Path("experiments/external_validation/protocols/GEV8C.md"),
         ],
         outputs=[out],
         manifest_dir="results/_provenance/gev8c",

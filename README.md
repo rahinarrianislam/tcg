@@ -573,6 +573,7 @@ or ordering.
 | [`preprocessing/`](preprocessing/) | Signal processing, waveform fitting and tensor extraction |
 | [`models/`](models/) | Classification architectures and training implementations |
 | [`experiments/`](experiments/) | Research experiments and benchmark workflows |
+| [`reproducibility/`](reproducibility/) | Run provenance and [verification commands](reproducibility/verification/) |
 | [`evaluation/`](evaluation/) | Statistical evaluation, diagnostic mapping and error analysis |
 | [`plots/`](plots/) | Figure generation and visualization |
 | [`tests/`](tests/) | Scientific regression tests |

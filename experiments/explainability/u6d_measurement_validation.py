@@ -570,7 +570,7 @@ def main():
         SOURCE,
         *FILES.values(),
         DATA / "feature_description.csv",
-        Path("docs/experiments/U6D.md"),
+        Path("experiments/explainability/protocols/U6D.md"),
     ]
 
     record = run(

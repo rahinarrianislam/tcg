@@ -521,7 +521,7 @@ if __name__ == "__main__":
             u.SOURCE,
             u.ua3.CACHE,
             SSL,
-            Path("docs/experiments/H7C.md"),
+            Path("experiments/representation/protocols/H7C.md"),
             *[
                 u.u2.SOURCE/f"C_ssl_seed{s}.pt"
                 for s in a.SEEDS

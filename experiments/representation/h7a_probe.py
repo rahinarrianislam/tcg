@@ -397,7 +397,7 @@ if __name__ == "__main__":
             REF,
             u.COHORT,
             u.SOURCE,
-            Path("docs/experiments/H7A.md"),
+            Path("experiments/representation/protocols/H7A.md"),
             *[
                 u.u2.SOURCE/f"C_ssl_seed{s}.pt"
                 for s in SEEDS

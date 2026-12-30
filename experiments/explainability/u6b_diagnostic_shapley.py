@@ -434,7 +434,7 @@ def main():
             SOURCE / "native_seed42.pt",
             Path("ptb-xl/1.0.3/ptbxl_database.csv"),
             Path("ptb-xl/1.0.3/scp_statements.csv"),
-            Path("docs/experiments/U6B.md"),
+            Path("experiments/explainability/protocols/U6B.md"),
         ],
         outputs=[out],
         manifest_dir=Path("results/_provenance/u6b"),

@@ -32,7 +32,7 @@ TIMING = ROOT / (
 CACHE = ROOT / u6.CACHE
 CHECKPOINT = ROOT / u6.CHECKPOINT
 
-DOC = ROOT / "docs/experiments/U10A1.md"
+DOC = ROOT / "experiments/representation/protocols/U10A1.md"
 
 TIMING_HASH = (
     "28a71ebe99db613d656093e357070296"

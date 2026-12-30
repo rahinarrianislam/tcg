@@ -28,7 +28,7 @@ M5 = R/'ssl_clinical_benchmark'
 
 LABELS = R/"diagnostic_label_audit/recording_label_audit.csv"
 
-DOC = Path("docs/experiments/M6.md")
+DOC = Path("experiments/commercial_benchmarks/protocols/M6.md")
 
 CLASSES = ["CD","HYP","MI","NORM","STTC"]
 RULES = ["strict","extended","full"]

@@ -30,7 +30,7 @@ SOURCE = Path(
 PRED = SOURCE / "inference/predictions.npz"
 SUMMARY = Path("results/georgia_extraction_v1/full_summary.csv")
 TENSORS = Path("results/hyp_twelve_lead_v1/tensors")
-DOC = Path("docs/experiments/GEV7C.md")
+DOC = Path("experiments/external_validation/protocols/GEV7C.md")
 
 TASKS = ("CD", "HYP", "STTC")
 

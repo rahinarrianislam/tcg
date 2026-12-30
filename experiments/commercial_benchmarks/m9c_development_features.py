@@ -216,7 +216,7 @@ def main():
         m9.DATA / "ptbxl_database.csv",
         weight,
         m9b.MANIFESTS[args.model],
-        Path("docs/experiments/M9C.md"),
+        Path("experiments/commercial_benchmarks/protocols/M9C.md"),
         *source,
     ]
 

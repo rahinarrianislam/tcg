@@ -523,7 +523,7 @@ def main():
         REFERENCE,
         DATA / "ptbxl_database.csv",
         weight,
-        ROOT / "docs/experiments/M9.md",
+        ROOT / "experiments/commercial_benchmarks/protocols/M9.md",
         *source,
     ]
 

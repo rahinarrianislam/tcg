@@ -809,7 +809,7 @@ def main():
         b.ml.wa.MATCHED,
         DATA / "ptbxl_database.csv",
         DATA / "scp_statements.csv",
-        Path("docs/experiments/U4D.md"),
+        Path("experiments/representation/protocols/U4D.md"),
     ]
 
     result = run(

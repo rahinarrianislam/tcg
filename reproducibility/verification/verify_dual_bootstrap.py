@@ -9,7 +9,7 @@ from sklearn.metrics import (
     average_precision_score,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / "results/dual_transformer"
 
 DRAWS = 10000

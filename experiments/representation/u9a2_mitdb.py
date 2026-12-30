@@ -17,7 +17,7 @@ from experiments.representation import u9a_qrs_validation as u
 from reproducibility.provenance import run
 
 ROOT = u.ROOT
-DOC = ROOT / "docs/experiments/U9A2.md"
+DOC = ROOT / "experiments/representation/protocols/U9A2.md"
 SEED = 20261231
 
 IDS = """

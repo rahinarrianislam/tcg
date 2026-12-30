@@ -20,8 +20,8 @@ A2 = RESULTS / "u10a2_train_v1/20261229_013605_952720"
 A3 = RESULTS / "u10a3_paired_v1/20261229_014643_345346"
 A4 = RESULTS / "u10a4_recovery_v1/20261229_014643_345240"
 
-DOC = ROOT / "docs/experiments/U10B1.md"
-PRIOR = ROOT / "docs/experiments/U10A34-results.md"
+DOC = ROOT / "experiments/representation/protocols/U10B1.md"
+PRIOR = ROOT / "experiments/representation/protocols/U10A34-results.md"
 
 ARMS = (
     "separate",

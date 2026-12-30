@@ -4,7 +4,7 @@ This repository separates scientific implementations,
 experiment records and executable reproduction workflows.
 
 - experiments/: original research implementations
-- reproduce/: verified reproduction entry points
+- reproducibility/verification/: verified reproduction entry points
 - configs/: frozen experimental configurations
 - reproducibility/: research records and provenance
 - tests/: mathematical and software verification

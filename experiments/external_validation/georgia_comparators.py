@@ -38,7 +38,7 @@ DEEP_REFERENCE = Path(
     "20261228_022209/deep_full/predictions.npz"
 )
 
-DOC = Path("docs/experiments/GEV8B.md")
+DOC = Path("experiments/external_validation/protocols/GEV8B.md")
 
 ARCHITECTURES = ("xresnet101", "inception1d")
 SEEDS = (42, 43, 44, 45, 46)
