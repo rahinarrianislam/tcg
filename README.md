@@ -11,22 +11,6 @@ The repository includes waveform reconstruction, numerical optimization,
 gradient-boosted classifiers, convolutional networks, Transformers,
 explainability experiments and statistical evaluation.
 
-
-## Contents
-
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Dataset preparation](#dataset-preparation)
-- [Quick start](#quick-start)
-- [Cohort extraction](#cohort-extraction)
-- [Running experiments](#running-experiments)
-- [Tensor format](#tensor-format)
-- [Repository structure](#repository-structure)
-- [Testing](#testing)
-- [Reproducibility](#reproducibility)
-- [Troubleshooting](#troubleshooting)
-- [References](#references)
-
 ## Requirements
 
 The primary development environment uses Python 3.13.8 on macOS.
