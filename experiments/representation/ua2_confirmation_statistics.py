@@ -1,3 +1,5 @@
+"""Compute confirmation statistics for spatial self-supervised learning."""
+
 from pathlib import Path
 import json
 import time

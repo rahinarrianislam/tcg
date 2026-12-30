@@ -13,7 +13,7 @@ import wfdb
 
 from scipy.signal import resample_poly, iirnotch, butter, filtfilt
 
-from experiments.commercial import matched_multilabel as m
+from experiments.commercial_benchmarks import matched_multilabel as m
 from experiments.decoder_geometry.geometry import decode, T
 from preprocessing.tcg_tensor import model
 

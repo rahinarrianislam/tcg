@@ -438,7 +438,7 @@ def bootstrap(a, dev, out):
 
 
 def main():
-    from experiments.commercial import train_multilabel_tcg as ml
+    from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
     started = time.monotonic()
 

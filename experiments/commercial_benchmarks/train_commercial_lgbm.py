@@ -1,7 +1,7 @@
 """Train LightGBM classifiers using commercial ECG features."""
 
 from pathlib import Path
-from experiments.commercial.feature_audit import classify_column
+from experiments.commercial_benchmarks.feature_audit import classify_column
 import numpy as np
 import pandas as pd
 

@@ -46,7 +46,7 @@ Fold 9 must not be described as globally untouched.
 
 Historical test evaluation is supported by:
 
-- experiments/commercial/train_commercial_lgbm.py
+- experiments/commercial_benchmarks/train_commercial_lgbm.py
 - results/commercial/commercial_lgbm_results.csv
 
 The implementation explicitly identifies the test

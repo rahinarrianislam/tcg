@@ -24,7 +24,7 @@ from scipy.signal import (
 from scipy.special import ndtr
 
 
-model = import_module("preprocessing.10cdfmodel")
+model = import_module("preprocessing.cdf10_model")
 
 DATA = Path.home() / "tcg-data" / "physionet" / "ludb"
 

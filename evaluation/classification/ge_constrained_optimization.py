@@ -18,7 +18,7 @@ from sklearn.metrics import (
     f1_score,
 )
 
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 
 SOURCE = Path(

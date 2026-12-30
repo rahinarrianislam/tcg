@@ -28,8 +28,8 @@ import sklearn
 
 from scipy.special import ndtr
 
-from experiments.commercial import matched_multilabel as m
-from experiments.commercial import train_tensor_lgbm as tt
+from experiments.commercial_benchmarks import matched_multilabel as m
+from experiments.commercial_benchmarks import train_tensor_lgbm as tt
 from preprocessing import fit
 
 

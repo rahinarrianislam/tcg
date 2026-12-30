@@ -1,3 +1,5 @@
+"""Evaluate quantile-based explainability analysis on LUDB."""
+
 from pathlib import Path
 from itertools import product
 import json

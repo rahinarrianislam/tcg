@@ -1,3 +1,5 @@
+"""Audit experiment inventories and historical research records."""
+
 from pathlib import Path
 from datetime import datetime, timezone
 from collections import Counter

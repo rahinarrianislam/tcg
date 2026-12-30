@@ -9,7 +9,7 @@ import fcntl
 import numpy as np
 import pandas as pd
 
-from experiments.commercial import matched_multilabel as m
+from experiments.commercial_benchmarks import matched_multilabel as m
 from experiments.representation import information_preservation as ip
 
 

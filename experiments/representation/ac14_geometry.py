@@ -14,7 +14,7 @@ from scipy.special import ndtr
 from torch import nn
 
 from experiments.representation import ac13_invariant_transformer as ac
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 
 BASE = Path("results/ac14_geometry_v1")

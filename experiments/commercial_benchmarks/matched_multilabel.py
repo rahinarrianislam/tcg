@@ -12,10 +12,10 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from experiments.commercial import train_multilabel_tcg as ml
-from experiments.commercial import waveform_ablation as wa
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import waveform_ablation as wa
 
-from experiments.commercial.train_commercial_lgbm import (
+from experiments.commercial_benchmarks.train_commercial_lgbm import (
     FEATURES,
     SOURCES,
     is_target_3lead,
@@ -115,8 +115,8 @@ def configuration(cohort, folds, targets, eligible):
         Path(__file__),
         Path(ml.__file__),
         Path(wa.__file__),
-        Path("experiments/commercial/train_tensor_lgbm.py"),
-        Path("experiments/commercial/train_commercial_lgbm.py"),
+        Path("experiments/commercial_benchmarks/train_tensor_lgbm.py"),
+        Path("experiments/commercial_benchmarks/train_commercial_lgbm.py"),
         Path("preprocessing/fit.py"),
     )
 

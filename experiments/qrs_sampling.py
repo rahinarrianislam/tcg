@@ -1,7 +1,7 @@
 """Concentrate waveform samples around the QRS marker."""
 
 import numpy as np
-from . import beatview as bv
+from . import beat_view as bv
 
 t = np.asarray(bv.fit.T_AX)
 peak = t[bv.fit.PRE]

@@ -37,7 +37,7 @@ SEED = 42
 PATIENTS_PER_CLASS = 6
 BOOTSTRAPS = 10000
 
-model = import_module("preprocessing.10cdfmodel")
+model = import_module("preprocessing.cdf10_model")
 T = np.asarray(model.fit.T_AX, dtype=float)
 N = len(T)
 

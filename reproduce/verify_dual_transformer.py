@@ -1,3 +1,5 @@
+"""Verify dual Transformer research results."""
+
 from pathlib import Path
 from itertools import combinations
 import numpy as np

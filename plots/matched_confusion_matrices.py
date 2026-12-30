@@ -26,7 +26,7 @@ ROOT = Path("results/matched_comparison")
 ABLATION = Path("results/waveform_ablation")
 STATISTICS = ROOT / "statistics"
 
-OUTPUT = Path("plots/publication_confusion_matrices")
+OUTPUT = Path("plots/comparative_confusion_matrices")
 TABLES = STATISTICS / "confusion_matrices"
 
 CLASSES = np.array(["CD", "HYP", "MI", "NORM", "STTC"])

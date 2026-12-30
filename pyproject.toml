@@ -25,7 +25,7 @@ select = ["E9", "F63", "F7", "F82"]
 
 [tool.coverage.run]
 branch = true
-source = ["preprocessing", "experiments.commercial"]
+source = ["preprocessing", "experiments.commercial_benchmarks"]
 
 [tool.coverage.report]
 show_missing = true

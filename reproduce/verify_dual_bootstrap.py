@@ -1,3 +1,5 @@
+"""Verify bootstrap results for the dual Transformer experiments."""
+
 from pathlib import Path
 import time
 import numpy as np

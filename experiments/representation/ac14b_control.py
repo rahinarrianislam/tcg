@@ -10,7 +10,7 @@ import torch
 
 from experiments.representation import ac14_geometry as g
 from experiments.representation import ac13_invariant_transformer as ac
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 
 SOURCE = Path(

@@ -23,8 +23,8 @@ from sklearn.metrics import (
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from experiments.commercial import matched_multilabel as m1
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import matched_multilabel as m1
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 
 DATA = Path("ptb-xl/1.0.3")

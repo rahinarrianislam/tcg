@@ -1,3 +1,5 @@
+"""Verify historical research artifacts against recorded SHA-256 checksums."""
+
 import hashlib
 import json
 from pathlib import Path

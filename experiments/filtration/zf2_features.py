@@ -7,7 +7,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "experiments/commercial"))
+sys.path.insert(0, str(ROOT / "experiments/commercial_benchmarks"))
 
 import waveform_ablation as wa
 import matched_multilabel as mm

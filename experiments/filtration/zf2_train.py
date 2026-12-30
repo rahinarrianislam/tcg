@@ -19,7 +19,7 @@ from sklearn.metrics import (
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "experiments/commercial"))
+sys.path.insert(0, str(ROOT / "experiments/commercial_benchmarks"))
 
 import matched_multilabel as mm
 
@@ -135,7 +135,7 @@ config = {
         OUT / "development_statistics.npz"
     ),
     "training_source_sha256": digest(
-        ROOT / "experiments/commercial/matched_multilabel.py"
+        ROOT / "experiments/commercial_benchmarks/matched_multilabel.py"
     ),
     "script_sha256": digest(Path(__file__)),
 }

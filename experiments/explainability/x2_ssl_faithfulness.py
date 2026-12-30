@@ -1,3 +1,5 @@
+"""Evaluate explanation faithfulness in self-supervised representations."""
+
 from pathlib import Path
 import json
 import time
@@ -6,7 +8,7 @@ import pandas as pd
 import torch
 
 from experiments.representation import ssl_compression_transfer as s
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 START = time.perf_counter()
 SEED = 20261227

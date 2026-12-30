@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from preprocessing import tensorcohort as cohort
+from preprocessing import tensor_cohort as cohort
 
 
 class TestCohort(unittest.TestCase):

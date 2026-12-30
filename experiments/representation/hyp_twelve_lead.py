@@ -27,7 +27,7 @@ from scipy.signal import (
 )
 
 from experiments.optimization import extraction_compression as ac
-from experiments.commercial import matched_multilabel as m
+from experiments.commercial_benchmarks import matched_multilabel as m
 
 ROOT = Path("results/hyp_twelve_lead_v1")
 WORKERS = 6

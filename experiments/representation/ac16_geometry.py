@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import wfdb
 
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 
 
 ROOT = Path("results/ac16_geometry_v1")

@@ -291,7 +291,7 @@ def check(p, y, mask, idx, plans):
 
 
 def main():
-    from experiments.commercial import (
+    from experiments.commercial_benchmarks import (
         train_multilabel_tcg as ml,
     )
 

@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from experiments.commercial import matched_statistics as stats
+from experiments.commercial_benchmarks import matched_statistics as stats
 
 
 class TestStatistics(unittest.TestCase):

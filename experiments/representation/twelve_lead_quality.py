@@ -8,7 +8,7 @@ from collections import Counter
 import numpy as np
 import pandas as pd
 
-from experiments.commercial.train_multilabel_tcg import (
+from experiments.commercial_benchmarks.train_multilabel_tcg import (
     load_cohort,
     load_targets,
 )

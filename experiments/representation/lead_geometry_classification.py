@@ -13,7 +13,7 @@ import pandas as pd
 from scipy.special import ndtr
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from experiments.commercial import train_multilabel_tcg as ml
+from experiments.commercial_benchmarks import train_multilabel_tcg as ml
 from experiments.optimization import varpro_leads as v
 
 

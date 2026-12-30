@@ -5,10 +5,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from experiments.commercial.waveform_ablation import (
+from experiments.commercial_benchmarks.waveform_ablation import (
     train, CLASSES, SEEDS, compute_metrics
 )
-from experiments.commercial.train_commercial_lgbm import (
+from experiments.commercial_benchmarks.train_commercial_lgbm import (
     FEATURES, SOURCES, MATCHED, is_target_3lead,
 )
 

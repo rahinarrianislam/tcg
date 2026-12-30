@@ -87,7 +87,7 @@ def probe(a,models,encode,out):
 
 def main():
     # Load the established cohort and verify diagnostic class ordering.
-    from experiments.commercial.train_multilabel_tcg import load_cohort,load_targets,CLASSES
+    from experiments.commercial_benchmarks.train_multilabel_tcg import load_cohort,load_targets,CLASSES
     from preprocessing.fit import model_12cdf
     cohort,f=load_cohort()
     y,e=load_targets(cohort,f)

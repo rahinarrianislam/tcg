@@ -15,7 +15,7 @@ from wfdb import processing
 from experiments.wearable import scientisst_emg as s
 
 
-MODEL = import_module("preprocessing.10cdfmodel")
+MODEL = import_module("preprocessing.cdf10_model")
 
 BASE = Path("results/scientisst_alignment_v3")
 FS = 500

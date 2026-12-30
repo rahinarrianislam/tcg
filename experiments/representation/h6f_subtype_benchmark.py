@@ -94,7 +94,7 @@ def evaluate(y, p):
 
 
 def experiment(out):
-    from experiments.commercial import m3_paired as m
+    from experiments.commercial_benchmarks import m3_paired as m
 
     out.mkdir(parents=True, exist_ok=False)
 

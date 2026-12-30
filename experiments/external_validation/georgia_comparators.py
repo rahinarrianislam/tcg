@@ -18,7 +18,7 @@ import wfdb
 from scipy.signal import resample_poly
 
 from experiments.benchmarks import matched_waveform as wf
-from experiments.commercial import m9_public_clinical as m9
+from experiments.commercial_benchmarks import m9_public_clinical as m9
 from experiments.external_validation import georgia_reference as ref
 from reproducibility.provenance import run, sha256
 

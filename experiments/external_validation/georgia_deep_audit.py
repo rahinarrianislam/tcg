@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from experiments.commercial import m9_public_clinical as m9
+from experiments.commercial_benchmarks import m9_public_clinical as m9
 from experiments.external_validation import georgia_subtype_comparison as d
 from reproducibility.provenance import run
 

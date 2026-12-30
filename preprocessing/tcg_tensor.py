@@ -10,7 +10,7 @@ import wfdb
 from scipy.signal import resample_poly, butter, filtfilt, iirnotch
 from wfdb import processing 
 
-model = import_module("preprocessing.10cdfmodel")
+model = import_module("preprocessing.cdf10_model")
 fit = model.fit
 
 def build_tensor(ecg_id, metadata=None):

@@ -174,7 +174,7 @@ class Encoder(nn.Module):
 
 def verify():
     reference = import_module(
-        "preprocessing.10cdfmodel"
+        "preprocessing.cdf10_model"
     ).model_10cdf
 
     rng = np.random.default_rng(42)

@@ -20,7 +20,7 @@ import wfdb
 from scipy.signal import butter, filtfilt, iirnotch, savgol_filter
 
 
-model = import_module("preprocessing.10cdfmodel")
+model = import_module("preprocessing.cdf10_model")
 fit = model.fit
 
 ROOT = Path.home() / "tcg-data" / "physionet"
