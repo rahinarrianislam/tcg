@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "purpose": "Preservation of development study implementations",
+  "scope": "Top-level Python experiment sources",
+  "studies": 21,
+  "files": [
+    {
+      "study": "probability_calibration",
+      "original_run": "u11a-calibration.klcB8z",
+      "file": "probability_calibration/calibration.py",
+      "sha256": "c6a1a17827ee28290a5c4f753e5554889af613df52df9672a9f3804cacafab9d",
+      "bytes": 15326
+    },
+    {
+      "study": "native_clinical_comparison",
+      "original_run": "u11b1-retry.6uorOK",
+      "file": "native_clinical_comparison/benchmark.py",
+      "sha256": "45a886c52ccf4ce6250fb8a2ff8172405402e20139d1947b538fa1820a0368f0",
+      "bytes": 17440
+    },
+    {
+      "study": "diagnostic_deficit_analysis",
+      "original_run": "u11b23.vezP2h",
+      "file": "diagnostic_deficit_analysis/analysis.py",
+      "sha256": "d11d861884604ad02f6e8f2fd96033f1f8ddd42bc4411b523de3b9a665711fae",
+      "bytes": 13290
+    },
+    {
+      "study": "temporal_attention",
+      "original_run": "u11c1.J1007V",
+      "file": "temporal_attention/experiment.py",
+      "sha256": "2271dc2396b8c8ffb16372eb0c6bbbbb286dc20e55c27426de0bd456fe1d26ac",
+      "bytes": 23924
+    },
+    {
+      "study": "temporal_replication",
+      "original_run": "u11c2r.2hi92b",
+      "file": "temporal_replication/retry.py",
+      "sha256": "435fdd46a7e6bedb1121e5512d6703630a49a475a7fa482e7e9a572440bdb1b7",
+      "bytes": 5283
+    },
+    {
+      "study": "atrial_morphology",
+      "original_run": "u12ab.1MLts2",
+      "file": "atrial_morphology/u12a.py",
+      "sha256": "bffac8371f7960bbe0c601eca6da8bd0f0c2bd8ddb6889833bda126ab3cd9c17",
+      "bytes": 12281
+    },
+    {
+      "study": "atrial_morphology",
+      "original_run": "u12ab.1MLts2",
+      "file": "atrial_morphology/u12b.py",
+      "sha256": "3c0ce4235482466e33260fd0ef9c622c62b8db2c6d996ac4ecebd1b766ebef91",
+      "bytes": 9052
+    },
+    {
+      "study": "atrial_replication",
+      "original_run": "u12c.BGbalJ",
+      "file": "atrial_replication/replicate.py",
+      "sha256": "c1486ec41fc4270df8bc884dea4ab9a0e83c034b2878fe49ad9b3e6458add2de",
+      "bytes": 9977
+    },
+    {
+      "study": "atrial_explanation_fidelity",
+      "original_run": "u12de.WnXT1n",
+      "file": "atrial_explanation_fidelity/audit.py",
+      "sha256": "62b5c91150c097ba7bddfa0a7c472897b13cc12eedc3bef0c1c85e7eecda439a",
+      "bytes": 18551
+    },
+    {
+      "study": "physiological_attention",
+      "original_run": "u13b.eVyVAT",
+      "file": "physiological_attention/experiment.py",
+      "sha256": "171132fbf0dc91df322a3490fcfebf4bcff6bf09e33bf0db22c1b58f9dc4f926",
+      "bytes": 17903
+    },
+    {
+      "study": "physiological_replication",
+      "original_run": "u13c.61ujow",
+      "file": "physiological_replication/replication.py",
+      "sha256": "c702a5b7594c5449482e664e96badcfd62c794a7b8e5c0a4df4ccbf295235922",
+      "bytes": 12357
+    },
+    {
+      "study": "physiological_explanation",
+      "original_run": "u13d.zVOU8k",
+      "file": "physiological_explanation/analysis.py",
+      "sha256": "aa388eb25653c2714cfdce50d25a51d0e7bd1a6048695b341ef586faf8bc8cdb",
+      "bytes": 16712
+    },
+    {
+      "study": "consolidated_calibration",
+      "original_run": "u13ef.LpVx9a",
+      "file": "consolidated_calibration/analysis.py",
+      "sha256": "d4c6580aced0d639df17dc0412716a9da76660e8aaac61454e25d9f4af7671d2",
+      "bytes": 9457
+    },
+    {
+      "study": "calibration_reliability",
+      "original_run": "u13g1-u14a0.Q7xZzs",
+      "file": "calibration_reliability/analysis.py",
+      "sha256": "fedd561b21fc2f3d5c2104ef78b1674dc802a7d08ea08bc26c67cad49350855b",
+      "bytes": 10178
+    },
+    {
+      "study": "clinical_comparison",
+      "original_run": "u13g2.i1iaXZ",
+      "file": "clinical_comparison/analysis.py",
+      "sha256": "2c463709d831cb5706d28bdf84e867fe56ff108d0356cfc9431d261796347525",
+      "bytes": 13062
+    },
+    {
+      "study": "predictive_uncertainty",
+      "original_run": "u14a12.ae9Srq",
+      "file": "predictive_uncertainty/analysis.py",
+      "sha256": "f9a97d135c580563e3ae550746030cd7f0cf0e37ed76ca3e473fd0f741461678",
+      "bytes": 11049
+    },
+    {
+      "study": "selective_prediction",
+      "original_run": "u14a345.kYr4Jj",
+      "file": "selective_prediction/analysis.py",
+      "sha256": "c929572da0e09b97499fa66792c8081060e765fc78f3f1652a1cff47c3bc6647",
+      "bytes": 12793
+    },
+    {
+      "study": "rare_statement_calibration",
+      "original_run": "u14b12.Pq8cj7",
+      "file": "rare_statement_calibration/analysis.py",
+      "sha256": "dfe1aa70566dcd362606c4cae8792a2451180aa54ecea1c0694c248bb6db1657",
+      "bytes": 12459
+    },
+    {
+      "study": "analytical_calibration",
+      "original_run": "u14b34.GC7ueY",
+      "file": "analytical_calibration/analysis.py",
+      "sha256": "b5411361bf158f4383dd004bb9eb9fe1e28a948906ce1e39738c7b37f1d35ebe",
+      "bytes": 12335
+    },
+    {
+      "study": "ensemble_explanation_reliability",
+      "original_run": "u14c12.SCIYRU",
+      "file": "ensemble_explanation_reliability/analysis.py",
+      "sha256": "69b6541e93a3e13e4264ac8af4f634935cdd9fbde55156499b53636ba75852f5",
+      "bytes": 13293
+    },
+    {
+      "study": "physiological_mechanism",
+      "original_run": "u14c34.tG6Avk",
+      "file": "physiological_mechanism/analysis.py",
+      "sha256": "17fe62d8e445ad9d3a0f14b859d118379d64504ed7144e9a293c5110b204b82f",
+      "bytes": 16273
+    },
+    {
+      "study": "evidence_degradation",
+      "original_run": "u14d12.o52esk",
+      "file": "evidence_degradation/analysis.py",
+      "sha256": "b6806fb3e7280fc0876e9a30189402db6b1eec5970287aee1f2ec7bab2108947",
+      "bytes": 14273
+    }
+  ]
+}
