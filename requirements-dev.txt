@@ -8,3 +8,6 @@ ruff>=0.9,<1
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0+cpu; sys_platform == 'linux'
 torch==2.15.0; sys_platform != 'linux'
+
+# Legacy benchmark utility dependencies
+lightgbm==4.7.0
