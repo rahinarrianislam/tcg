@@ -8,6 +8,7 @@ beat-aligned tensor extraction, waveform reconstruction and
 physiological Transformer inference.
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Pretrained%20Model-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/rahinaislam/TCG-Physiological-Transformer)
+[![Docker](https://img.shields.io/badge/Docker-1.0.0-2496ED?logo=docker&logoColor=white)](https://github.com/users/rahinarrianislam/packages/container/package/tcg)
 
 ## Pretrained model
 
@@ -161,6 +162,51 @@ assert np.isfinite(result["fitted_mV"]).all()
 print("PASS | 10-CDF reconstruction")
 PY
 ```
+
+## Docker
+
+The reproducible research environment supports Linux ARM64 and AMD64.
+
+### Pull the image
+
+Authenticate using your GitHub username and a personal access token with package read permissions.
+
+```bash
+docker login ghcr.io
+docker pull ghcr.io/rahinarrianislam/tcg:1.0.0
+```
+
+### Verify the installation
+
+```bash
+docker run --rm ghcr.io/rahinarrianislam/tcg:1.0.0 python -m pytest -v
+```
+
+### Start the research environment
+
+```bash
+docker run --rm -it ghcr.io/rahinarrianislam/tcg:1.0.0 bash
+```
+
+### Mount datasets and pretrained weights
+
+```bash
+mkdir -p results
+docker run --rm -it     -v "$PWD/ptb-xl:/opt/tcg/ptb-xl:ro"     -v "$PWD/pretrained:/opt/tcg/pretrained:ro"     -v "$PWD/results:/opt/tcg/results"     ghcr.io/rahinarrianislam/tcg:1.0.0 bash
+```
+
+Datasets and model weights are downloaded separately.
+The mounted results directory must be writable by the container user.
+
+### Build from source
+
+```bash
+docker build --target research -t tcg:local .
+```
+
+See the [Dockerfile](Dockerfile),
+[dependency lock](requirements-container-lock.txt) and
+[container verification](reproducibility/verification/container.md).
 
 ## Dataset preparation
 
