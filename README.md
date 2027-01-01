@@ -3,13 +3,57 @@
 [![Scientific regression tests](https://github.com/rahinarrianislam/tcg/actions/workflows/tests.yml/badge.svg)](https://github.com/rahinarrianislam/tcg/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 
-Tensor Cardiography (TCG) is a research implementation of parametric
-electrocardiogram decomposition, beat-aligned tensor extraction and
-machine learning for cardiac classification.
+Tensor Cardiography (TCG) implements parametric ECG decomposition,
+beat-aligned tensor extraction, waveform reconstruction and
+physiological Transformer inference.
 
-The repository includes waveform reconstruction, numerical optimization,
-gradient-boosted classifiers, convolutional networks, Transformers,
-explainability experiments and statistical evaluation.
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Pretrained%20Model-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/rahinaislam/TCG-Physiological-Transformer)
+
+## Pretrained model
+
+[TCG Physiological Transformer](https://huggingface.co/rahinaislam/TCG-Physiological-Transformer)
+
+The jointly optimized dual-encoder Transformer integrates
+self-supervised morphological learning and geometrically invariant
+physiological representations, supporting 71 native ECG statements
+and 21 experimental diagnostic staging outputs.
+
+### Download
+
+Install the Hugging Face client and authenticate.
+
+```bash
+python -m pip install huggingface_hub
+hf auth login
+```
+
+Download the model artifacts.
+
+```bash
+hf download rahinaislam/TCG-Physiological-Transformer --local-dir pretrained/TCG-Physiological-Transformer
+```
+
+### Model artifacts
+
+| File | Description |
+|---|---|
+| `model.safetensors` | Pretrained weights |
+| `config.json` | Model configuration |
+| `checkpoint_structure.json` | Checkpoint structure |
+| `modeling_tcg.py` | Transformer architecture |
+| `serialization_tcg.py` | Model serialization |
+| `tcg.py` | Model interface |
+| `requirements.txt` | Model dependencies |
+| `README.md` | Model documentation |
+
+### Install model dependencies
+
+```bash
+python -m pip install -r pretrained/TCG-Physiological-Transformer/requirements.txt
+```
+
+Refer to the Hugging Face repository README for model initialization,
+input specifications and inference instructions.
 
 ## Requirements
 
@@ -353,8 +397,9 @@ experiments.
 python -m pip install -r requirements-research.txt
 ```
 
-The following workflow describes the matched PTB-XL representation
-study. Other experiments have their own input requirements.
+The following workflow reproduces the historical matched PTB-XL
+representation benchmark. For pretrained Transformer inference,
+refer to the Hugging Face model documentation.
 
 ### 1. Align the recording cohort
 
@@ -640,8 +685,9 @@ for the exact configuration.
 
 ### Diagnostic targets
 
-The primary classification experiments use five PTB-XL diagnostic
-superclasses.
+Historical classification benchmarks use five PTB-XL diagnostic
+superclasses. The current physiological Transformer supports 71 native
+ECG statements and 21 experimental staging outputs.
 
 | Code | Diagnostic superclass |
 |---|---|
