@@ -26,7 +26,7 @@ RUN apt-get update \
 
 FROM base AS wheelhouse
 
-COPY requirements-container-lock.txt /tmp/requirements-lock.txt
+COPY docker/cpu.lock /tmp/requirements-lock.txt
 
 RUN grep -v '^torch==' /tmp/requirements-lock.txt > /tmp/pypi-lock.txt \
     && grep '^torch==' /tmp/requirements-lock.txt > /tmp/torch-lock.txt \
@@ -43,13 +43,13 @@ FROM base AS runtime
 
 WORKDIR /opt/tcg
 
-COPY requirements-container-lock.txt ./
+COPY docker/cpu.lock ./docker/cpu.lock
 
 RUN --network=none --mount=type=bind,from=wheelhouse,source=/wheelhouse,target=/wheelhouse \
     python -m pip install \
         --no-index --find-links=/wheelhouse \
         --require-hashes --no-deps --force-reinstall \
-        -r requirements-container-lock.txt \
+        -r docker/cpu.lock \
     && python -m pip check
 
 COPY . .

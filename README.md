@@ -106,34 +106,31 @@ python -c "import sys; print(sys.executable)"
 
 ### Install dependencies
 
-Choose the dependency set appropriate for your workflow.
-
-| File | Purpose |
-|---|---|
-| [`requirements-core.txt`](requirements-core.txt) | Signal processing, fitting and tensor extraction |
-| [`requirements-research.txt`](requirements-research.txt) | Core dependencies, classification and research experiments |
-| [`requirements-dev.txt`](requirements-dev.txt) | Core dependencies, regression testing and linting |
-
-For tensor extraction and reconstruction only:
+Install the package in editable mode.
 
 ```bash
-python -m pip install -r requirements-core.txt
-```
-
-For the broader research environment:
-
-```bash
-python -m pip install -r requirements-research.txt
+python -m pip install -e .
 ```
 
 For development and testing:
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -e ".[dev]"
 ```
 
-The research and development requirements include the core
-dependencies. Both can be installed in the same environment.
+Dependencies are listed in [requirements.txt](requirements.txt).
+
+### Python interface
+
+After downloading the pretrained model:
+
+```python
+from tcg import TCGModel
+
+model = TCGModel.from_pretrained(
+    "pretrained/TCG-Physiological-Transformer"
+)
+```
 
 Verify dependency consistency.
 
@@ -205,7 +202,7 @@ docker build --target research -t tcg:local .
 ```
 
 See the [Dockerfile](Dockerfile),
-[dependency lock](requirements-container-lock.txt) and
+[dependency lock](docker/cpu.lock) and
 [container verification](reproducibility/verification/container.md).
 
 ## Dataset preparation
@@ -440,7 +437,7 @@ Install the research dependencies before running classification
 experiments.
 
 ```bash
-python -m pip install -r requirements-research.txt
+python -m pip install -e .
 ```
 
 The following workflow reproduces the historical matched PTB-XL
@@ -687,7 +684,7 @@ different input formats, assumptions or evaluation protocols.
 Install development dependencies.
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -e ".[dev]"
 ```
 
 ### Run the regression suite

@@ -217,7 +217,8 @@ def merge(root):
             + "".join(f" --hash=sha256:{h}" for h in hashes)
         )
 
-    path = root / "requirements-container-lock.txt"
+    path = root / "docker" / "cpu.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
 
     print(f"PASS | {len(left)} fully pinned dependencies")

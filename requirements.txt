@@ -1,0 +1,15 @@
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+matplotlib==3.11.2
+wfdb==4.3.1
+joblib==1.6.0
+scikit-learn==1.9.1
+lightgbm==4.7.0
+torch==2.15.0
+PyWavelets==1.10.0
+shap==0.54.1
+optuna==5.0.0
+tqdm==4.70.1
+safetensors==0.8.0
+huggingface_hub==2.9.0
